@@ -22,7 +22,7 @@ defaults:
 
 jobs:
   guard:
-    name: No shell-string execution
+    name: No production shell-string execution
     runs-on: ubuntu-latest
     timeout-minutes: 5
     defaults:
@@ -32,11 +32,12 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Backend never hands text to a shell
+      - name: No direct shell launch outside quoting regression tests
         run: |
           set -euo pipefail
           # Programs are called with an argument list only (docs/decisoes.md, D-06).
-          if grep -rnE '(Command|Invocation)::new\("(/bin/)?(sh|bash|zsh|cmd|cmd\.exe|powershell|pwsh)"\)|find_program(_in)?\("(sh|bash|zsh|cmd|powershell|pwsh)"' apps/desktop/src-tauri/src apps/desktop/src-tauri/core/src; then
+          # The two marked Unix tests execute generated scripts to verify argument escaping.
+          if grep -rnE '(Command|Invocation)::new\("(/bin/)?(sh|bash|zsh|cmd|cmd\.exe|powershell|pwsh)"\)|find_program(_in)?\("(sh|bash|zsh|cmd|powershell|pwsh)"' apps/desktop/src-tauri/src apps/desktop/src-tauri/core/src | grep -vF "// test-only: shell quoting regression"; then
             echo "::error::Shell invocation found in the backend"
             exit 1
           fi

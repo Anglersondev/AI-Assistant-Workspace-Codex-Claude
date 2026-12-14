@@ -438,7 +438,7 @@ mod tests {
             Some(OsStr::new("/usr/bin:/bin")),
         )
         .unwrap();
-        let out = std::process::Command::new("/bin/sh")
+        let out = std::process::Command::new("/bin/sh") // test-only: shell quoting regression
             .arg(&script)
             .output()
             .unwrap();
@@ -551,7 +551,7 @@ mod tests {
         spec.args.clear();
         spec.env = vec![("CLAUDE_CONFIG_DIR".into(), odd.into())];
         let script = write_script(&folder.path().join("launch"), &spec, None).unwrap();
-        let out = std::process::Command::new("/bin/sh")
+        let out = std::process::Command::new("/bin/sh") // test-only: shell quoting regression
             .arg(&script)
             .env_remove("CLAUDE_CONFIG_DIR")
             .output()
