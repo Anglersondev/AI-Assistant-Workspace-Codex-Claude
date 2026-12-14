@@ -47,6 +47,13 @@ Captured from the desktop app in English. Installation and account states reflec
 | --- | --- |
 | ![Terminal session controls in English](docs/images/terminal-en.png) | ![Integrations in English](docs/images/integrations-en.png) |
 
+<details>
+<summary>TokenEconomizer requirements and account controls</summary>
+
+![TokenEconomizer setup checks in English](docs/images/tokeneconomizer-en.png)
+
+</details>
+
 ## Local-first, with explicit control
 
 The workspace has no bundled model service or API key of its own. Configuration and backups stay on your computer. Starting an agent can send project context to that agent's provider, and installation/update commands contact their upstream services. Review the agent's permissions and the command preview before proceeding.

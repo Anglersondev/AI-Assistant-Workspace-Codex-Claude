@@ -19,6 +19,10 @@ First public beta packaging of AI Assistant Workspace, based on the supplied pha
 - English desktop screenshots and a 1280 × 640 social preview using the existing app identity.
 - Version metadata aligned to `0.1.0-beta.1` and repeatable release build workflow.
 
+### Fixed
+
+- Gate the Unix-only file synchronization import so strict Windows lint can run.
+
 ### Known limitations
 
 Project management, worktrees, the prompt library, expanded diagnostics and migration remain unfinished. This is a pre-release; macOS distribution is not Developer ID signed or notarized. See [the roadmap](docs/ROADMAP.md).
