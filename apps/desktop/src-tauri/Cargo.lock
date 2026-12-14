@@ -19,7 +19,7 @@ dependencies = [
 
 [[package]]
 name = "ai-assistant-workspace"
-version = "0.1.0-beta.1"
+version = "1.0.0"
 dependencies = [
  "aiw_core",
  "portable-pty",
@@ -33,7 +33,7 @@ dependencies = [
 
 [[package]]
 name = "aiw_core"
-version = "0.1.0-beta.1"
+version = "1.0.0"
 dependencies = [
  "dirs",
  "serde",

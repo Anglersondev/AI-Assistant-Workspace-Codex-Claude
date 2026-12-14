@@ -8,11 +8,11 @@
 
 Run OpenAI Codex CLI and Claude Code side by side, manage account-specific configurations, and control token optimization with RTK and Microsoft TokenEconomizer.
 
-[Download the beta](https://github.com/Anglersondev/AI-Assistant-Workspace-Codex-Claude/releases/tag/v0.1.0-beta.1) · [Getting started](docs/GETTING_STARTED.md) · [Roadmap](docs/ROADMAP.md) · [Website](https://anglerson.com.br)
+[Download v1.0.0](https://github.com/Anglersondev/AI-Assistant-Workspace-Codex-Claude/releases/tag/v1.0.0) · [Getting started](docs/GETTING_STARTED.md) · [Roadmap](docs/ROADMAP.md) · [Website](https://anglerson.com.br)
 
 ![MIT license](https://img.shields.io/github/license/Anglersondev/AI-Assistant-Workspace-Codex-Claude)
 [![CI](https://github.com/Anglersondev/AI-Assistant-Workspace-Codex-Claude/actions/workflows/ci.yml/badge.svg)](https://github.com/Anglersondev/AI-Assistant-Workspace-Codex-Claude/actions/workflows/ci.yml)
-![Status: beta](https://img.shields.io/badge/status-beta-5eead4)
+![Status: beta](https://img.shields.io/badge/status-pre--release-5eead4)
 
 </div>
 
@@ -33,7 +33,7 @@ Working across clients should not mean signing out every time you switch agents.
 
 ## Download and run
 
-Get available installers from the [v0.1.0-beta.1 pre-release](https://github.com/Anglersondev/AI-Assistant-Workspace-Codex-Claude/releases/tag/v0.1.0-beta.1). Match the asset to your operating system and CPU architecture; source archives are not installers.
+Get available installers from the [v1.0.0 pre-release](https://github.com/Anglersondev/AI-Assistant-Workspace-Codex-Claude/releases/tag/v1.0.0). Match the asset to your operating system and CPU architecture; source archives are not installers.
 
 The beta macOS build is not Developer ID signed or notarized. macOS may require explicit approval to open it. See [installation and first session](docs/GETTING_STARTED.md).
 

@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0-beta.1 — 2026-12-14
+## 1.0.0 — 2026-12-14
 
 First public beta packaging of AI Assistant Workspace, based on the supplied phase-6 source snapshot.
 
@@ -17,13 +17,12 @@ First public beta packaging of AI Assistant Workspace, based on the supplied pha
 
 - English README, setup guide, roadmap, contribution and security documentation.
 - English desktop screenshots and a 1280 × 640 social preview using the existing app identity.
-- Version metadata aligned to `0.1.0-beta.1` and repeatable release build workflow.
+- Version metadata aligned to `1.0.0` and repeatable release build workflow.
 
 ### Fixed
 
 - Use an explicit ad-hoc signature for the macOS application bundle.
 - Keep Unix RTK output fixtures on Unix and test native absolute paths on every platform.
-- Map the beta version to the numeric MSI version required by Windows Installer.
 - Gate the Unix-only file synchronization import so strict Windows lint can run.
 
 ### Known limitations
