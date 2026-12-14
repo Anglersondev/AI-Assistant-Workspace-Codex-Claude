@@ -7,7 +7,7 @@ Local checks on macOS ARM64, 2026-12-14:
 - 103 interface tests passed (17 files).
 - 105 Rust tests passed across the app and core workspace.
 - `cargo fmt --all --check` and `cargo clippy --workspace --all-targets --locked -- -D warnings` passed.
-- Release `.app` and `.dmg` built successfully for Apple silicon.
+- Release `.app` and `.dmg` built successfully for Apple silicon; macOS bundle uses an ad-hoc signature (no Developer ID or notarization).
 - The packaged app was launched from Finder; Overview, Terminal and Integrations were inspected. English screenshots are in `docs/images/`.
 
 Capture environment: RTK 1.3.0 detected, Codex and Claude CLIs not installed, Python 3.9.6 detected and correctly rejected for TokenEconomizer (requires 3.10+). No agent session, sign-in, hook mutation or plugin installation was performed during this check. Screenshots show those actual states.

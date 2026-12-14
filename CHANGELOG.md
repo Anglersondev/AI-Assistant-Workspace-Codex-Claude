@@ -21,6 +21,7 @@ First public beta packaging of AI Assistant Workspace, based on the supplied pha
 
 ### Fixed
 
+- Use an explicit ad-hoc signature for the macOS application bundle.
 - Gate the Unix-only file synchronization import so strict Windows lint can run.
 
 ### Known limitations
