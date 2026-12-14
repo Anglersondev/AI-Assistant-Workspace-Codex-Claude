@@ -10,8 +10,7 @@ use std::process::Command;
 
 use aiw_core::agents::Agent;
 use aiw_core::integrations::token_economizer::{
-    self as te, CloneState, Context, Mechanism, PlanError, PluginState, Profile, Seen, TeAction,
-    TeOutcome,
+    self as te, CloneState, Context, PlanError, PluginState, Profile, Seen, TeAction, TeOutcome,
 };
 use serde_json::json;
 use support::FakeBin;
@@ -460,6 +459,8 @@ fn outcomes_come_from_the_state_read_again() {
 #[cfg(unix)]
 #[test]
 fn config_is_read_back_after_it_is_set() {
+    use aiw_core::integrations::token_economizer::Mechanism;
+
     // A fake `te` inside a fake clone answers with the real `config show` output.
     let tmp = tempfile::tempdir().unwrap();
     let clone = tmp.path().join("TokenEconomizer");
