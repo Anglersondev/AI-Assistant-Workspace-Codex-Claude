@@ -692,6 +692,7 @@ mod tests {
         );
     }
 
+    #[cfg(unix)]
     #[test]
     fn release_flags_previews_and_gain() {
         let flags = parse_flags(release!("init-help.txt"));
@@ -750,6 +751,7 @@ mod tests {
         assert!(parse_gain("error: unrecognized subcommand 'gain'").is_none());
     }
 
+    #[cfg(unix)]
     #[test]
     fn preview_paths_from_real_dry_runs() {
         assert_eq!(
@@ -779,6 +781,17 @@ mod tests {
             ]
             .map(PathBuf::from)
         );
+    }
+
+    #[test]
+    fn preview_paths_use_native_absolute_paths() {
+        let path = if cfg!(windows) {
+            r"C:\Users\Company A\.claude\settings.json"
+        } else {
+            "/home/Company A/.claude/settings.json"
+        };
+        let preview = format!("Would write {path}\nWould write relative/settings.json\n");
+        assert_eq!(paths_in_preview(&preview), vec![PathBuf::from(path)]);
     }
 
     #[test]

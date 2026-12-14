@@ -22,6 +22,8 @@ First public beta packaging of AI Assistant Workspace, based on the supplied pha
 ### Fixed
 
 - Use an explicit ad-hoc signature for the macOS application bundle.
+- Keep Unix RTK output fixtures on Unix and test native absolute paths on every platform.
+- Map the beta version to the numeric MSI version required by Windows Installer.
 - Gate the Unix-only file synchronization import so strict Windows lint can run.
 
 ### Known limitations
