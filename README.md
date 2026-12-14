@@ -13,13 +13,13 @@ A local-first desktop workspace for **OpenAI Codex CLI** and **Claude Code**, bu
 **[macOS · Apple silicon DMG](https://github.com/Anglersondev/AI-Assistant-Workspace-Codex-Claude/releases/download/v1.0.0/AI-Assistant-Workspace_1.0.0_macos-arm64.dmg)** · **[Windows & Linux installers / all assets](https://github.com/Anglersondev/AI-Assistant-Workspace-Codex-Claude/releases/tag/v1.0.0)** · [Installation guide](docs/GETTING_STARTED.md) · [Website](https://anglerson.com.br)
 
 ![Version 1.0.0](https://img.shields.io/badge/version-1.0.0-10a37f)
-![Pre-release](https://img.shields.io/badge/channel-pre--release-d99a22)
+![Public preview](https://img.shields.io/badge/status-public%20preview-d99a22)
 ![MIT license](https://img.shields.io/github/license/Anglersondev/AI-Assistant-Workspace-Codex-Claude)
 [![CI](https://github.com/Anglersondev/AI-Assistant-Workspace-Codex-Claude/actions/workflows/ci.yml/badge.svg)](https://github.com/Anglersondev/AI-Assistant-Workspace-Codex-Claude/actions/workflows/ci.yml)
 
 </div>
 
-> **v1.0.0 is published as a pre-release.** Download installers from the release's **Assets** section. Source archives contain code, not an installed application. The working features and unfinished areas are explained below so you can decide whether this version fits your workflow.
+> **v1.0.0 is a public preview for early testing.** Download installers from the release's **Assets** section. Source archives contain code, not an installed application. The working features and unfinished areas are explained below so you can decide whether this version fits your workflow.
 
 ![AI Assistant Workspace 1.0.0 overview in English](docs/images/overview-en.png)
 
@@ -291,7 +291,7 @@ The backend prepares executable paths and argument lists, validates supported op
 
 ## What v1.0.0 includes, and what is still planned
 
-The version number is **1.0.0**; the release channel is **pre-release**. The source is based on the phase-6 implementation. That means terminal sessions, account controls, RTK and TokenEconomizer are the central working areas of this release.
+**v1.0.0** is a public preview based on the phase-6 implementation. That means terminal sessions, account controls, RTK and TokenEconomizer are the central working areas of this release.
 
 Project creation/organization, recent-project management, Git worktree management, the prompt library, cross-agent handoff/checkpoints, expanded diagnostic exports and migration from the previous application remain planned or unfinished. Their navigation entries must not be mistaken for completed features.
 
