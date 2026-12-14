@@ -1,0 +1,12 @@
+
+RTK hook registered (global).
+
+  Command:   rtk hook claude
+  RTK.md:    /HOME/.claude/RTK.md (awareness: default)
+  CLAUDE.md: @RTK.md reference added
+
+  /HOME/.claude/settings.json: hook added
+  Backup: /HOME/.claude/settings.json.bak
+  Restart Claude Code. Test with: git status
+
+

@@ -1,0 +1,4 @@
+RTK uninstalled for Codex CLI:
+  - hooks.json: removed rtk hook codex entry
+  - RTK.md: /HOME/.codex/RTK.md
+  - AGENTS.md: removed @RTK.md reference

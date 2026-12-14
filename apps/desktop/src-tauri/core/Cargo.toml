@@ -1,0 +1,25 @@
+[package]
+name = "aiw_core"
+description = "Business logic of AI Assistant Workspace, independent of Tauri"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+which = "8.0.7"
+dirs = "7.0.0"
+
+[dev-dependencies]
+tempfile.workspace = true
+
+# A stand-in for codex, claude, rtk, te and git in tests. It is copied into a
+# temporary folder under the tool's name and answers from a JSON file beside it.
+[[bin]]
+name = "aiw-fake-tool"
+path = "tests/support/fake_tool.rs"
+test = false
+doc = false

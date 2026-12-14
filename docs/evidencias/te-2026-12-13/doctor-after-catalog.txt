@@ -1,0 +1,8 @@
+python      3.13.18 ok
+state root  /HOME/.tokeneconomizer (writable)
+agents      claude
+claude      catalog present
+repository  /PROJECT: identified by its path (a git repository with no remote); state proj-61dba6fc09
+state       recorded by an earlier version and not yet migrated: `te repos migrate` (runs by itself at the next session start)
+repomap     off; no Python with aider found (pip install aider-chat, or set repomap_python)
+errors.log  none

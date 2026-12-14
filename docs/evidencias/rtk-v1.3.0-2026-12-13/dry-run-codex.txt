@@ -1,0 +1,5 @@
+[dry-run] would create RTK.md: /HOME/.codex/RTK.md
+[dry-run] would add @/HOME/.codex/RTK.md reference to AGENTS.md: /HOME/.codex/AGENTS.md
+[dry-run] would patch Codex hooks: /HOME/.codex/hooks.json
+
+[dry-run] Nothing written.

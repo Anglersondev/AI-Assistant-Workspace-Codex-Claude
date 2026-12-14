@@ -1,0 +1,1 @@
+Codex needs no catalog: its removable capabilities are a fixed set (collaboration, goals, image_media), read from each session.

@@ -1,0 +1,6 @@
+[dry-run] would create RTK.md: /HOME/.claude/RTK.md
+[dry-run] awareness level: default
+[dry-run] would add @RTK.md reference to CLAUDE.md: /HOME/.claude/CLAUDE.md
+[dry-run] would patch settings.json (PreToolUse, matcher "Bash"): /HOME/.claude/settings.json
+
+[dry-run] Nothing written.

@@ -1,0 +1,22 @@
+{
+  "repos": [
+    {
+      "key": "proj-61dba6fc09",
+      "label": "proj-61dba6fc09",
+      "how": "",
+      "remote": "",
+      "agents": {},
+      "imported": {},
+      "last": 0.0,
+      "state": "/HOME/.tokeneconomizer/repos/proj-61dba6fc09",
+      "pruned": {},
+      "checkouts": [
+        "/PROJECT"
+      ],
+      "cwds": [],
+      "current": true,
+      "notes": []
+    }
+  ],
+  "merged": 0
+}

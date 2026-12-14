@@ -1,0 +1,24 @@
+
+RTK configured for Codex CLI.
+
+  RTK.md:    /HOME/.codex/RTK.md
+  Hook:      /HOME/.codex/hooks.json (registered)
+  AGENTS.md: @/HOME/.codex/RTK.md reference added
+
+  Codex global instructions path: /HOME/.codex/AGENTS.md
+
+  Restart Codex. For a project hook, approve it when Codex asks you to trust it.
+
+  Optional: if history recording fails with SQLITE_CANTOPEN in the
+  workspace-write sandbox, grant write access to the tracking directory:
+
+sandbox_mode = "workspace-write"
+
+[sandbox_workspace_write]
+writable_roots = ["/HOME/.local/share/rtk"]
+
+  Merge this into Codex config.toml only if you want persistent history.
+  Keep existing writable_roots; do not add a duplicate table.
+  This grants access to the directory, including SQLite sidecar files.
+  No Codex permission settings have been changed.
+

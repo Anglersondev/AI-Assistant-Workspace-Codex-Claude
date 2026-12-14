@@ -1,0 +1,6 @@
+RTK uninstalled:
+  - RTK.md: /HOME/.claude/RTK.md
+  - CLAUDE.md: removed @RTK.md reference
+  - settings.json: removed RTK hook entry
+
+Restart Claude Code, OpenCode, and Cursor (if used) to apply changes.

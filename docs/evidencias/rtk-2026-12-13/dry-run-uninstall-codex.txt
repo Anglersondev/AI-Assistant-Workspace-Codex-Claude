@@ -1,0 +1,9 @@
+[dry-run] would remove RTK hook entry from /HOME/.codex/hooks.json
+[dry-run] would remove RTK.md: /HOME/.codex/RTK.md
+[dry-run] would remove RTK.md reference from AGENTS.md: /HOME/.codex/AGENTS.md
+[dry-run] would uninstall RTK for Codex CLI:
+  - hooks.json: removed rtk hook codex entry
+  - RTK.md: /HOME/.codex/RTK.md
+  - AGENTS.md: removed @RTK.md reference
+
+[dry-run] Nothing written.

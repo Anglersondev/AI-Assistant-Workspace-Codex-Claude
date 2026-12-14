@@ -1,0 +1,1 @@
+micro-skills is off here (the default). `config set microskills=on` turns it on: facts are then learned from finished sessions, and a model proposes more every 3 sessions, through this agent

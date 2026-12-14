@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Shown by macOS the first time a session opens in Terminal with a chosen profile. -->
+	<key>NSAppleEventsUsageDescription</key>
+	<string>AI Assistant Workspace opens your Codex and Claude sessions in Terminal with the profile you chose.</string>
+</dict>
+</plist>

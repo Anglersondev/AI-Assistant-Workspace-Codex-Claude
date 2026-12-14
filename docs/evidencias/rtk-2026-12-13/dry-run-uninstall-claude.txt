@@ -1,0 +1,9 @@
+[dry-run] would remove RTK.md: /HOME/.claude/RTK.md
+[dry-run] would update CLAUDE.md: /HOME/.claude/CLAUDE.md
+[dry-run] would remove RTK hook entry from /HOME/.claude/settings.json
+[dry-run] would uninstall RTK:
+  - RTK.md: /HOME/.claude/RTK.md
+  - CLAUDE.md: removed @RTK.md reference
+  - settings.json: removed RTK hook entry
+
+[dry-run] Nothing written.

@@ -1,0 +1,26 @@
+
+RTK hook registered (global).
+
+  Command:   rtk hook claude
+  RTK.md:    /HOME/.claude/RTK.md (awareness: default)
+  CLAUDE.md: @RTK.md reference added
+
+RTK registers `rtk hook claude` to rewrite Bash commands (PreToolUse).
+
+Patch existing /HOME/.claude/settings.json? [y/N] 
+(non-interactive mode, defaulting to N)
+
+  MANUAL STEP: Add this to /HOME/.claude/settings.json:
+  {
+    "hooks": { "PreToolUse": [{
+      "matcher": "Bash",
+      "hooks": [{ "type": "command",
+        "command": "rtk hook claude"
+      }]
+    }]}
+  }
+
+  Then restart Claude Code. Test with: git status
+
+
+

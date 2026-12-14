@@ -1,0 +1,14 @@
+rtk Configuration (Codex CLI):
+
+[ok] Global RTK.md: /HOME/.codex/RTK.md
+[ok] Global hook: /HOME/.codex/hooks.json
+[ok] Global AGENTS.md: RTK.md reference
+[--] Local RTK.md: not found
+[ok] Local hook: .codex/hooks.json
+[--] Local AGENTS.md: not found
+
+Usage:
+  rtk init --codex              # Configure local AGENTS.md + RTK.md + hooks.json
+  rtk init -g --codex           # Configure global AGENTS.md + RTK.md + hooks.json
+  rtk init --codex --uninstall     # Remove local Codex RTK artifacts
+  rtk init -g --codex --uninstall  # Remove global Codex RTK artifacts

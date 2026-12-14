@@ -1,0 +1,48 @@
+rtk init -g --auto-patch
+  changed  ~/.claude/CLAUDE.md
+  created  ~/.claude/RTK.md
+  changed  ~/.claude/settings.json
+  created  ~/.claude/settings.json.bak
+  created  ~/.config/rtk/filters.toml
+
+rtk init -g --uninstall
+  changed  ~/.claude/CLAUDE.md
+  removed  ~/.claude/RTK.md
+  changed  ~/.claude/settings.json
+  changed  ~/.claude/settings.json.bak
+
+rtk init -g --auto-patch
+  changed  ~/.claude/CLAUDE.md
+  created  ~/.claude/RTK.md
+  changed  ~/.claude/settings.json
+  changed  ~/.claude/settings.json.bak
+
+rtk init -g --uninstall
+  changed  ~/.claude/CLAUDE.md
+  removed  ~/.claude/RTK.md
+  changed  ~/.claude/settings.json
+  changed  ~/.claude/settings.json.bak
+
+rtk init -g --codex
+  created  ~/.codex/AGENTS.md
+  created  ~/.codex/RTK.md
+  created  ~/.codex/hooks.json
+
+rtk init -g --codex --uninstall
+  changed  ~/.codex/AGENTS.md
+  removed  ~/.codex/RTK.md
+  changed  ~/.codex/hooks.json
+  created  ~/.codex/hooks.json.bak
+
+rtk init -g --codex
+  changed  ~/.codex/AGENTS.md
+  created  ~/.codex/RTK.md
+  changed  ~/.codex/hooks.json
+  changed  ~/.codex/hooks.json.bak
+
+rtk init -g --codex --uninstall
+  changed  ~/.codex/AGENTS.md
+  removed  ~/.codex/RTK.md
+  changed  ~/.codex/hooks.json
+  changed  ~/.codex/hooks.json.bak
+

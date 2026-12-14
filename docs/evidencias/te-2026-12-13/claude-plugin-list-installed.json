@@ -1,0 +1,14 @@
+[
+  {
+    "id": "tokeneconomizer@tokeneconomizer",
+    "version": "0.1.0",
+    "scope": "user",
+    "enabled": true,
+    "installPath": "/HOME/.claude/plugins/cache/tokeneconomizer/tokeneconomizer/0.1.0",
+    "readFromFolder": "/DATA/integrations/TokenEconomizer/plugin",
+    "folderVersion": "0.1.0",
+    "installedAt": "2026-12-13T14:37:07.605Z",
+    "lastUpdated": "2026-12-13T14:37:07.605Z",
+    "projectEnabled": false
+  }
+]

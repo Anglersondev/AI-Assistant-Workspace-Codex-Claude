@@ -1,0 +1,179 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *, [data-theme="black"], [data-theme="black"] *));
+
+/*
+ * Design tokens. Neutral surfaces with one accent; status colours are used only
+ * for state, never for decoration.
+ */
+@theme {
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable", "Segoe UI", "Inter", "Cantarell", "Ubuntu", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Code", "JetBrains Mono", "Menlo", "Consolas", monospace;
+
+  --color-canvas: var(--canvas);
+  --color-sidebar: var(--sidebar);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-faint: var(--ink-faint);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-bad: var(--bad);
+  --color-idle: var(--idle);
+}
+
+:root {
+  --canvas: #f7f7f8;
+  --sidebar: #efeff1;
+  --surface: #ffffff;
+  --surface-raised: #ffffff;
+  --line: #e4e4e8;
+  --line-strong: #d0d0d6;
+  --ink: #18181b;
+  --ink-muted: #52525b;
+  --ink-faint: #8a8a94;
+  --accent: #10a37f;
+  --accent-soft: #10a37f1a;
+  --on-accent: #ffffff;
+  --ok: #16a34a;
+  --warn: #c2410c;
+  --bad: #dc2626;
+  --idle: #a1a1aa;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --canvas: #0e0f11;
+  --sidebar: #0a0b0c;
+  --surface: #15161a;
+  --surface-raised: #1b1d21;
+  --line: #24262b;
+  --line-strong: #32353b;
+  --ink: #ececef;
+  --ink-muted: #a1a1aa;
+  --ink-faint: #6b6b75;
+  --accent: #34d399;
+  --accent-soft: #34d3991f;
+  --on-accent: #06140f;
+  --ok: #4ade80;
+  --warn: #fb923c;
+  --bad: #f87171;
+  --idle: #52525b;
+  color-scheme: dark;
+}
+
+/* Pure black: for OLED screens and people who want the darkest window. */
+[data-theme="black"] {
+  --canvas: #000000;
+  --sidebar: #000000;
+  --surface: #0a0a0b;
+  --surface-raised: #141416;
+  --line: #1c1c1f;
+  --line-strong: #2c2c30;
+  --ink: #f2f2f4;
+  --ink-muted: #a1a1aa;
+  --ink-faint: #67676f;
+  --accent: #34d399;
+  --accent-soft: #34d3991f;
+  --on-accent: #06140f;
+  --ok: #4ade80;
+  --warn: #fb923c;
+  --bad: #f87171;
+  --idle: #4a4a52;
+  color-scheme: dark;
+}
+
+/*
+ * Accent colours: the macOS system colours, light and dark variants. Two
+ * attribute selectors outrank the theme blocks above.
+ */
+[data-accent="blue"] { --accent: #007aff; --accent-soft: #007aff1a; --on-accent: #ffffff; }
+[data-accent="purple"] { --accent: #af52de; --accent-soft: #af52de1a; --on-accent: #ffffff; }
+[data-accent="pink"] { --accent: #ff2d55; --accent-soft: #ff2d551a; --on-accent: #ffffff; }
+[data-accent="red"] { --accent: #ff3b30; --accent-soft: #ff3b301a; --on-accent: #ffffff; }
+[data-accent="orange"] { --accent: #ff9500; --accent-soft: #ff95001f; --on-accent: #1d1200; }
+[data-accent="yellow"] { --accent: #ffcc00; --accent-soft: #ffcc0026; --on-accent: #1d1700; }
+[data-accent="green"] { --accent: #28cd41; --accent-soft: #28cd411f; --on-accent: #ffffff; }
+[data-accent="graphite"] { --accent: #8e8e93; --accent-soft: #8e8e9326; --on-accent: #ffffff; }
+[data-theme="dark"][data-accent="blue"], [data-theme="black"][data-accent="blue"] { --accent: #0a84ff; --accent-soft: #0a84ff26; --on-accent: #ffffff; }
+[data-theme="dark"][data-accent="purple"], [data-theme="black"][data-accent="purple"] { --accent: #bf5af2; --accent-soft: #bf5af226; --on-accent: #ffffff; }
+[data-theme="dark"][data-accent="pink"], [data-theme="black"][data-accent="pink"] { --accent: #ff375f; --accent-soft: #ff375f26; --on-accent: #ffffff; }
+[data-theme="dark"][data-accent="red"], [data-theme="black"][data-accent="red"] { --accent: #ff453a; --accent-soft: #ff453a26; --on-accent: #ffffff; }
+[data-theme="dark"][data-accent="orange"], [data-theme="black"][data-accent="orange"] { --accent: #ff9f0a; --accent-soft: #ff9f0a26; --on-accent: #1d1200; }
+[data-theme="dark"][data-accent="yellow"], [data-theme="black"][data-accent="yellow"] { --accent: #ffd60a; --accent-soft: #ffd60a26; --on-accent: #1d1700; }
+[data-theme="dark"][data-accent="green"], [data-theme="black"][data-accent="green"] { --accent: #32d74b; --accent-soft: #32d74b26; --on-accent: #04170a; }
+[data-theme="dark"][data-accent="graphite"], [data-theme="black"][data-accent="graphite"] { --accent: #98989d; --accent-soft: #98989d26; --on-accent: #0b0b0c; }
+
+/* Colours for accounts, the same palette, readable on both looks. */
+:root {
+  --account-blue: #0a84ff;
+  --account-purple: #bf5af2;
+  --account-pink: #ff375f;
+  --account-red: #ff453a;
+  --account-orange: #ff9f0a;
+  --account-yellow: #e6b800;
+  --account-green: #30c048;
+  --account-graphite: #8e8e93;
+}
+
+/* Increase Contrast (macOS) and forced colours: stronger lines and text. */
+@media (prefers-contrast: more) {
+  :root {
+    --line: #a1a1aa;
+    --line-strong: #71717a;
+    --ink-muted: #27272a;
+    --ink-faint: #3f3f46;
+  }
+  [data-theme="dark"],
+  [data-theme="black"] {
+    --line: #71717a;
+    --line-strong: #a1a1aa;
+    --ink-muted: #e4e4e7;
+    --ink-faint: #c4c4cc;
+  }
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  user-select: none;
+  cursor: default;
+}
+
+/* Text the user may want to copy: versions, paths, commands. */
+.selectable {
+  user-select: text;
+  cursor: text;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

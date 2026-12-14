@@ -1,0 +1,49 @@
+{
+  "summary": {
+    "total_commands": 2,
+    "total_input": 64,
+    "total_output": 11,
+    "total_saved": 53,
+    "avg_savings_pct": 82.8125,
+    "total_time_ms": 6,
+    "avg_time_ms": 3,
+    "oversized_excluded": 0
+  },
+  "daily": [
+    {
+      "date": "2026-12-13",
+      "commands": 2,
+      "input_tokens": 64,
+      "output_tokens": 11,
+      "saved_tokens": 53,
+      "savings_pct": 82.8125,
+      "total_time_ms": 6,
+      "avg_time_ms": 3
+    }
+  ],
+  "weekly": [
+    {
+      "week_start": "2026-12-07",
+      "week_end": "2026-12-13",
+      "commands": 2,
+      "input_tokens": 64,
+      "output_tokens": 11,
+      "saved_tokens": 53,
+      "savings_pct": 82.8125,
+      "total_time_ms": 6,
+      "avg_time_ms": 3
+    }
+  ],
+  "monthly": [
+    {
+      "month": "2026-12",
+      "commands": 2,
+      "input_tokens": 64,
+      "output_tokens": 11,
+      "saved_tokens": 53,
+      "savings_pct": 82.8125,
+      "total_time_ms": 6,
+      "avg_time_ms": 3
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "installed": [
+    {
+      "pluginId": "tokeneconomizer@tokeneconomizer",
+      "name": "tokeneconomizer",
+      "marketplaceName": "tokeneconomizer",
+      "version": "0.1.0",
+      "installed": true,
+      "enabled": true,
+      "source": {
+        "source": "local",
+        "path": "/DATA/integrations/TokenEconomizer/plugin"
+      },
+      "marketplaceSource": {
+        "sourceType": "local",
+        "source": "/DATA/integrations/TokenEconomizer"
+      },
+      "installPolicy": "AVAILABLE",
+      "authPolicy": "ON_INSTALL"
+    }
+  ],
+  "available": []
+}
