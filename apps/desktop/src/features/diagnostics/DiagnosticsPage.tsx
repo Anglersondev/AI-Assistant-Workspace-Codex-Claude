@@ -1,4 +1,4 @@
-import { ChevronRight, FileText, FolderOpen, RefreshCw, SquareArrowOutUpRight, Stethoscope } from "lucide-react";
+import { Check, ChevronRight, Copy, FileText, FolderOpen, RefreshCw, SquareArrowOutUpRight, Stethoscope } from "lucide-react";
 import { useCallback, useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
 import { Panel, SectionTitle } from "../../components/Panel";
 import { StatusLabel } from "../../components/StatusDot";
@@ -146,7 +146,7 @@ export function DiagnosticsPage({ version, onOpenIntegrations }: DiagnosticsPage
         </Panel>
       </section>
 
-      <Updates onOpenIntegrations={onOpenIntegrations} onChanged={() => void refresh()} />
+      <Updates probes={probes.value} onOpenIntegrations={onOpenIntegrations} onChanged={() => void refresh()} />
 
       <section className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <DoctorPanel
@@ -219,11 +219,13 @@ const UPDATE_ROWS: { target: UpdateTarget; name: string; link: AppLink; agent: A
 
 type UpdateRun = { kind: "idle" } | { kind: "checking" } | { kind: "done"; view: UpdateView } | { kind: "error"; error: unknown };
 
-function Updates({ onOpenIntegrations, onChanged }: { onOpenIntegrations?: () => void; onChanged: () => void }) {
+function Updates({ probes, onOpenIntegrations, onChanged }: { probes: Probe[]; onOpenIntegrations?: () => void; onChanged: () => void }) {
   const { t } = useI18n();
   const [runs, setRuns] = useState<Record<UpdateTarget, UpdateRun>>({ codex: { kind: "idle" }, claude: { kind: "idle" }, app: { kind: "idle" } });
   const [updating, setUpdating] = useState<(typeof UPDATE_ROWS)[number] | null>(null);
+  const [installing, setInstalling] = useState<(typeof UPDATE_ROWS)[number] | null>(null);
   const [linkFailed, setLinkFailed] = useState(false);
+  const [copied, setCopied] = useState<string | null>(null);
   const busy = Object.values(runs).some((r) => r.kind === "checking");
 
   const checkOne = useCallback((target: UpdateTarget) => {
@@ -255,6 +257,8 @@ function Updates({ onOpenIntegrations, onChanged }: { onOpenIntegrations?: () =>
         {UPDATE_ROWS.map((row) => {
           const run = runs[row.target];
           const state = run.kind === "done" ? updateState(run.view) : null;
+          const agentProbe = row.agent ? probes.find((probe) => probe.tool === row.agent) : undefined;
+          const missing = (run.kind === "done" && !run.view.installed) || agentProbe?.state === "missing";
           return (
             <div key={row.target} className="flex flex-wrap items-center gap-x-4 gap-y-2 px-5 py-3">
               <div className="min-w-[180px] flex-1">
@@ -279,6 +283,9 @@ function Updates({ onOpenIntegrations, onChanged }: { onOpenIntegrations?: () =>
                   <Button variant={run.view.update_available ? "primary" : "secondary"} onClick={() => setUpdating(row)}>
                     {t("setup.update")}
                   </Button>
+                ) : null}
+                {row.agent && missing ? (
+                  <Button variant="primary" onClick={() => setInstalling(row)}>{t("diag.installCli")}</Button>
                 ) : null}
               </div>
             </div>
@@ -321,8 +328,60 @@ function Updates({ onOpenIntegrations, onChanged }: { onOpenIntegrations?: () =>
           }}
         />
       ) : null}
+      {installing?.agent ? (
+        <Dialog title={t("diag.installTitle", { name: installing.name })} onClose={() => { setInstalling(null); setCopied(null); }}>
+          <p className="mb-4 text-[12px] leading-relaxed text-ink-muted">{t("diag.installHint")}</p>
+          {installing.agent === "codex" ? (
+            <div className="space-y-4">
+              <InstallCommand label={t("diag.macLinux")} command="curl -fsSL https://chatgpt.com/codex/install.sh | sh" copied={copied === "codex-unix"} onCopy={() => copy("codex-unix", "curl -fsSL https://chatgpt.com/codex/install.sh | sh", setCopied)} />
+              <InstallCommand label={t("diag.windowsPowerShell")} command="npm install -g @openai/codex@latest" copied={copied === "codex-windows"} onCopy={() => copy("codex-windows", "npm install -g @openai/codex@latest", setCopied)} />
+              <InstallCommand label={t("diag.updateCommand")} command="codex update" copied={copied === "codex-update"} onCopy={() => copy("codex-update", "codex update", setCopied)} />
+            </div>
+          ) : (
+            <div className="space-y-4">
+              <InstallCommand label={t("diag.macLinux")} command="curl -fsSL https://claude.ai/install.sh | bash" copied={copied === "claude-unix"} onCopy={() => copy("claude-unix", "curl -fsSL https://claude.ai/install.sh | bash", setCopied)} />
+              <InstallCommand label={t("diag.windowsPowerShell")} command="irm https://claude.ai/install.ps1 | iex" copied={copied === "claude-windows"} onCopy={() => copy("claude-windows", "irm https://claude.ai/install.ps1 | iex", setCopied)} />
+              <InstallCommand label={t("diag.updateCommand")} command="claude update" copied={copied === "claude-update"} onCopy={() => copy("claude-update", "claude update", setCopied)} />
+              <p className="text-[11px] leading-relaxed text-ink-faint">{t("diag.claudeAutoUpdate")}</p>
+            </div>
+          )}
+          {copied ? <p role="status" className="mt-3 text-[12px] text-ok">{t("diag.commandCopied")}</p> : null}
+          <div className="mt-5 flex gap-2">
+            <Button variant="ghost" onClick={() => open(installing.agent === "codex" ? "codex_install" : "claude_install")}>
+              {t("diag.officialGuide")}<SquareArrowOutUpRight aria-hidden className="size-3" />
+            </Button>
+            <Button variant="ghost" onClick={() => open(installing.link)}>
+              {t("diag.releaseNotes")}<SquareArrowOutUpRight aria-hidden className="size-3" />
+            </Button>
+          </div>
+        </Dialog>
+      ) : null}
     </section>
   );
+}
+
+function InstallCommand({ label, command, copied, onCopy }: { label: string; command: string; copied: boolean; onCopy: () => void }) {
+  const { t } = useI18n();
+  return (
+    <div>
+      <div className="mb-1.5 flex items-center justify-between gap-2">
+        <span className="text-[12px] font-medium text-ink">{label}</span>
+        <Button onClick={onCopy} aria-label={`${t("diag.copyCommand")}: ${label}`}>
+          {copied ? <Check aria-hidden className="size-3.5" /> : <Copy aria-hidden className="size-3.5" />}
+          {copied ? t("diag.copied") : t("diag.copyCommand")}
+        </Button>
+      </div>
+      <CodeBlock text={command} />
+    </div>
+  );
+}
+
+function copy(id: string, command: string, setCopied: (value: string | null) => void) {
+  if (!navigator.clipboard) {
+    setCopied(null);
+    return;
+  }
+  navigator.clipboard.writeText(command).then(() => setCopied(id), () => setCopied(null));
 }
 
 // ---------------------------------------------------------------------------

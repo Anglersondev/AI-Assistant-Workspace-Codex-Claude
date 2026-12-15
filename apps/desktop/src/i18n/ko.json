@@ -98,7 +98,7 @@
   "diag.reportNoDoctors": "위 점검 결과를 보고서에 넣으려면 먼저 실행하세요.",
   "diag.building": "보고서를 만드는 중…",
   "diag.copy": "복사",
-  "diag.copied": "복사했습니다.",
+  "diag.copied": "복사됨",
   "diag.copyFailed": "여기서는 복사할 수 없습니다. 파일로 저장하세요.",
   "diag.save": "다른 이름으로 저장…",
   "diag.saved": "{path}에 저장했습니다",
@@ -876,5 +876,17 @@
   "err.diag.bad_extension": "보고서를 .md 또는 .txt로 저장하세요: {detail}",
   "err.update.no_git": "공식 버전을 읽으려면 Git이 필요합니다. Git을 설치한 뒤 다시 시도하세요.",
   "err.update.check_failed": "버전을 읽을 수 없습니다: {detail}",
-  "err.update.unknown_run": "이 업데이트는 더 이상 진행 중이 아닙니다."
+  "err.update.unknown_run": "이 업데이트는 더 이상 진행 중이 아닙니다.",
+  "diag.installCli": "설치 안내",
+  "diag.installTitle": "{name} 설치",
+  "diag.installHint": "운영 체제에 맞는 공식 명령을 복사해 터미널에 붙여 넣으세요. Workspace가 설치 명령을 대신 실행하지 않습니다.",
+  "diag.installCommand": "npm으로 설치 또는 업데이트",
+  "diag.updateCommand": "수동 업데이트",
+  "diag.macLinux": "macOS 또는 Linux",
+  "diag.windowsPowerShell": "Windows PowerShell",
+  "diag.claudeAutoUpdate": "Claude Code 네이티브 설치는 백그라운드에서 자동 업데이트됩니다. Homebrew와 WinGet은 각 패키지 관리자의 업데이트 명령을 사용하세요.",
+  "diag.officialGuide": "공식 설치 가이드",
+  "diag.releaseNotes": "릴리스 노트",
+  "diag.copyCommand": "명령 복사",
+  "diag.commandCopied": "명령을 클립보드에 복사했습니다."
 }

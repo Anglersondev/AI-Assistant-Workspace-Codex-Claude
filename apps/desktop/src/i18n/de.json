@@ -98,7 +98,7 @@
   "diag.reportNoDoctors": "Führen Sie zuerst die Prüfungen oben aus, wenn ihr Ergebnis im Bericht stehen soll.",
   "diag.building": "Bericht wird erstellt…",
   "diag.copy": "Kopieren",
-  "diag.copied": "Kopiert.",
+  "diag.copied": "Kopiert",
   "diag.copyFailed": "Kopieren ist hier nicht möglich. Speichern Sie ihn stattdessen als Datei.",
   "diag.save": "Sichern unter…",
   "diag.saved": "Gespeichert in {path}",
@@ -876,5 +876,17 @@
   "err.diag.bad_extension": "Speichern Sie den Bericht als .md oder .txt: {detail}",
   "err.update.no_git": "Zum Lesen der offiziellen Versionen wird Git benötigt. Installieren Sie Git und versuchen Sie es erneut.",
   "err.update.check_failed": "Die Versionen konnten nicht gelesen werden: {detail}",
-  "err.update.unknown_run": "Dieses Update läuft nicht mehr."
+  "err.update.unknown_run": "Dieses Update läuft nicht mehr.",
+  "diag.installCli": "Installationsanleitung",
+  "diag.installTitle": "{name} installieren",
+  "diag.installHint": "Kopieren Sie den offiziellen Befehl für Ihr Betriebssystem in ein Terminal. Der Workspace führt Installationsbefehle nicht selbst aus.",
+  "diag.installCommand": "Mit npm installieren oder aktualisieren",
+  "diag.updateCommand": "Manuelles Update",
+  "diag.macLinux": "macOS oder Linux",
+  "diag.windowsPowerShell": "Windows PowerShell",
+  "diag.claudeAutoUpdate": "Native Claude-Code-Installationen aktualisieren sich im Hintergrund. Homebrew und WinGet verwenden den Update-Befehl ihres Paketmanagers.",
+  "diag.officialGuide": "Offizielle Installationsanleitung",
+  "diag.releaseNotes": "Versionshinweise",
+  "diag.copyCommand": "Befehl kopieren",
+  "diag.commandCopied": "Befehl in die Zwischenablage kopiert."
 }

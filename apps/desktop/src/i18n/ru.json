@@ -98,7 +98,7 @@
   "diag.reportNoDoctors": "Сначала запустите проверки выше, если хотите видеть их результат в отчёте.",
   "diag.building": "Создание отчёта…",
   "diag.copy": "Копировать",
-  "diag.copied": "Скопировано.",
+  "diag.copied": "Скопировано",
   "diag.copyFailed": "Здесь скопировать не удалось. Сохраните отчёт в файл.",
   "diag.save": "Сохранить как…",
   "diag.saved": "Сохранено в {path}",
@@ -876,5 +876,17 @@
   "err.diag.bad_extension": "Сохраните отчёт в формате .md или .txt: {detail}",
   "err.update.no_git": "Чтобы читать официальные версии, нужен Git. Установите Git и попробуйте снова.",
   "err.update.check_failed": "Не удалось прочитать версии: {detail}",
-  "err.update.unknown_run": "Это обновление больше не выполняется."
+  "err.update.unknown_run": "Это обновление больше не выполняется.",
+  "diag.installCli": "Инструкции по установке",
+  "diag.installTitle": "Установить {name}",
+  "diag.installHint": "Скопируйте официальную команду для вашей операционной системы в терминал. Workspace не запускает команды установки за вас.",
+  "diag.installCommand": "Установить или обновить через npm",
+  "diag.updateCommand": "Обновить вручную",
+  "diag.macLinux": "macOS или Linux",
+  "diag.windowsPowerShell": "Windows PowerShell",
+  "diag.claudeAutoUpdate": "Нативная установка Claude Code обновляется в фоновом режиме. Homebrew и WinGet используют команду обновления своего пакетного менеджера.",
+  "diag.officialGuide": "Официальное руководство по установке",
+  "diag.releaseNotes": "Примечания к выпуску",
+  "diag.copyCommand": "Копировать команду",
+  "diag.commandCopied": "Команда скопирована в буфер обмена."
 }

@@ -98,7 +98,7 @@
   "diag.reportNoDoctors": "Lancez d’abord les diagnostics ci-dessus si vous voulez leur résultat dans le rapport.",
   "diag.building": "Création du rapport…",
   "diag.copy": "Copier",
-  "diag.copied": "Copié.",
+  "diag.copied": "Copié",
   "diag.copyFailed": "Impossible de copier ici. Enregistrez-le plutôt dans un fichier.",
   "diag.save": "Enregistrer sous…",
   "diag.saved": "Enregistré dans {path}",
@@ -876,5 +876,17 @@
   "err.diag.bad_extension": "Enregistrez le rapport en .md ou .txt : {detail}",
   "err.update.no_git": "Git est nécessaire pour lire les versions officielles. Installez Git et réessayez.",
   "err.update.check_failed": "Impossible de lire les versions : {detail}",
-  "err.update.unknown_run": "Cette mise à jour n’est plus en cours."
+  "err.update.unknown_run": "Cette mise à jour n’est plus en cours.",
+  "diag.installCli": "Instructions d’installation",
+  "diag.installTitle": "Installer {name}",
+  "diag.installHint": "Copiez la commande officielle de votre système dans un terminal. Workspace n’exécute pas les commandes d’installation à votre place.",
+  "diag.installCommand": "Installer ou mettre à jour avec npm",
+  "diag.updateCommand": "Mise à jour manuelle",
+  "diag.macLinux": "macOS ou Linux",
+  "diag.windowsPowerShell": "Windows PowerShell",
+  "diag.claudeAutoUpdate": "L’installation native de Claude Code se met à jour en arrière-plan. Homebrew et WinGet utilisent la commande de mise à jour de leur gestionnaire.",
+  "diag.officialGuide": "Guide d’installation officiel",
+  "diag.releaseNotes": "Notes de version",
+  "diag.copyCommand": "Copier la commande",
+  "diag.commandCopied": "Commande copiée dans le presse-papiers."
 }

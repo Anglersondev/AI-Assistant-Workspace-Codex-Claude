@@ -8,9 +8,9 @@
 
 A local-first desktop workspace for **OpenAI Codex CLI** and **Claude Code**, built with **Tauri, Rust, React and TypeScript**, with integrated terminals, account-specific configuration folders, **RTK** controls and **Microsoft TokenEconomizer** integration.
 
-### [Download AI Assistant Workspace 1.0.0 · Build 2](https://github.com/Anglersondev/AI-Assistant-Workspace-Codex-Claude/releases/tag/v1.0.0-build.2)
+### [Download AI Assistant Workspace 1.0.0](https://github.com/Anglersondev/AI-Assistant-Workspace-Codex-Claude/releases/latest)
 
-**[Installers for macOS, Windows and Linux](https://github.com/Anglersondev/AI-Assistant-Workspace-Codex-Claude/releases/tag/v1.0.0-build.2)** · [Installation guide](docs/GETTING_STARTED.md) · [Website](https://anglerson.com.br)
+**[Installers for macOS, Windows and Linux](https://github.com/Anglersondev/AI-Assistant-Workspace-Codex-Claude/releases/latest)** · [Installation guide](docs/GETTING_STARTED.md) · [Website](https://anglerson.com.br)
 
 ![Version 1.0.0](https://img.shields.io/badge/version-1.0.0-0065d0)
 ![Public preview](https://img.shields.io/badge/status-public%20preview-d99a22)
@@ -19,7 +19,7 @@ A local-first desktop workspace for **OpenAI Codex CLI** and **Claude Code**, bu
 
 </div>
 
-> **1.0.0 · Build 2** is a public preview with Projects, Git and Worktrees, the prompt library, Diagnostics, Settings, and import from Assistente IA. Choose your platform in the release Assets. The first 1.0.0 build is still available under its original tag.
+> **1.0.0** is a public preview with Projects, Git and Worktrees, the prompt library, Diagnostics, Settings, and import from Assistente IA. Choose your platform in the release Assets.
 
 ![AI Assistant Workspace overview in English](docs/images/overview-en.png)
 
@@ -46,7 +46,7 @@ A typical session is: **choose a folder → choose an agent and account → revi
 
 ## Download and installation
 
-The latest release is **1.0.0 · Build 2**. The [release page](https://github.com/Anglersondev/AI-Assistant-Workspace-Codex-Claude/releases/tag/v1.0.0-build.2) contains installers, release notes, screenshots and SHA-256 checksums. Match the installer to your operating system and CPU architecture.
+The [latest release](https://github.com/Anglersondev/AI-Assistant-Workspace-Codex-Claude/releases/latest) contains installers, release notes, screenshots and SHA-256 checksums. Match the installer to your operating system and CPU architecture.
 
 | Platform | What to look for in release Assets | Installation |
 | --- | --- | --- |
@@ -73,6 +73,24 @@ The macOS package uses an **ad-hoc signature**. It has no Apple Developer ID sig
 
 The app can detect a missing CLI, but it does not include Codex or Claude binaries, provider subscriptions, API keys or model credits. Internet access is needed for provider-backed agent work and for downloading or updating integrations.
 
+### Install or update the agent CLIs from a terminal
+
+If **Diagnostics** reports a CLI as missing, select **Install instructions** to copy the official command for your operating system and open the vendor's installation guide. The app shows the commands; you run them in your terminal and complete sign-in with the provider.
+
+**Codex CLI**
+
+- macOS or Linux: `curl -fsSL https://chatgpt.com/codex/install.sh | sh`
+- Windows: `npm install -g @openai/codex@latest` (requires Node.js and npm)
+- Update: run `codex update` in a terminal.
+
+**Claude Code**
+
+- macOS or Linux: `curl -fsSL https://claude.ai/install.sh | bash`
+- Windows PowerShell: `irm https://claude.ai/install.ps1 | iex`
+- Update: the native installer updates in the background; run `claude update` for a manual update. Homebrew and WinGet installs use their package manager's upgrade command.
+
+These commands and update behavior are controlled by OpenAI and Anthropic and may change. The links in **Diagnostics** open the current official instructions. The Workspace checks versions when you request a check; it does not install CLIs silently. Its own release check is informational: replacing the desktop app still requires downloading and installing a release. The macOS build is not notarized and the release workflow does not yet publish signed app-update metadata, so unattended app updates are not enabled.
+
 ## Your first session, step by step
 
 1. **Open Overview.** Select **Check again**. The app checks the tools available on this computer and shows the detected version, executable path and agent sign-in state when available.
@@ -97,7 +115,7 @@ When a required tool is missing or its capabilities cannot be read, the app show
 | **Worktrees** | Create one Git worktree per agent and task, open a session in it, compare its branch with the base branch, remove it safely and clean up stale entries. |
 | **Integrations** | Inspect and manage RTK and Microsoft TokenEconomizer. Choose the account before making an account-specific change. |
 | **Library** | Browse ready-made prompts and your own, mark favorites, start a session with a prompt, or add it to a project as a skill that both agents can use. |
-| **Diagnostics** | See the system and tool versions, run the official `codex doctor` and `claude doctor` checks, check for updates when you ask, update Codex CLI and Claude Code through their own `update` command, and copy or save a report with personal data removed. |
+| **Diagnostics** | See system and tool versions, open official installation commands when a CLI is missing, run the `codex doctor` and `claude doctor` checks, check versions on request, update the CLIs through their own commands and copy or save a report with personal data removed. |
 | **Settings** | Choose appearance, language, terminal defaults and where new sessions open, read the keyboard shortcuts, see what stays private, reset interface preferences, import from version 1, and read About. |
 
 Press `⌘K` on macOS or `Ctrl+Shift+P` on Windows and Linux to open the command palette. Search for a page, action, theme, language or project by name.
@@ -343,13 +361,13 @@ The app collects no telemetry. It goes online only when you ask:
 
 The backend prepares executable paths and argument lists, validates supported options and keeps the interface from directly choosing arbitrary integration commands. macOS system-terminal launching has a dedicated quoted-script path, with regression tests for shell argument escaping. For implementation details, see the original [security notes](docs/seguranca.md) and [design decisions](docs/decisoes.md).
 
-## What changed in 1.0.0 · Build 2
+## What changed in 1.0.0
 
-Build 2 adds working Projects, Worktrees, Library, Diagnostics and Settings screens, a command palette, and import from Assistente IA. The application still displays version 1.0.0. The changelog covers the features and fixes in this build. [Changelog](CHANGELOG.md)
+This release includes Projects, Worktrees, Library, Diagnostics and Settings, a command palette, and import from Assistente IA. Diagnostics also makes the official Codex and Claude Code installation commands available to copy. [Changelog](CHANGELOG.md)
 
 The desktop app was exercised with sample projects on Linux and macOS. On macOS, Projects opened a sample Git repository and `⌘K` opened the command palette. Automated tests and lint ran on macOS, Windows and Linux. Importing real macOS preferences, per-account Keychain sign-ins, first-session TokenEconomizer hook approval and authenticated coding sessions remain open validation items.
 
-Store distribution and automatic app updates are not included. Diagnostics checks version numbers for the app and its agents. For Build 2, download the installer from this page because both builds display version 1.0.0.
+Diagnostics checks version numbers for the app and its agents. To update the Workspace, download the installer from the [latest release](https://github.com/Anglersondev/AI-Assistant-Workspace-Codex-Claude/releases/latest). Native Claude Code installations can update in the background.
 
 See the [roadmap](docs/ROADMAP.md), [validation record](docs/VALIDATION.md) and original [feature matrix](docs/matriz-funcionalidades.md) for the evidence and remaining work. Planned features have no promised delivery date.
 
@@ -447,7 +465,7 @@ The CI checks frontend types/tests, Rust formatting/lint/tests and app compilati
 - [Security policy](SECURITY.md): private vulnerability reporting.
 - [Support](SUPPORT.md): information to include in a bug report.
 
-The 12 release screenshots were captured on macOS with the app in English, the blue accent, and a sample project where applicable.
+The release screenshots were captured on macOS with the app in English, the blue accent, and a sample project where applicable.
 
 Original engineering documents are preserved in Brazilian Portuguese: [architecture](docs/arquitetura.md), [decisions](docs/decisoes.md), [integration research and evidence](docs/integracoes.md), [security](docs/seguranca.md) and the [feature matrix](docs/matriz-funcionalidades.md).
 

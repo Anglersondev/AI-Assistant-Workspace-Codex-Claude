@@ -15,7 +15,7 @@ The 1.0.0 Build 2 installers include Projects, Worktrees, Library, Diagnostics, 
 | Prompt library and checkpoints | Prompt library with ready-made and own prompts, usable in a session or as a project skill; checkpoints in the project's progress file (`DOCS/PROGRESS.md` in English) |
 | Diagnostics and settings | Official `codex doctor` / `claude doctor` checks, update checks against official release tags, a shareable report with personal data removed, a full Settings page and a command palette |
 | Migration from the previous app | Imports recent and favorite projects, the folder for new projects, the language and each project's agent from version 1 (Assistente IA), after a preview; never credentials |
-| Store distribution and automatic app updates | Not included. Diagnostics reports when a newer version of the app, Codex CLI or Claude Code is published |
+| Store distribution and automatic app updates | Not included. Diagnostics reports versions on request; install guidance links to official CLI installers, while desktop app updates still require a release installer |
 
 ## Validation still needed
 

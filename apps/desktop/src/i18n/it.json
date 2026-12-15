@@ -98,7 +98,7 @@
   "diag.reportNoDoctors": "Esegui prima i controlli qui sopra se vuoi il loro risultato nel rapporto.",
   "diag.building": "Creazione del rapporto…",
   "diag.copy": "Copia",
-  "diag.copied": "Copiato.",
+  "diag.copied": "Copiato",
   "diag.copyFailed": "Impossibile copiare qui. Salvalo come file.",
   "diag.save": "Salva come…",
   "diag.saved": "Salvato in {path}",
@@ -876,5 +876,17 @@
   "err.diag.bad_extension": "Salva il rapporto come .md o .txt: {detail}",
   "err.update.no_git": "Serve Git per leggere le versioni ufficiali. Installa Git e riprova.",
   "err.update.check_failed": "Impossibile leggere le versioni: {detail}",
-  "err.update.unknown_run": "Questo aggiornamento non è più in corso."
+  "err.update.unknown_run": "Questo aggiornamento non è più in corso.",
+  "diag.installCli": "Istruzioni di installazione",
+  "diag.installTitle": "Installa {name}",
+  "diag.installHint": "Copia il comando ufficiale per il tuo sistema operativo in un terminale. Workspace non esegue i comandi di installazione per te.",
+  "diag.installCommand": "Installa o aggiorna con npm",
+  "diag.updateCommand": "Aggiornamento manuale",
+  "diag.macLinux": "macOS o Linux",
+  "diag.windowsPowerShell": "Windows PowerShell",
+  "diag.claudeAutoUpdate": "L’installazione nativa di Claude Code si aggiorna in background. Homebrew e WinGet usano il comando di aggiornamento del gestore pacchetti.",
+  "diag.officialGuide": "Guida ufficiale all’installazione",
+  "diag.releaseNotes": "Note di rilascio",
+  "diag.copyCommand": "Copia comando",
+  "diag.commandCopied": "Comando copiato negli appunti."
 }

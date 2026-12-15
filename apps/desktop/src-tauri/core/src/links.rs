@@ -1,7 +1,5 @@
-//! The app's own web links (the author's site, the donation page and the
-//! release pages of the app and of both agents), opened in the default
-//! browser. The interface names a link; it never sends a URL,
-//! so no other address can be opened through this path.
+//! The app's web links, opened in the default browser. The interface names a
+//! link; it never sends a URL, so no other address can be opened through this path.
 
 use std::path::PathBuf;
 
@@ -22,15 +20,21 @@ pub enum Link {
     CodexReleases,
     /// Claude Code's change log.
     ClaudeChangelog,
+    /// Official Codex CLI installation guide.
+    CodexInstall,
+    /// Official Claude Code installation guide.
+    ClaudeInstall,
 }
 
 impl Link {
-    pub const ALL: [Link; 5] = [
+    pub const ALL: [Link; 7] = [
         Link::Website,
         Link::Donate,
         Link::AppReleases,
         Link::CodexReleases,
         Link::ClaudeChangelog,
+        Link::CodexInstall,
+        Link::ClaudeInstall,
     ];
 
     pub fn url(self) -> &'static str {
@@ -44,6 +48,8 @@ impl Link {
             Link::ClaudeChangelog => {
                 "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md"
             }
+            Link::CodexInstall => "https://developers.openai.com/codex/cli",
+            Link::ClaudeInstall => "https://code.claude.com/docs/en/setup",
         }
     }
 }
@@ -110,6 +116,14 @@ mod tests {
     fn links_are_fixed_https_addresses() {
         assert_eq!(Link::Website.url(), "https://anglerson.com.br");
         assert_eq!(Link::Donate.url(), "https://pixgg.com/Anglerson");
+        assert_eq!(
+            Link::CodexInstall.url(),
+            "https://developers.openai.com/codex/cli"
+        );
+        assert_eq!(
+            Link::ClaudeInstall.url(),
+            "https://code.claude.com/docs/en/setup"
+        );
         for link in Link::ALL {
             assert!(link.url().starts_with("https://"));
         }

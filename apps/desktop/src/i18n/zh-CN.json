@@ -98,7 +98,7 @@
   "diag.reportNoDoctors": "如果希望报告包含上方检查的结果，请先运行它们。",
   "diag.building": "正在生成报告…",
   "diag.copy": "复制",
-  "diag.copied": "已复制。",
+  "diag.copied": "已复制",
   "diag.copyFailed": "无法在此复制。请改为保存为文件。",
   "diag.save": "另存为…",
   "diag.saved": "已保存到 {path}",
@@ -876,5 +876,17 @@
   "err.diag.bad_extension": "请将报告保存为 .md 或 .txt：{detail}",
   "err.update.no_git": "读取官方版本需要 Git。请安装 Git 后重试。",
   "err.update.check_failed": "无法读取版本：{detail}",
-  "err.update.unknown_run": "此更新已不在进行中。"
+  "err.update.unknown_run": "此更新已不在进行中。",
+  "diag.installCli": "安装说明",
+  "diag.installTitle": "安装 {name}",
+  "diag.installHint": "将适用于你操作系统的官方命令复制到终端。Workspace 不会替你运行安装命令。",
+  "diag.installCommand": "使用 npm 安装或更新",
+  "diag.updateCommand": "手动更新",
+  "diag.macLinux": "macOS 或 Linux",
+  "diag.windowsPowerShell": "Windows PowerShell",
+  "diag.claudeAutoUpdate": "原生安装的 Claude Code 会在后台自动更新。Homebrew 和 WinGet 安装请使用各自软件包管理器的更新命令。",
+  "diag.officialGuide": "官方安装指南",
+  "diag.releaseNotes": "发行说明",
+  "diag.copyCommand": "复制命令",
+  "diag.commandCopied": "命令已复制到剪贴板。"
 }

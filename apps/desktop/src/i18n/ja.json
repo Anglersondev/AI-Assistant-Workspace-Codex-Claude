@@ -98,7 +98,7 @@
   "diag.reportNoDoctors": "上のチェックの結果をレポートに含めたい場合は、先に実行してください。",
   "diag.building": "レポートを作成しています…",
   "diag.copy": "コピー",
-  "diag.copied": "コピーしました。",
+  "diag.copied": "コピーしました",
   "diag.copyFailed": "ここではコピーできません。ファイルとして保存してください。",
   "diag.save": "名前を付けて保存…",
   "diag.saved": "{path} に保存しました",
@@ -876,5 +876,17 @@
   "err.diag.bad_extension": "レポートは .md または .txt で保存してください：{detail}",
   "err.update.no_git": "公式リリースを読み取るには Git が必要です。Git をインストールしてもう一度お試しください。",
   "err.update.check_failed": "リリースを読み取れませんでした：{detail}",
-  "err.update.unknown_run": "このアップデートはもう実行されていません。"
+  "err.update.unknown_run": "このアップデートはもう実行されていません。",
+  "diag.installCli": "インストール手順",
+  "diag.installTitle": "{name}をインストール",
+  "diag.installHint": "お使いのOS用の公式コマンドをコピーしてターミナルに貼り付けてください。Workspaceがインストールコマンドを実行することはありません。",
+  "diag.installCommand": "npmでインストールまたは更新",
+  "diag.updateCommand": "手動更新",
+  "diag.macLinux": "macOSまたはLinux",
+  "diag.windowsPowerShell": "Windows PowerShell",
+  "diag.claudeAutoUpdate": "Claude Codeのネイティブインストールはバックグラウンドで自動更新されます。HomebrewとWinGetは各パッケージマネージャーの更新コマンドを使います。",
+  "diag.officialGuide": "公式インストールガイド",
+  "diag.releaseNotes": "リリースノート",
+  "diag.copyCommand": "コマンドをコピー",
+  "diag.commandCopied": "コマンドをクリップボードにコピーしました。"
 }

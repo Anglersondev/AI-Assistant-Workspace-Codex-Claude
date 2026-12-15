@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.0 · Build 1 — CLI setup refresh
+
+- Diagnostics shows copyable installation and update commands for Codex CLI and Claude Code, with links to the official setup guides. When a tool is missing, its installation instructions are available before running the online version check.
+- The desktop app is updated by downloading the latest installer. Native Claude Code installations can update in the background.
+
 ## 1.0.0 · Build 2 — 2026-12-15
 
 Project management, worktrees, the prompt library, diagnostics, a full Settings page and the import from version 1 join the terminal, account, RTK and TokenEconomizer work of 1.0.0.
