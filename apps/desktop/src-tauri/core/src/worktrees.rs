@@ -200,13 +200,9 @@ pub fn names(repo: &Path, agent: Agent, task: &str) -> Result<(PathBuf, String)>
 /// the top folder of a repository with at least one commit.
 pub fn create(program: &Path, repo: &Path, agent: Agent, task: &str) -> Result<Worktree> {
     let repo = fs::canonicalize(repo)?;
-    let top = git::root(program, &repo)?;
-    if !top.as_deref().is_some_and(|t| same(t, &repo)) {
-        return Err(CoreError::rule(
-            "worktree.need_repo",
-            repo.display().to_string(),
-        ));
-    }
+    let top = git::root(program, &repo)?
+        .filter(|path| same(path, &repo))
+        .ok_or_else(|| CoreError::rule("worktree.need_repo", repo.display().to_string()))?;
     let head = git::run(&call(program, &repo).args([
         "rev-parse",
         "--verify",
@@ -219,7 +215,9 @@ pub fn create(program: &Path, repo: &Path, agent: Agent, task: &str) -> Result<W
             repo.display().to_string(),
         ));
     }
-    let (target, branch) = names(&repo, agent, task)?;
+    // Use Git's path spelling for the worktree argument. On Windows Rust's
+    // canonical path can start with a verbatim prefix Git cannot use here.
+    let (target, branch) = names(&top, agent, task)?;
     let branch_exists = git::run(&call(program, &repo).args([
         "show-ref",
         "--verify",

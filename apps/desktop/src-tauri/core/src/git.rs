@@ -37,9 +37,19 @@ pub fn checked(invocation: &Invocation) -> Result<Output> {
     } else {
         Err(CoreError::Tool {
             program: "git".into(),
-            detail: first_line(&out),
+            detail: error_detail(&out),
         })
     }
+}
+
+fn error_detail(out: &Output) -> String {
+    let stderr = out.stderr.trim();
+    let text = if stderr.is_empty() {
+        out.stdout.trim()
+    } else {
+        stderr
+    };
+    text.chars().take(800).collect()
 }
 
 pub fn first_line(out: &Output) -> String {
