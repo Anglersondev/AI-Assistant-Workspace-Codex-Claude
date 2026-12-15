@@ -96,7 +96,13 @@ function AgentRow({ agent, view, onRun }: { agent: TeAgentView; view: TeView; on
         </div>
         <div className="flex shrink-0 flex-wrap items-center gap-2">
           {agentActions(agent, view).map((action) => (
-            <button key={action} type="button" className={action === "install" ? PRIMARY : SECONDARY} onClick={() => onRun(action)}>
+            <button
+              key={action}
+              type="button"
+              disabled={action === "install" && (!view.python?.ok || !view.git)}
+              className={action === "install" ? PRIMARY : SECONDARY}
+              onClick={() => onRun(action)}
+            >
               {t(ACTION_LABELS[action])}
             </button>
           ))}

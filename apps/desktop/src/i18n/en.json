@@ -889,5 +889,12 @@
   "err.diag.bad_extension": "Save the report as .md or .txt: {detail}",
   "err.update.no_git": "Git is needed to read the official releases. Install Git and try again.",
   "err.update.check_failed": "Could not read the releases: {detail}",
-  "err.update.unknown_run": "This update is no longer running."
+  "err.update.unknown_run": "This update is no longer running.",
+  "nav.instructions": "Instructions",
+  "guide.intro": "Install the tools, check their versions, and find the right place to update each one.",
+  "guide.codex": "Run the installer in your terminal, then run codex and sign in. The Windows command requires Node.js and npm. Use Diagnostics to check the version and run the health check.",
+  "guide.claude": "Run the installer in your terminal, then run claude and sign in. Native installs update in the background. If you used a package manager, update from the same manager.",
+  "guide.rtk": "Install RTK using a package manager or the official script. Open Integrations, choose the right account and preview the hook for each agent. Use the same installation method to update RTK.",
+  "guide.te": "You need Git, Python 3.10 or newer, and a signed-in Codex or Claude Code. In Integrations, choose the account, scroll to TokenEconomizer, and select Install next to the agent. Restart the agent, review any hook prompts, then check the plugin status. Use Update in the same panel. If the button is missing, check Python, Git and the agent status there first.",
+  "guide.copyFailed": "Could not copy. Select the command and copy it manually."
 }

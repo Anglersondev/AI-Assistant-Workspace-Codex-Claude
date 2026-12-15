@@ -889,5 +889,12 @@
   "err.diag.bad_extension": "Salve o relatório como .md ou .txt: {detail}",
   "err.update.no_git": "O Git é necessário para ler as versões oficiais. Instale o Git e tente de novo.",
   "err.update.check_failed": "Não foi possível ler as versões: {detail}",
-  "err.update.unknown_run": "Esta atualização não está mais em andamento."
+  "err.update.unknown_run": "Esta atualização não está mais em andamento.",
+  "nav.instructions": "Instruções",
+  "guide.intro": "Instale as ferramentas, confira as versões e saiba onde atualizar cada uma.",
+  "guide.codex": "Rode o instalador no terminal. Depois, execute codex e entre na sua conta. No Windows, o comando precisa de Node.js e npm. Use Diagnóstico para conferir a versão e verificar a instalação.",
+  "guide.claude": "Rode o instalador no terminal. Depois, execute claude e entre na sua conta. A instalação nativa atualiza em segundo plano. Se usou um gerenciador de pacotes, atualize pelo mesmo gerenciador.",
+  "guide.rtk": "Instale o RTK pelo gerenciador de pacotes ou pelo script oficial. Em Integrações, escolha a conta e visualize o hook de cada agente antes de ativar. Atualize pelo mesmo método que usou na instalação.",
+  "guide.te": "Você precisa de Git, Python 3.10 ou superior e uma conta conectada no Codex ou no Claude Code. Em Integrações, escolha a conta, vá até TokenEconomizer e clique em Instalar ao lado do agente. Reinicie o agente, revise os avisos de hooks e verifique o estado do plugin. Use Atualizar no mesmo painel. Se o botão não aparecer, confira ali o Python, o Git e o estado do agente.",
+  "guide.copyFailed": "Não foi possível copiar. Selecione o comando e copie manualmente."
 }

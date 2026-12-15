@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.0 · Setup guide refresh
+
+- Added an Instructions page for Codex CLI, Claude Code, RTK and Microsoft TokenEconomizer. Includes copyable commands, prerequisites and links to installation, update and diagnosis controls.
+- TokenEconomizer shows its missing prerequisites before installation and recognizes the Windows Python launcher.
+
 ## 1.0.0 · Build 1 — CLI setup refresh
 
 - Diagnostics shows copyable installation and update commands for Codex CLI and Claude Code, with links to the official setup guides. When a tool is missing, its installation instructions are available before running the online version check.

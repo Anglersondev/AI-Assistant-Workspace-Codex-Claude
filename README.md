@@ -119,6 +119,7 @@ When a required tool is missing or its capabilities cannot be read, the app show
 | **Worktrees** | Create one Git worktree per agent and task, open a session in it, compare its branch with the base branch, remove it safely and clean up stale entries. |
 | **Integrations** | Inspect and manage RTK and Microsoft TokenEconomizer. Choose the account before making an account-specific change. |
 | **Library** | Browse ready-made prompts and your own, mark favorites, start a session with a prompt, or add it to a project as a skill that both agents can use. |
+| **Instructions** | Find setup commands for Codex CLI, Claude Code and RTK. Follow the TokenEconomizer checklist for Python, Git, agent sign-in, hook review, and plugin updates. |
 | **Diagnostics** | See system and tool versions, open official installation commands when a CLI is missing, run the `codex doctor` and `claude doctor` checks, check versions on request, update the CLIs through their own commands and copy or save a report with personal data removed. |
 | **Settings** | Choose appearance, language, terminal defaults and where new sessions open, read the keyboard shortcuts, see what stays private, reset interface preferences, import from version 1, and read About. |
 
@@ -327,7 +328,7 @@ Appearance options include system/light/dark/black window themes and accent colo
 
 | Action | macOS | Windows / Linux |
 | --- | --- | --- |
-| Open sidebar pages in order | `⌘1` through `⌘8` | `Ctrl+1` through `Ctrl+8` |
+| Open sidebar pages in order | `⌘1` through `⌘9` | `Ctrl+1` through `Ctrl+9` |
 | Toggle sidebar | `Ctrl+⌘S` | `Ctrl+Shift+S` |
 | Toggle terminal focus mode | `Shift+⌘F` | `Ctrl+Shift+F` |
 | Open the command palette | `⌘K` | `Ctrl+Shift+P` |

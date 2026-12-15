@@ -888,5 +888,12 @@
   "diag.officialGuide": "官方安装指南",
   "diag.releaseNotes": "发行说明",
   "diag.copyCommand": "复制命令",
-  "diag.commandCopied": "命令已复制到剪贴板。"
+  "diag.commandCopied": "命令已复制到剪贴板。",
+  "nav.instructions": "使用说明",
+  "guide.intro": "安装工具、检查版本，并找到更新入口。",
+  "guide.codex": "在终端运行安装命令，然后运行 codex 并登录。Windows 命令需要 Node.js 和 npm。可在诊断页面检查安装。",
+  "guide.claude": "在终端运行安装命令，然后运行 claude 并登录。原生安装会在后台更新。通过包管理器安装时，请用同一包管理器更新。",
+  "guide.rtk": "通过包管理器或官方脚本安装 RTK。在集成页面选择账号，先预览每个代理的钩子，再启用。请用相同的方式更新 RTK。",
+  "guide.te": "需要 Git、Python 3.10 或更高版本，并登录 Codex 或 Claude Code。在集成页面选账号，找到 TokenEconomizer，点击代理旁的安装。重启代理，检查钩子提示和插件状态。在同一面板更新。",
+  "guide.copyFailed": "复制失败。请选择命令并手动复制。"
 }

@@ -69,7 +69,7 @@ const PYTHON_NAMES: [&str; 8] = [
 pub fn find_python() -> Option<Python> {
     let mut first_old: Option<Python> = None;
     let names: &[&str] = if cfg!(windows) {
-        &["python3", "python"]
+        &["python3", "python", "py"]
     } else {
         &PYTHON_NAMES
     };
@@ -77,12 +77,15 @@ pub fn find_python() -> Option<Python> {
         let Some(path) = process::find_program(name) else {
             continue;
         };
-        let call = Invocation::new(&path)
-            .arg("--version")
-            .timeout(Duration::from_secs(8));
+        let call = Invocation::new(&path);
+        let call = if name == &"py" { call.arg("-3") } else { call };
+        let call = call.arg("--version").timeout(Duration::from_secs(8));
         let Ok(out) = process::run(&call) else {
             continue;
         };
+        if !out.success() {
+            continue;
+        }
         let text = if out.stdout.trim().is_empty() {
             &out.stderr
         } else {

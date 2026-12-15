@@ -1,5 +1,6 @@
 import {
   BookOpen,
+  BookOpenCheck,
   FolderKanban,
   GitBranch,
   LayoutDashboard,
@@ -19,7 +20,8 @@ export type PageId =
   | "integrations"
   | "library"
   | "diagnostics"
-  | "settings";
+  | "settings"
+  | "instructions";
 
 export interface PageEntry {
   id: PageId;
@@ -27,7 +29,7 @@ export interface PageEntry {
   icon: LucideIcon;
 }
 
-/** Sidebar order. The position is also the keyboard shortcut (⌘/Ctrl + 1–8). */
+/** Sidebar order. The position is also the keyboard shortcut (⌘/Ctrl + 1–9). */
 export const PAGES: readonly PageEntry[] = [
   { id: "overview", label: "nav.overview", icon: LayoutDashboard },
   { id: "projects", label: "nav.projects", icon: FolderKanban },
@@ -37,6 +39,7 @@ export const PAGES: readonly PageEntry[] = [
   { id: "library", label: "nav.library", icon: BookOpen },
   { id: "diagnostics", label: "nav.diagnostics", icon: Stethoscope },
   { id: "settings", label: "nav.settings", icon: Settings },
+  { id: "instructions", label: "nav.instructions", icon: BookOpenCheck },
 ];
 
 /** Maps ⌘/Ctrl + digit to a page; returns null for any other key. */
@@ -56,9 +59,9 @@ export type Shortcut = { kind: "page"; page: PageId } | { kind: "sidebar" } | { 
 type KeyInfo = Pick<KeyboardEvent, "key" | "metaKey" | "ctrlKey" | "altKey" | "shiftKey">;
 
 /**
- * Every app-wide shortcut. macOS: ⌘1–8 pages, ⌘, Settings (the system's
+ * Every app-wide shortcut. macOS: ⌘1–9 pages, ⌘, Settings (the system's
  * own), ⌃⌘S sidebar (the system's own "Show Sidebar"), ⇧⌘F focus mode and
- * ⌘K the command palette. Elsewhere: Ctrl+1–8, Ctrl+, , Ctrl+Shift+S,
+ * ⌘K the command palette. Elsewhere: Ctrl+1–9, Ctrl+, , Ctrl+Shift+S,
  * Ctrl+Shift+F and Ctrl+Shift+P (plain Ctrl+K deletes to the end of the line
  * in shells, so it stays with the terminal). Terminals let these through
  * (see XtermView).

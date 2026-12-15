@@ -24,10 +24,14 @@ pub enum Link {
     CodexInstall,
     /// Official Claude Code installation guide.
     ClaudeInstall,
+    /// RTK installation documentation.
+    RtkInstall,
+    /// Microsoft TokenEconomizer installation documentation.
+    TeInstall,
 }
 
 impl Link {
-    pub const ALL: [Link; 7] = [
+    pub const ALL: [Link; 9] = [
         Link::Website,
         Link::Donate,
         Link::AppReleases,
@@ -35,6 +39,8 @@ impl Link {
         Link::ClaudeChangelog,
         Link::CodexInstall,
         Link::ClaudeInstall,
+        Link::RtkInstall,
+        Link::TeInstall,
     ];
 
     pub fn url(self) -> &'static str {
@@ -50,6 +56,8 @@ impl Link {
             }
             Link::CodexInstall => "https://developers.openai.com/codex/cli",
             Link::ClaudeInstall => "https://code.claude.com/docs/en/setup",
+            Link::RtkInstall => "https://github.com/rtk-ai/rtk#install--forget",
+            Link::TeInstall => "https://github.com/microsoft/TokenEconomizer#quick-start",
         }
     }
 }

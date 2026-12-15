@@ -888,5 +888,12 @@
   "diag.officialGuide": "공식 설치 가이드",
   "diag.releaseNotes": "릴리스 노트",
   "diag.copyCommand": "명령 복사",
-  "diag.commandCopied": "명령을 클립보드에 복사했습니다."
+  "diag.commandCopied": "명령을 클립보드에 복사했습니다.",
+  "nav.instructions": "설치 안내",
+  "guide.intro": "도구를 설치하고 버전을 확인하거나 업데이트하는 방법입니다.",
+  "guide.codex": "설치 후 codex를 실행해 로그인하세요. Windows 명령에는 Node.js와 npm이 필요합니다. 진단에서 설치 상태를 확인하세요.",
+  "guide.claude": "설치 후 claude를 실행해 로그인하세요. 네이티브 설치는 백그라운드에서 업데이트됩니다. 패키지 관리자로 설치했다면 같은 도구로 업데이트하세요.",
+  "guide.rtk": "패키지 관리자나 공식 스크립트로 RTK를 설치하세요. 통합 메뉴에서 계정을 선택하고 각 에이전트의 훅을 미리 확인하세요. 같은 방식으로 RTK를 업데이트하세요.",
+  "guide.te": "Git, Python 3.10 이상과 로그인된 Codex 또는 Claude Code가 필요합니다. 통합 메뉴에서 계정을 선택하고 TokenEconomizer에서 에이전트 옆의 설치를 선택하세요. 에이전트를 다시 시작하고 훅 안내와 플러그인 상태를 확인하세요. 같은 패널에서 업데이트할 수 있습니다.",
+  "guide.copyFailed": "복사할 수 없습니다. 명령을 선택해 직접 복사하세요."
 }

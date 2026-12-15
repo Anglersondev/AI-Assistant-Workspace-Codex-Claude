@@ -50,7 +50,7 @@ export async function call<T>(command: string, args?: Record<string, unknown>): 
 }
 
 /** The app's own links. The backend holds the addresses; the interface only names one. */
-export type AppLink = "website" | "donate" | "app_releases" | "codex_releases" | "claude_changelog" | "codex_install" | "claude_install";
+export type AppLink = "website" | "donate" | "app_releases" | "codex_releases" | "claude_changelog" | "codex_install" | "claude_install" | "rtk_install" | "te_install";
 
 export const ipc = {
   appInfo: () => call<AppInfo>("app_info"),

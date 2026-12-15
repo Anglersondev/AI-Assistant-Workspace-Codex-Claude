@@ -68,11 +68,12 @@ interface OverviewProps {
   checkRtk?: () => Promise<RtkStatus>;
   listProjects?: () => Promise<ListedProject[]>;
   onOpenProject?: (path: string) => void;
+  onOpenInstructions?: () => void;
   /** Shown under the title, such as the offer to import version 1's data. */
   banner?: ReactNode;
 }
 
-export function Overview({ check = ipc.probeTools, checkAuth = agentIpc.auth, checkRtk = rtkIpc.status, listProjects = projectsIpc.list, onOpenProject, banner }: OverviewProps) {
+export function Overview({ check = ipc.probeTools, checkAuth = agentIpc.auth, checkRtk = rtkIpc.status, listProjects = projectsIpc.list, onOpenProject, onOpenInstructions, banner }: OverviewProps) {
   const { t, language } = useI18n();
   const [recents, setRecents] = useState<ListedProject[] | null>(null);
   useEffect(() => {
@@ -140,7 +141,13 @@ export function Overview({ check = ipc.probeTools, checkAuth = agentIpc.auth, ch
       </section>
 
       <section>
-        <SectionTitle>{t("overview.integrations")}</SectionTitle>
+        <SectionTitle aside={onOpenInstructions ? (
+          <button type="button" onClick={onOpenInstructions} className="text-[12px] font-medium text-accent hover:underline">
+            {t("nav.instructions")}
+          </button>
+        ) : undefined}>
+          {t("overview.integrations")}
+        </SectionTitle>
         <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
           <ToolCard
             name="RTK"

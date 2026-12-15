@@ -1,3 +1,4 @@
+import { AGENT_INSTALL } from "../../lib/agentInstall";
 import { Check, ChevronRight, Copy, FileText, FolderOpen, RefreshCw, SquareArrowOutUpRight, Stethoscope } from "lucide-react";
 import { useCallback, useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
 import { Panel, SectionTitle } from "../../components/Panel";
@@ -333,14 +334,14 @@ function Updates({ probes, onOpenIntegrations, onChanged }: { probes: Probe[]; o
           <p className="mb-4 text-[12px] leading-relaxed text-ink-muted">{t("diag.installHint")}</p>
           {installing.agent === "codex" ? (
             <div className="space-y-4">
-              <InstallCommand label={t("diag.macLinux")} command="curl -fsSL https://chatgpt.com/codex/install.sh | sh" copied={copied === "codex-unix"} onCopy={() => copy("codex-unix", "curl -fsSL https://chatgpt.com/codex/install.sh | sh", setCopied)} />
-              <InstallCommand label={t("diag.windowsPowerShell")} command="npm install -g @openai/codex@latest" copied={copied === "codex-windows"} onCopy={() => copy("codex-windows", "npm install -g @openai/codex@latest", setCopied)} />
+              <InstallCommand label={t("diag.macLinux")} command={AGENT_INSTALL.codex.unix} copied={copied === "codex-unix"} onCopy={() => copy("codex-unix", AGENT_INSTALL.codex.unix, setCopied)} />
+              <InstallCommand label={t("diag.windowsPowerShell")} command={AGENT_INSTALL.codex.windows} copied={copied === "codex-windows"} onCopy={() => copy("codex-windows", AGENT_INSTALL.codex.windows, setCopied)} />
               <InstallCommand label={t("diag.updateCommand")} command="codex update" copied={copied === "codex-update"} onCopy={() => copy("codex-update", "codex update", setCopied)} />
             </div>
           ) : (
             <div className="space-y-4">
-              <InstallCommand label={t("diag.macLinux")} command="curl -fsSL https://claude.ai/install.sh | bash" copied={copied === "claude-unix"} onCopy={() => copy("claude-unix", "curl -fsSL https://claude.ai/install.sh | bash", setCopied)} />
-              <InstallCommand label={t("diag.windowsPowerShell")} command="irm https://claude.ai/install.ps1 | iex" copied={copied === "claude-windows"} onCopy={() => copy("claude-windows", "irm https://claude.ai/install.ps1 | iex", setCopied)} />
+              <InstallCommand label={t("diag.macLinux")} command={AGENT_INSTALL.claude.unix} copied={copied === "claude-unix"} onCopy={() => copy("claude-unix", AGENT_INSTALL.claude.unix, setCopied)} />
+              <InstallCommand label={t("diag.windowsPowerShell")} command={AGENT_INSTALL.claude.windows} copied={copied === "claude-windows"} onCopy={() => copy("claude-windows", AGENT_INSTALL.claude.windows, setCopied)} />
               <InstallCommand label={t("diag.updateCommand")} command="claude update" copied={copied === "claude-update"} onCopy={() => copy("claude-update", "claude update", setCopied)} />
               <p className="text-[11px] leading-relaxed text-ink-faint">{t("diag.claudeAutoUpdate")}</p>
             </div>

@@ -888,5 +888,12 @@
   "diag.officialGuide": "Guida ufficiale all’installazione",
   "diag.releaseNotes": "Note di rilascio",
   "diag.copyCommand": "Copia comando",
-  "diag.commandCopied": "Comando copiato negli appunti."
+  "diag.commandCopied": "Comando copiato negli appunti.",
+  "nav.instructions": "Istruzioni",
+  "guide.intro": "Installa gli strumenti, verifica le versioni e scopri dove aggiornarli.",
+  "guide.codex": "Esegui il programma di installazione, poi codex per accedere. Su Windows servono Node.js e npm. Verifica l’installazione in Diagnostica.",
+  "guide.claude": "Esegui il programma di installazione, poi claude per accedere. L’installazione nativa si aggiorna in background. Se hai usato un gestore pacchetti, usa lo stesso per gli aggiornamenti.",
+  "guide.rtk": "Installa RTK con un gestore pacchetti o lo script ufficiale. In Integrazioni, seleziona l’account e controlla l’hook di ogni agente. Usa lo stesso metodo per aggiornare RTK.",
+  "guide.te": "Servono Git, Python 3.10 o successivo e un accesso attivo a Codex o Claude Code. In Integrazioni, scegli l’account e seleziona Installa accanto all’agente in TokenEconomizer. Riavvia l’agente, controlla le richieste degli hook e lo stato del plugin. Aggiorna dallo stesso pannello.",
+  "guide.copyFailed": "Copia non riuscita. Seleziona il comando e copialo manualmente."
 }

@@ -41,6 +41,7 @@ const SettingsPage = lazy(() => import("./features/settings/SettingsPage").then(
 /** The palette's list and search load the first time it opens. */
 const AppPalette = lazy(() => import("./app/AppPalette").then((m) => ({ default: m.AppPalette })));
 const ImportDialog = lazy(() => import("./features/migration/ImportDialog").then((m) => ({ default: m.ImportDialog })));
+const InstructionsPage = lazy(() => import("./features/instructions/InstructionsPage").then((m) => ({ default: m.InstructionsPage })));
 const DiagnosticsPage = lazy(() => import("./features/diagnostics/DiagnosticsPage").then((m) => ({ default: m.DiagnosticsPage })));
 
 function systemPrefersDark(): boolean {
@@ -227,6 +228,7 @@ export function App({ check }: { check?: () => Promise<Probe[]> }) {
                 key={projectsVersion}
                 check={check}
                 onOpenProject={openProject}
+                onOpenInstructions={() => setPage("instructions")}
                 banner={v1Offer ? <V1Banner onImport={() => setImporting(true)} onLater={dismissV1} /> : null}
               />
             ) : page === "projects" ? (
@@ -246,6 +248,10 @@ export function App({ check }: { check?: () => Promise<Probe[]> }) {
             ) : page === "integrations" ? (
               <Suspense fallback={null}>
                 <IntegrationsPage />
+              </Suspense>
+            ) : page === "instructions" ? (
+              <Suspense fallback={null}>
+                <InstructionsPage onNavigate={setPage} />
               </Suspense>
             ) : page === "settings" ? (
               <Suspense fallback={null}>

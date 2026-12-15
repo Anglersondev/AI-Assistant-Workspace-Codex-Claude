@@ -4,14 +4,14 @@ import { PAGES, appShortcut, pageForShortcut, pageShortcutLabel, shortcutLabel }
 const key = (k: string, extra: Partial<KeyboardEvent> = {}) => ({ key: k, metaKey: false, ctrlKey: true, altKey: false, shiftKey: false, ...extra });
 
 describe("navigation", () => {
-  it("has the eight sections of the reference layout, in order", () => {
-    expect(PAGES.map((p) => p.id)).toEqual(["overview", "projects", "terminal", "worktrees", "integrations", "library", "diagnostics", "settings"]);
+  it("has the nine sections of the reference layout, in order", () => {
+    expect(PAGES.map((p) => p.id)).toEqual(["overview", "projects", "terminal", "worktrees", "integrations", "library", "diagnostics", "settings", "instructions"]);
   });
 
-  it("maps Ctrl/Cmd + 1–8 to pages and ignores everything else", () => {
+  it("maps Ctrl/Cmd + 1–9 to pages and ignores everything else", () => {
     expect(pageForShortcut(key("1"))).toBe("overview");
     expect(pageForShortcut(key("8", { ctrlKey: false, metaKey: true }))).toBe("settings");
-    expect(pageForShortcut(key("9"))).toBeNull();
+    expect(pageForShortcut(key("9"))).toBe("instructions");
     expect(pageForShortcut(key("0"))).toBeNull();
     expect(pageForShortcut(key("1", { ctrlKey: false }))).toBeNull();
     expect(pageForShortcut(key("1", { shiftKey: true }))).toBeNull();

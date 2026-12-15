@@ -27,10 +27,12 @@ Use the account controls in Terminal to add an account with separate Claude and 
 
 ## Enable token integrations
 
+Open **Instructions** for setup commands and a checklist for each tool. Use **Diagnostics** for CLI health and version checks. **Integrations** handles RTK and TokenEconomizer installation, updates and account settings.
+
 Open **Integrations** and choose the account first.
 
 - **RTK:** inspect the detected executable, preview hook changes, then apply them. The app creates a backup and checks RTK's own hook status afterward. RTK is optional.
-- **TokenEconomizer:** requires Python 3.10+, Git and a supported agent CLI. Review the installation steps and approve hooks inside the agent when requested. Choose a project before applying project settings. Profiles that call a model can incur additional token usage.
+- **TokenEconomizer:** requires Python 3.10+, Git and a supported agent CLI. Choose the signed-in agent and account, then click **Install** in the TokenEconomizer panel. If Python or Git is missing, install the prerequisite and click **Check again** in Integrations. After setup, restart the agent and review the hook prompts. If you are troubleshooting the two integrations, verify them separately before enabling both on the same account. Choose a project before applying project settings. Profiles that call a model can incur additional token usage.
 
 The app displays official tool output and status. A missing tool, unsupported version or failed check should be resolved before relying on the integration.
 
