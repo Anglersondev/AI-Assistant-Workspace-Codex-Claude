@@ -1,6 +1,6 @@
-# AI Assistant Workspace v1.0.0 · Build 1
-
 AI Assistant Workspace is a local-first desktop workspace for **OpenAI Codex CLI and Claude Code**. Run both coding agents side by side, keep separate configuration folders for company and personal accounts, and work across projects with an integrated terminal, Git worktrees and checkpoints.
+
+**New in this build:** Open **Diagnostics → Install instructions** to copy official CLI commands for macOS, Windows and Linux. Run the command in your terminal and return to Diagnostics to check the installed version.
 
 ## What's included
 
@@ -14,12 +14,24 @@ AI Assistant Workspace is a local-first desktop workspace for **OpenAI Codex CLI
 
 ## Download
 
-Choose the installer matching your operating system from the release assets: macOS Apple silicon, Windows x64 or Linux x64. See the [installation guide](https://github.com/Anglersondev/AI-Assistant-Workspace-Codex-Claude/blob/main/docs/GETTING_STARTED.md) before installing.
+| Platform | Download from Assets |
+| --- | --- |
+| macOS · Apple silicon | `.dmg` |
+| Windows · x64 | `.exe` or `.msi` |
+| Linux · x64 | `.deb`, `.rpm` or `.AppImage` |
+
+The Assets section also contains the source archive, English screenshots and SHA-256 checksums. Setup and prerequisites are covered in the [installation guide](https://github.com/Anglersondev/AI-Assistant-Workspace-Codex-Claude/blob/main/docs/GETTING_STARTED.md).
 
 Codex CLI and Claude Code are separate vendor tools; install and sign in to them before starting an agent session. The app does not include provider subscriptions, API keys or model credits. The app's own update check is informational; to update the desktop app, download and install the newer release. The macOS package is ad-hoc signed and not notarized.
 
 <details>
 <summary>English screenshots</summary>
+
+### CLI installation instructions
+
+![Codex CLI installation dialog in English](https://raw.githubusercontent.com/Anglersondev/AI-Assistant-Workspace-Codex-Claude/main/docs/images/install-codex-en.jpg)
+
+![Claude Code installation dialog in English](https://raw.githubusercontent.com/Anglersondev/AI-Assistant-Workspace-Codex-Claude/main/docs/images/install-claude-en.jpg)
 
 ### Overview
 
