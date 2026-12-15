@@ -10,14 +10,13 @@
 //! (docs/decisoes.md, D-06). The app never runs `cargo install rtk` from
 //! crates.io: that name belongs to another project (Rust Type Kit).
 
-use std::fmt;
 use std::path::{Component, Path, PathBuf};
-use std::time::Duration;
 
 use serde::{Deserialize, Serialize};
 
 use crate::integrations::rtk::{HookState, Identity, RtkStatus};
-use crate::process::{self, Invocation};
+use crate::process;
+use crate::releases;
 use crate::tools::ProbeState;
 
 pub const REPO_URL: &str = "https://github.com/rtk-ai/rtk";
@@ -27,7 +26,6 @@ pub const SCRIPT_COMMAND: &str =
     "curl -fsSL https://raw.githubusercontent.com/rtk-ai/rtk/refs/heads/master/install.sh | sh";
 /// The winget package id, from the README.
 const WINGET_ID: &str = "rtk-ai.rtk";
-const LS_REMOTE_TIMEOUT: Duration = Duration::from_secs(20);
 
 // ---------------------------------------------------------------------------
 // How the installed RTK got there
@@ -347,59 +345,18 @@ pub fn seen(status: &RtkStatus) -> Seen {
 // ---------------------------------------------------------------------------
 // Versions
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize)]
-pub struct Version {
-    pub major: u64,
-    pub minor: u64,
-    pub patch: u64,
-}
+pub use crate::releases::{UpdateCheck, Version, parse_version};
 
-impl fmt::Display for Version {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "{}.{}.{}", self.major, self.minor, self.patch)
-    }
-}
-
-/// `X.Y.Z`, optionally after a `v`, with nothing else.
-fn exact_version(text: &str) -> Option<Version> {
-    let text = text.strip_prefix('v').unwrap_or(text);
-    let mut parts = text.split('.');
-    let mut next = || -> Option<u64> {
-        let part = parts.next()?;
-        (!part.is_empty() && part.bytes().all(|b| b.is_ascii_digit()))
-            .then(|| part.parse().ok())
-            .flatten()
-    };
-    let version = Version {
-        major: next()?,
-        minor: next()?,
-        patch: next()?,
-    };
-    parts.next().is_none().then_some(version)
-}
-
-/// The version in `rtk --version` output, such as `rtk 1.3.0`.
-pub fn parse_version(text: &str) -> Option<Version> {
-    text.split_whitespace().find_map(exact_version)
-}
+/// RTK's repository, for `releases::latest`.
+pub const SOURCE: releases::Source = releases::Source {
+    repo: REPO_URL,
+    tag_prefix: "v",
+};
 
 /// The newest release tag in `git ls-remote --tags --refs` output. Tags with
 /// a suffix (`-rc.1`) are not releases and are skipped.
 pub fn latest_release(ls_remote: &str) -> Option<Version> {
-    ls_remote
-        .lines()
-        .filter_map(|line| line.split_whitespace().nth(1))
-        .filter_map(|reference| reference.strip_prefix("refs/tags/"))
-        .filter(|tag| tag.starts_with('v'))
-        .filter_map(exact_version)
-        .max()
-}
-
-#[derive(Debug, Clone, Serialize)]
-pub struct UpdateCheck {
-    pub installed: Option<Version>,
-    pub latest: Version,
-    pub update_available: bool,
+    releases::latest_tag(ls_remote, SOURCE.tag_prefix)
 }
 
 #[derive(Debug, thiserror::Error)]
@@ -431,29 +388,15 @@ pub fn check_latest(
     git: &Path,
     installed_version: Option<&str>,
 ) -> Result<UpdateCheck, CheckError> {
-    let out = process::run(
-        &Invocation::new(git)
-            .args(["ls-remote", "--tags", "--refs"])
-            .arg(format!("{REPO_URL}.git"))
-            .env("GIT_TERMINAL_PROMPT", "0")
-            .timeout(LS_REMOTE_TIMEOUT),
-    )?;
-    if !out.success() {
-        let detail = out
-            .stderr
-            .lines()
-            .find(|l| !l.trim().is_empty())
-            .unwrap_or("")
-            .trim();
-        return Err(CheckError::Failed(detail.to_string()));
-    }
-    let latest = latest_release(&out.stdout).ok_or(CheckError::NoRelease)?;
-    let installed = installed_version.and_then(parse_version);
-    Ok(UpdateCheck {
-        installed,
+    let latest = releases::latest(git, SOURCE).map_err(|e| match e {
+        releases::LookupError::Failed(detail) => CheckError::Failed(detail),
+        releases::LookupError::NoRelease => CheckError::NoRelease,
+        releases::LookupError::Core(e) => CheckError::Core(e),
+    })?;
+    Ok(UpdateCheck::new(
+        installed_version.and_then(parse_version),
         latest,
-        update_available: installed.is_some_and(|v| v < latest),
-    })
+    ))
 }
 
 // ---------------------------------------------------------------------------

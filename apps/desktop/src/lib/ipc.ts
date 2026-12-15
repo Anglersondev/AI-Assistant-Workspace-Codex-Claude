@@ -3,6 +3,7 @@
  * files itself; everything goes through these commands.
  */
 import { invoke } from "@tauri-apps/api/core";
+import { recordError } from "./errorLog";
 
 export type ToolName = "codex" | "claude" | "rtk" | "git" | "python";
 
@@ -38,13 +39,18 @@ export class OutsideAppError extends Error {
   }
 }
 
-async function call<T>(command: string, args?: Record<string, unknown>): Promise<T> {
+export async function call<T>(command: string, args?: Record<string, unknown>): Promise<T> {
   if (!insideApp()) throw new OutsideAppError();
-  return invoke<T>(command, args);
+  try {
+    return await invoke<T>(command, args);
+  } catch (error) {
+    recordError(command, error);
+    throw error;
+  }
 }
 
 /** The app's own links. The backend holds the addresses; the interface only names one. */
-export type AppLink = "website" | "donate";
+export type AppLink = "website" | "donate" | "app_releases" | "codex_releases" | "claude_changelog";
 
 export const ipc = {
   appInfo: () => call<AppInfo>("app_info"),

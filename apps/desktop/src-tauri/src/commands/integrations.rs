@@ -143,10 +143,10 @@ pub async fn rtk_plan(
             code: "internal".into(),
             detail: "plan store poisoned".into(),
         })?;
-        if open.len() >= MAX_OPEN_PLANS {
-            if let Some(oldest) = open.keys().min().copied() {
-                open.remove(&oldest);
-            }
+        if open.len() >= MAX_OPEN_PLANS
+            && let Some(oldest) = open.keys().min().copied()
+        {
+            open.remove(&oldest);
         }
         open.insert(id, plan);
         Ok(view)

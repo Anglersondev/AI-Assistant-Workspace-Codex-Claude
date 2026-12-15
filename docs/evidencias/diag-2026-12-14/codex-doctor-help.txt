@@ -1,0 +1,38 @@
+WARNING: proceeding, even though we could not create PATH aliases: Cannot create Codex helper binaries because CODEX_HOME resolves to "/tmp/p8/home/.codex" under the system temporary directory "/tmp". Set CODEX_HOME to an existing writable directory outside the system temporary directory.
+Diagnose local Codex installation, config, auth, and runtime health
+
+Usage: codex doctor [OPTIONS]
+
+Options:
+  -c, --config <key=value>
+          Deprecated. Override a legacy configuration key.
+
+          Prefer a dedicated flag or set the key in `config.toml`. Use dotted paths for nested keys.
+          Values are parsed as TOML or, if parsing fails, as literal strings.
+
+      --enable <FEATURE>
+          Enable a feature (repeatable)
+
+      --json
+          Emit a redacted machine-readable report
+
+      --disable <FEATURE>
+          Disable a feature (repeatable)
+
+      --network-only
+          Run config, network environment, provider HTTP, and Responses WebSocket checks
+
+      --summary
+          Only show grouped check rows and the final count summary
+
+      --all
+          Expand long lists in detailed human output
+
+      --no-color
+          Disable ANSI color in human output
+
+      --ascii
+          Use ASCII status labels and separators in human output
+
+  -h, --help
+          Print help (see a summary with '-h')

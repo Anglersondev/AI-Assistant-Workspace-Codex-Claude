@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { PAGES, appShortcut, pageForShortcut, shortcutLabel } from "./navigation";
+import { PAGES, appShortcut, pageForShortcut, pageShortcutLabel, shortcutLabel } from "./navigation";
 
 const key = (k: string, extra: Partial<KeyboardEvent> = {}) => ({ key: k, metaKey: false, ctrlKey: true, altKey: false, shiftKey: false, ...extra });
 
@@ -29,5 +29,20 @@ describe("navigation", () => {
     expect(appShortcut({ ...none, key: "3", metaKey: true }, true)).toEqual({ kind: "page", page: "terminal" });
     expect(shortcutLabel("focus", true)).toBe("⇧⌘F");
     expect(shortcutLabel("sidebar", false)).toBe("Ctrl+Shift+S");
+  });
+
+  it("opens the command palette and Settings with each system's keys", () => {
+    const none = { metaKey: false, ctrlKey: false, altKey: false, shiftKey: false };
+    expect(appShortcut({ ...none, key: "k", metaKey: true }, true)).toEqual({ kind: "palette" });
+    expect(appShortcut({ ...none, key: "P", ctrlKey: true, shiftKey: true }, false)).toEqual({ kind: "palette" });
+    // Ctrl+K deletes to the end of the line in a shell; it stays with the terminal.
+    expect(appShortcut({ ...none, key: "k", ctrlKey: true }, false)).toBeNull();
+    expect(appShortcut({ ...none, key: "k", ctrlKey: true }, true)).toBeNull();
+    expect(appShortcut({ ...none, key: ",", metaKey: true }, true)).toEqual({ kind: "page", page: "settings" });
+    expect(appShortcut({ ...none, key: ",", ctrlKey: true }, false)).toEqual({ kind: "page", page: "settings" });
+    expect(shortcutLabel("palette", true)).toBe("⌘K");
+    expect(shortcutLabel("palette", false)).toBe("Ctrl+Shift+P");
+    expect(pageShortcutLabel("diagnostics", true)).toBe("⌘7");
+    expect(pageShortcutLabel("overview", false)).toBe("Ctrl+1");
   });
 });

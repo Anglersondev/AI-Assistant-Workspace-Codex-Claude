@@ -12,6 +12,16 @@ serde_json.workspace = true
 thiserror.workspace = true
 which = "8.0.7"
 dirs = "7.0.0"
+# ZIP backups of projects. Only Deflate (pure Rust), no other codecs.
+zip = { version = "9.9.0", default-features = false, features = ["deflate-flate2"] }
+flate2 = { version = "1.1.11", default-features = false, features = ["rust_backend"] }
+# Version 1 named each project's preferences folder by the SHA-256 of its
+# path. Already in the app through Tauri; no new crate.
+sha2 = { version = "0.11.0", default-features = false }
+
+[target.'cfg(unix)'.dependencies]
+# statvfs, for the free-space check before restoring a ZIP.
+libc = "0.2.191"
 
 [dev-dependencies]
 tempfile.workspace = true

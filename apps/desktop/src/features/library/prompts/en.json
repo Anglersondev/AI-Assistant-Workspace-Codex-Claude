@@ -1,0 +1,149 @@
+[
+ {
+  "key": "auditoria",
+  "category": "quality",
+  "title": "Full audit",
+  "summary": "Audit the project and rank the fixes",
+  "text": "Audit this project before changing any file.\n1. Read the project instructions, the progress file and the folder structure.\n2. Run the existing tests, lint and build, and record the actual results.\n3. List problems of correctness, security, performance, architecture and documentation, each with file and line.\n4. Rank them from P0 (critical) to P3 (nice to have) and explain the impact of each.\n5. Propose a plan in small steps and ask before any large change.\nDo not report anything as tested unless you ran it."
+ },
+ {
+  "key": "bug",
+  "category": "fix",
+  "title": "Fix a bug",
+  "summary": "Reproduce it, fix the cause and prove it",
+  "text": "Fix the bug described below.\n1. Reproduce it and show the exact command or step that fails.\n2. Find the root cause, not only the symptom.\n3. Write a test that fails because of the bug.\n4. Make the smallest change that removes the cause, then run the test again.\n5. Run the related tests to confirm nothing else broke, and explain any side effect of the fix.\n\nBug: [what happens and what should happen]"
+ },
+ {
+  "key": "seguranca",
+  "category": "fix",
+  "title": "Security review",
+  "summary": "Find exploitable risks and fix them",
+  "text": "Review the security of this project, focusing on risks that can really be exploited:\n- unvalidated input and injection (SQL, shell commands, file paths), XSS and CSRF;\n- authentication, authorization and sessions;\n- secrets in code, logs or Git history;\n- dependencies with known vulnerabilities, using only tools already installed;\n- file permissions, uploads and downloads.\nFor each finding give file, line, attack scenario and severity. Fix the critical ones with tests.\nNever print the value of a secret you find; only say where it is."
+ },
+ {
+  "key": "desempenho",
+  "category": "fix",
+  "title": "Performance",
+  "summary": "Measure before optimizing",
+  "text": "Investigate the performance of [screen, route or command].\n1. Measure the current state with a repeatable method and record the numbers.\n2. Find the main bottleneck (queries, loops, disk, rendering, network or memory).\n3. Propose the change with the best gain for the least risk.\n4. Implement it, measure again under the same conditions and compare before and after.\nIf you cannot measure, say so and present any number as an estimate."
+ },
+ {
+  "key": "refatoracao",
+  "category": "quality",
+  "title": "Refactoring",
+  "summary": "Simplify without changing behavior",
+  "text": "Refactor [module or file] without changing what it does.\n- First make sure tests cover the current behavior; add the missing ones.\n- Change in small, verifiable steps: names, duplication, long functions, coupling.\n- Run the tests after each step.\n- Do not mix refactoring with new features.\nAt the end, summarize what changed and why the code is now simpler."
+ },
+ {
+  "key": "arquitetura",
+  "category": "plan",
+  "title": "Architecture",
+  "summary": "Assess it and record the decision",
+  "text": "Analyze the architecture of this project.\n1. Describe the main modules, what each one is responsible for and what it depends on.\n2. Point out unwanted coupling, mixed responsibilities and single points of failure.\n3. For the most important problem, compare up to three options with their cost and risk.\n4. Recommend one and record it in the project documentation as a short decision record.\nDo not rewrite the whole system: propose a step-by-step migration."
+ },
+ {
+  "key": "funcionalidade",
+  "category": "build",
+  "title": "New feature",
+  "summary": "Plan it, build it and test it",
+  "text": "Build the feature described below.\n1. Read the related code and explain where the feature fits.\n2. Present a short plan: affected files, risks and tests.\n3. Implement it in small steps, with tests for the normal case, edge cases and errors.\n4. Update the documentation and the progress file.\n\nFeature: [what it should do and for whom]"
+ },
+ {
+  "key": "wordpress",
+  "category": "build",
+  "title": "WordPress",
+  "summary": "Theme or plugin, by the official standards",
+  "text": "Work on this WordPress project following the official coding standards:\n- use hooks, nonces and capability checks (current_user_can);\n- validate and sanitize input (sanitize_*) and escape all output (esc_*);\n- prepare queries with $wpdb->prepare;\n- load scripts and styles with wp_enqueue_script and wp_enqueue_style;\n- stay compatible with the PHP and WordPress versions the project declares;\n- never edit WordPress core or third-party plugins.\n\nTask: [describe it]"
+ },
+ {
+  "key": "frontend",
+  "category": "build",
+  "title": "Front end",
+  "summary": "Layout, states and responsiveness",
+  "text": "Review the interface of [page or component]:\n- layout on phone, tablet and desktop;\n- loading, empty, error and success states;\n- consistent spacing, typography and colors;\n- performance: images, fonts, blocking scripts and bundle size;\n- basic accessibility: visible focus, labels and contrast.\nImplement the fixes and explain how to check each one in the browser."
+ },
+ {
+  "key": "backend",
+  "category": "build",
+  "title": "Back end",
+  "summary": "Validation, errors and reliability",
+  "text": "Review the back end of [route, service or module]:\n- input validation and consistent error messages;\n- exception handling, timeouts and retries;\n- transactions and concurrency;\n- useful logs without sensitive data;\n- unit and integration tests for the main flows.\nFix what is needed and record what is left in the progress file."
+ },
+ {
+  "key": "banco",
+  "category": "build",
+  "title": "Database",
+  "summary": "Schema, queries and migrations",
+  "text": "Review this project's database:\n- schema, keys, indexes and integrity constraints;\n- slow or N+1 queries, with the query and its execution plan when possible;\n- migrations that can be undone and are safe for existing data;\n- a backup before any destructive change.\nDo not run migrations in production. Propose the commands and explain the risk of each."
+ },
+ {
+  "key": "api",
+  "category": "build",
+  "title": "APIs",
+  "summary": "Design or review an API",
+  "text": "Review the API [name or route]:\n- contract: methods, status codes, error format and pagination;\n- authentication, authorization and rate limits;\n- input validation and compatibility with existing clients;\n- up-to-date documentation (OpenAPI or equivalent);\n- contract tests for success and error.\nList breaking changes separately and propose a version or a migration path."
+ },
+ {
+  "key": "seo",
+  "category": "web",
+  "title": "Technical SEO",
+  "summary": "Audit the site's technical SEO",
+  "text": "Run a technical SEO audit of this site:\n- titles, meta descriptions, headings and canonical URLs;\n- sitemap.xml, robots.txt and pages marked noindex;\n- valid structured data (schema.org);\n- performance and Core Web Vitals (LCP, INP, CLS), measured when possible;\n- broken links, redirects and duplicate content.\nRank the fixes by impact and implement those that depend on the code."
+ },
+ {
+  "key": "acessibilidade",
+  "category": "web",
+  "title": "Accessibility",
+  "summary": "Check against WCAG 2.2 AA",
+  "text": "Review the accessibility of [page or component] against WCAG 2.2 level AA:\n- full keyboard navigation and visible focus;\n- labels, alternative text and accessible names;\n- color contrast and text that can be enlarged;\n- correct semantic HTML and ARIA;\n- error and status messages announced to screen readers.\nFix the problems and cite the WCAG criterion for each one."
+ },
+ {
+  "key": "testes",
+  "category": "quality",
+  "title": "Tests",
+  "summary": "Write and strengthen tests",
+  "text": "Improve the tests of [module].\n1. Run the existing tests and report the actual result.\n2. Find important behavior with no test, including errors and edge cases.\n3. Write fast, deterministic tests that do not depend on the network.\n4. Never remove or disable a test to make the suite pass.\nAt the end, show the command that runs the tests and the result you got."
+ },
+ {
+  "key": "documentacao",
+  "category": "plan",
+  "title": "Documentation",
+  "summary": "Bring the docs up to date",
+  "text": "Update the documentation to match the current code:\n- README with purpose, requirements, installation, usage and troubleshooting;\n- the test, build and release commands that really exist;\n- configuration variables, without secret values;\n- a changelog entry for the current version.\nRemove outdated instructions and do not document features that do not exist."
+ },
+ {
+  "key": "revisao",
+  "category": "quality",
+  "title": "Code review",
+  "summary": "Review the current changes",
+  "text": "Review the current Git changes (git status, git diff and new files) as an experienced reviewer:\n- logic errors, edge cases and regressions;\n- security and error handling;\n- missing tests;\n- readability and consistency with the rest of the code.\nMark each point as blocking, important or suggestion, with file and line. Do not change files in this step."
+ },
+ {
+  "key": "producao",
+  "category": "plan",
+  "title": "Production readiness",
+  "summary": "What still blocks the release",
+  "text": "Prepare this project for production and list what still blocks the release:\n- tests, lint and build pass;\n- configuration per environment, with secrets kept out of the code;\n- logs, monitoring and error messages for users;\n- backup, rollback plan and safe migrations;\n- dependencies up to date, without known critical vulnerabilities.\nDeliver a checklist with the real state of each item. Do not publish or deploy anything without my permission."
+ },
+ {
+  "key": "tokens",
+  "category": "session",
+  "title": "Token savings",
+  "summary": "Work with less context",
+  "text": "Do this task using as little context as possible:\n- read only the files you need, and search (rg or grep) before opening whole files;\n- summarize long test and build output instead of pasting it;\n- do not repeat what the project instructions already say;\n- when a step is done, record decisions and open items in the progress file in a few lines.\n\nTask: [describe it]"
+ },
+ {
+  "key": "continuar",
+  "category": "session",
+  "title": "Resume work",
+  "summary": "Pick up where the work stopped",
+  "text": "Continue the previous task in this project.\n1. Read the progress file, its latest checkpoint and the Git state (git status and the recent git log).\n2. Summarize in up to five lines what was done, what is left and any blocker.\n3. Confirm that the relevant tests still pass.\n4. Move on to the next open step and update the progress file when you finish."
+ },
+ {
+  "key": "revisao-alternativa",
+  "category": "session",
+  "title": "Review by the other agent",
+  "summary": "Check the other agent's work",
+  "text": "Another agent worked on this project. Review that work before continuing.\n1. Read the progress file and its latest checkpoint, then git status and git diff.\n2. Check that each item reported as done is really implemented and tested.\n3. Point out errors, risks and missing tests, with file and line.\n4. Do not change files before presenting the review; afterwards, fix only what is confirmed."
+ }
+]

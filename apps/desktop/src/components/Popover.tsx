@@ -81,7 +81,7 @@ export function Choice<T extends string>({ value, options, onChange, label }: { 
           role="radio"
           aria-checked={value === option}
           onClick={() => onChange(option)}
-          className={`flex-1 rounded px-2 py-1 text-[12px] ${value === option ? "bg-surface-raised text-ink shadow-[0_0_0_1px_var(--line)]" : "text-ink-muted hover:text-ink"}`}
+          className={`flex-1 whitespace-nowrap rounded px-2 py-1 text-[12px] ${value === option ? "bg-surface-raised text-ink shadow-[0_0_0_1px_var(--line)]" : "text-ink-muted hover:text-ink"}`}
         >
           {text}
         </button>

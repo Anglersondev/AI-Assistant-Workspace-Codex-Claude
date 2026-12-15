@@ -2,7 +2,7 @@
 
 ## Install
 
-1. Open the [releases page](https://github.com/Anglersondev/AI-Assistant-Workspace-Codex-Claude/releases) and select the beta asset for your OS and architecture.
+1. Open the [releases page](https://github.com/Anglersondev/AI-Assistant-Workspace-Codex-Claude/releases) and select the 1.0.0 Build 2 installer for your operating system and CPU architecture.
 2. On Apple silicon, open the `.dmg` and drag **AI Assistant Workspace** into Applications. This beta is not notarized or signed with an Apple Developer ID. If macOS blocks it, use the system's Privacy & Security approval flow after confirming the download came from this repository. Do not disable Gatekeeper globally. [Apple's instructions](https://support.apple.com/en-us/102445).
 3. Install Codex CLI and/or Claude Code using their official documentation. Run them once in your regular terminal and complete their sign-in process.
 4. Launch the app. English is the default; the toolbar offers language and appearance controls.
@@ -34,6 +34,6 @@ The app displays official tool output and status. A missing tool, unsupported ve
 - **Tool not found:** verify it works in your system terminal, restart the app, then check again.
 - **Unknown sign-in:** run the official CLI's authentication status command with the same account configuration folder.
 - **Empty model list:** CLI capabilities change between versions. Record the installed CLI version when reporting the issue.
-- **Placeholder page:** project management, worktrees, the prompt library and expanded diagnostics are planned, not delivered in this beta.
+- **Projects shows “In progress”:** install Build 2 from the releases page. The original build and Build 2 both display version 1.0.0.
 
 See [support](../SUPPORT.md) before sharing logs. Never post credentials, company code or private account paths.

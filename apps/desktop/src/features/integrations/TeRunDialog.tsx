@@ -1,5 +1,6 @@
 import { X } from "lucide-react";
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
+import { trapTab } from "../../components/ui";
 import { useI18n, type MessageKey } from "../../i18n";
 import { agentIpc, errorDetail, teIpc, type Agent, type TeAction, type TeOutcome, type TePlanRequest } from "../../lib/ipc";
 import { openSession, type LiveSession } from "../terminal/sessions";
@@ -90,6 +91,7 @@ interface TeRunDialogProps {
  */
 export function TeRunDialog({ request, accountName, onClose, api }: TeRunDialogProps) {
   const { t } = useI18n();
+  const dialogBox = useRef<HTMLDivElement>(null);
   const calls = useRef<TeRunApi>(
     api ?? {
       plan: teIpc.plan,
@@ -141,6 +143,7 @@ export function TeRunDialog({ request, accountName, onClose, api }: TeRunDialogP
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") close();
+      else if (event.key === "Tab" && dialogBox.current) trapTab(event, dialogBox.current);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -218,7 +221,7 @@ export function TeRunDialog({ request, accountName, onClose, api }: TeRunDialogP
 
   return (
     <div className="fixed inset-0 z-50 grid place-items-center bg-black/40 p-6" onMouseDown={(e) => e.target === e.currentTarget && close()}>
-      <div
+      <div ref={dialogBox}
         role="dialog"
         aria-modal="true"
         aria-labelledby="te-run-title"

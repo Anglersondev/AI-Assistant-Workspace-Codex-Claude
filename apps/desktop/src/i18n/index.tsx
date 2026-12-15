@@ -67,11 +67,39 @@ export function resolveLanguage(preference: LanguagePreference, system: readonly
   return preference === "auto" ? detectLanguage(system) : preference;
 }
 
-/** Replaces {name} markers. Unknown markers are left visible on purpose. */
-export function format(template: string, values: Record<string, string | number> = {}): string {
-  return template.replace(/\{(\w+)\}/g, (marker, name: string) =>
-    name in values ? String(values[name]) : marker,
-  );
+const PLURAL = /\{(\w+), plural,((?:\s*(?:=\d+|zero|one|two|few|many|other)\s*\{[^{}]*\})+)\s*\}/g;
+const PLURAL_CASE = /(=\d+|zero|one|two|few|many|other)\s*\{([^{}]*)\}/g;
+const pluralRules = new Map<string, Intl.PluralRules>();
+
+/**
+ * `{count, plural, one {# file} other {# files}}`: the form the language's
+ * own plural rules pick (Intl.PluralRules), `#` being the number. Each
+ * dictionary writes only the forms its language has.
+ */
+function plural(language: string, value: number, cases: string): string | null {
+  const forms = new Map<string, string>();
+  for (const [, name = "", text = ""] of cases.matchAll(PLURAL_CASE)) forms.set(name, text);
+  let rules = pluralRules.get(language);
+  if (!rules) {
+    try {
+      rules = new Intl.PluralRules(language);
+    } catch {
+      rules = new Intl.PluralRules("en");
+    }
+    pluralRules.set(language, rules);
+  }
+  const text = forms.get(`=${value}`) ?? forms.get(rules.select(value)) ?? forms.get("other");
+  return text === undefined ? null : text.replace(/#/g, String(value));
+}
+
+/** Replaces {name} markers and plural blocks. Unknown markers are left visible on purpose. */
+export function format(template: string, values: Record<string, string | number> = {}, language = "en"): string {
+  return template
+    .replace(PLURAL, (block, name: string, cases: string) => {
+      const value = values[name];
+      return typeof value === "number" ? (plural(language, value, cases) ?? block) : block;
+    })
+    .replace(/\{(\w+)\}/g, (marker, name: string) => (name in values ? String(values[name]) : marker));
 }
 
 type Translate = (key: MessageKey, values?: Record<string, string | number>) => string;
@@ -94,7 +122,8 @@ export function I18nProvider({ language, children }: { language: Language; child
     };
   }, [language]);
   const words = dictionary.language === language || !loaded[language] ? dictionary.words : (loaded[language] as Dictionary);
-  const t = useCallback<Translate>((key, values) => format(words[key] ?? en[key] ?? key, values), [words]);
+  const wordsLanguage = words === en ? "en" : language;
+  const t = useCallback<Translate>((key, values) => format(words[key] ?? en[key] ?? key, values, wordsLanguage), [words, wordsLanguage]);
   const value = useMemo(() => ({ language, t }), [language, t]);
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;
 }

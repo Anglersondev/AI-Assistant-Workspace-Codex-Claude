@@ -51,14 +51,17 @@ export function isMac(): boolean {
   return typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
 }
 
-export type Shortcut = { kind: "page"; page: PageId } | { kind: "sidebar" } | { kind: "focus" };
+export type Shortcut = { kind: "page"; page: PageId } | { kind: "sidebar" } | { kind: "focus" } | { kind: "palette" };
 
 type KeyInfo = Pick<KeyboardEvent, "key" | "metaKey" | "ctrlKey" | "altKey" | "shiftKey">;
 
 /**
- * Every app-wide shortcut. macOS: ⌘1–8 pages, ⌃⌘S sidebar (the system's own
- * "Show Sidebar"), ⇧⌘F focus mode. Elsewhere: Ctrl+1–8, Ctrl+Shift+S and
- * Ctrl+Shift+F. Terminals let these through (see XtermView).
+ * Every app-wide shortcut. macOS: ⌘1–8 pages, ⌘, Settings (the system's
+ * own), ⌃⌘S sidebar (the system's own "Show Sidebar"), ⇧⌘F focus mode and
+ * ⌘K the command palette. Elsewhere: Ctrl+1–8, Ctrl+, , Ctrl+Shift+S,
+ * Ctrl+Shift+F and Ctrl+Shift+P (plain Ctrl+K deletes to the end of the line
+ * in shells, so it stays with the terminal). Terminals let these through
+ * (see XtermView).
  */
 export function appShortcut(event: KeyInfo, mac: boolean = isMac()): Shortcut | null {
   const page = pageForShortcut(event);
@@ -68,11 +71,27 @@ export function appShortcut(event: KeyInfo, mac: boolean = isMac()): Shortcut | 
     event.metaKey === meta && event.ctrlKey === ctrl && event.shiftKey === shift && !event.altKey;
   if (key === "s" && (mac ? only(true, true, false) : only(false, true, true))) return { kind: "sidebar" };
   if (key === "f" && (mac ? only(true, false, true) : only(false, true, true))) return { kind: "focus" };
+  if (mac ? key === "k" && only(true, false, false) : key === "p" && only(false, true, true)) return { kind: "palette" };
+  if (key === "," && (mac ? only(true, false, false) : only(false, true, false))) return { kind: "page", page: "settings" };
   return null;
 }
 
 /** How a shortcut is written on this system. */
-export function shortcutLabel(kind: "sidebar" | "focus", mac: boolean = isMac()): string {
-  if (kind === "sidebar") return mac ? "⌃⌘S" : "Ctrl+Shift+S";
-  return mac ? "⇧⌘F" : "Ctrl+Shift+F";
+export function shortcutLabel(kind: "sidebar" | "focus" | "palette" | "settings", mac: boolean = isMac()): string {
+  switch (kind) {
+    case "sidebar":
+      return mac ? "⌃⌘S" : "Ctrl+Shift+S";
+    case "focus":
+      return mac ? "⇧⌘F" : "Ctrl+Shift+F";
+    case "palette":
+      return mac ? "⌘K" : "Ctrl+Shift+P";
+    case "settings":
+      return mac ? "⌘," : "Ctrl+,";
+  }
+}
+
+/** ⌘3 or Ctrl+3 for the page at that place in the sidebar. */
+export function pageShortcutLabel(page: PageId, mac: boolean = isMac()): string {
+  const index = PAGES.findIndex((p) => p.id === page) + 1;
+  return mac ? `⌘${index}` : `Ctrl+${index}`;
 }

@@ -10,7 +10,7 @@ Legenda de estado: ○ planejado · ✱ em andamento · ✓ pronto e verificado.
 |---|---|---|---|---|---|
 | Detectar Codex e Claude, versão e caminho | sim | sim, com caminho absoluto usado | 3–4 | CLI simulada (`core/tests/tools.rs`) + app real no Linux (`evidencias/fase-4.md`); falta o Mac do dono | ✱ |
 | Verificar login | texto | `codex login status`, `claude auth status --json` | 4 | testes com as saídas reais (deslogado) e simuladas (logado, erro); chave de API nunca exibida; app real mostrou "Signed out" para os dois; falta "logado" no Mac | ✱ |
-| Diagnóstico do agente | não | `codex doctor --json`, `claude doctor` | 8 | CLI simulada | ○ |
+| Diagnóstico do agente | não | `codex doctor --json`, `claude doctor` | 8 | `core/tests/diagnostics.rs` com as saídas reais do Codex 0.177.4 e do Claude Code 2.1.347; app real: 2 problemas, 2 avisos e 17 verificações passando no Codex, 5 avisos no Claude (`evidencias/fase-8.md`) | ✓ |
 | Modelos e esforço da versão instalada | listas fixas | lidos da CLI (D-03) | 4 | testes com as saídas reais em `evidencias/cli-2026-12-13`; app real listou os modelos de `codex debug models` | ✓ |
 | Nova sessão, continuar última, histórico | sim | sim, no terminal integrado ou no do sistema | 4 | argumentos conferidos por teste; sessões reais do Codex 0.177.4 e do Claude Code 2.1.346 abertas no app no Linux, com teclado e troca de abas; falta o Mac | ✱ |
 | Vários terminais ao mesmo tempo | um por janela do sistema | abas, lado a lado e grade no app | 4 | app real: 3 sessões (Claude e Codex, duas contas) em abas, lado a lado e grade | ✓ |
@@ -21,8 +21,8 @@ Legenda de estado: ○ planejado · ✱ em andamento · ✓ pronto e verificado.
 | Planejar (somente leitura) | sim | sim: Codex `--sandbox read-only`, Claude `--permission-mode plan` | 4 | teste de argumentos + prévia do comando no app real | ✓ |
 | Permissões | fixas (`default` desatualizado) | lidas do `--help` (D-05) | 4 | teste com o `--help` 2.1.346 | ✓ |
 | Abrir no diretório certo | sim | sim, caminho canônico | 4 | teste com pasta "Projeto com espaço & 'aspas'" | ✓ |
-| Alternar agente com checkpoint | sim | sim | 7 | teste de checkpoint | ○ |
-| Revisão pelo outro agente | sim | sim | 7 | teste de argumentos | ○ |
+| Alternar agente com checkpoint | sim | sim, checkpoint no `DOCS/ANDAMENTO.md` no formato da v1 | 7 | `core/tests/projects.rs` + app real: checkpoint salvo, "Codex CLI → Claude Code" na lista, compactação (`evidencias/fase-7.md`) | ✓ |
+| Revisão pelo outro agente | sim | sim, em modo de planejamento (só leitura) | 7 | teste de argumentos + app real: `claude --permission-mode plan -- Revise o checkpoint…` conferido em `/proc/<pid>/cmdline` | ✓ |
 
 ## Contas e login
 
@@ -76,35 +76,35 @@ Legenda de estado: ○ planejado · ✱ em andamento · ✓ pronto e verificado.
 
 | Funcionalidade | v1 | v2 | Fase | Prova | Estado |
 |---|---|---|---|---|---|
-| Criar projeto, estrutura mínima ou organizada (layouts e idiomas da v1) | sim | sim, a escolha fica com o usuário | 7 | árvore criada comparada com a v1 | ○ |
-| Organizar projeto existente, guardando os originais em `DOCS/LEGADO/` | menu do terminal | sim, com prévia e autorização; nada é apagado | 7 | pasta temporária; originais guardados idênticos | ○ |
-| Abrir existente, recentes, favoritos, busca | sim | sim | 7 | teste do registro | ○ |
-| Perfil por projeto | sim | sim | 7 | teste | ○ |
-| AGENTS.md, CLAUDE.md, instruções compartilhadas | sim | um texto só no `AGENTS.md`, `CLAUDE.md` com `@AGENTS.md` (D-18), preservando conteúdo próprio | 7 | teste de não sobrescrita; sessão real lendo as instruções | ○ |
-| Pedidos prontos como skills do Codex e do Claude | não | sim (D-18) | 7 | skill listada por `/skills` e `/` nas CLIs reais | ○ |
-| Aviso de tamanho das instruções | não | 200 linhas / 32 KiB (D-18) | 7 | teste | ○ |
-| Continuar com um clique | não | pedido inicial lendo o andamento (D-18) | 7 | sessão real | ○ |
-| Modelos de projeto nos 10 idiomas | 3 idiomas | 10 idiomas (D-13, D-18) | 7 | teste de completude por idioma | ○ |
-| Auditoria do contexto | sim | sim | 7 | mesmos casos da v1 | ○ |
-| Biblioteca de pedidos | 21 pedidos | reescrita do zero nos 10 idiomas + favoritos + pedidos próprios | 7 | teste de completude por idioma | ○ |
-| Anexos | sim | sim, cópia sem sobrescrever | 7 | teste | ○ |
-| Checkpoints e histórico de andamento | sim | sim, mesmo formato | 7 | arquivo da v1 lido e escrito | ○ |
-| Compactar checkpoints antigos | sim | sim | 7 | mesmos casos da v1 | ○ |
-| Backup ZIP seguro e restauração | sim | sim, regras reescritas cobrindo as categorias da v1 | 7 | casos de links, `./`, `..`, credenciais | ○ |
-| Status, diff, commits, branches | status | completo, só leitura onde possível | 7 | repositório Git temporário | ○ |
-| Worktrees por agente, sessões paralelas | sim | sim (D-09) | 7 | repositório temporário | ○ |
-| Comparar alterações entre worktrees | não | `git diff A...B`, só leitura | 7 | teste | ○ |
-| Proteção contra remover alterações | sim | sim | 7 | worktree sujo recusado | ○ |
-| Nunca mesclar automaticamente | sim | sim | 7 | revisão de código: nenhum `merge` | ○ |
+| Criar projeto, estrutura mínima ou organizada (layouts e idiomas da v1) | sim | sim, a escolha fica com o usuário; Git opcional começa em `main` (D-26) | 7 | `essential_project_has_the_shared_structure_and_never_overwrites`, `git_init_starts_on_main…`; app real: "Site do Hotel" organizada, árvore conferida | ✓ |
+| Organizar projeto existente, guardando os originais em `DOCS/LEGADO/` | menu do terminal | sim, com prévia e autorização; nada é apagado (D-24) | 7 | testes de `organize`; app real: `loja` (10 mudanças) e `loja-v1b` (11), originais em `DOCS/LEGADO/organize-<data>/` | ✓ |
+| Abrir existente, recentes, favoritos, busca | sim | sim, mais "Remover da lista" sem tocar na pasta | 7 | `ProjectsPage.test.tsx`; app real: abrir, favoritar, buscar, remover da lista | ✓ |
+| Perfil por projeto | sim | sim (agente, modelo, esforço, modo, conta) | 7 | `keeps the agent just saved…`; app real: salvo em `projects.json` e mantido na tela (bug corrigido) | ✓ |
+| AGENTS.md, CLAUDE.md, instruções compartilhadas | sim | um texto só no `AGENTS.md`, `CLAUDE.md` com `@AGENTS.md` (D-18), preservando conteúdo próprio | 7 | teste de não sobrescrita; arquivos conferidos no app real; falta uma sessão com login lendo as instruções (Mac) | ✱ |
+| Pedidos prontos como skills do Codex e do Claude | não | sim (D-18, D-24) | 7 | formato das fontes oficiais conferido nos arquivos gerados; falta ver a lista `/skills` e `/` nas CLIs com login (Mac) | ✱ |
+| Aviso de tamanho das instruções | não | 200 linhas / 32 KiB (D-18) | 7 | testes de `context`; app real: tamanho e tokens estimados por agente | ✓ |
+| Continuar com um clique | não | pedido inicial lendo o andamento (D-18) | 7 | app real: `claude -- "Leia DOCS/ANDAMENTO.md…"` em `/root/p7/home/loja` (`/proc/<pid>/cmdline`) | ✓ |
+| Modelos de projeto nos 10 idiomas | 3 idiomas | 10 idiomas (D-13, D-18) | 7 | teste por idioma em `projects.rs` (`Lang::ALL`) | ✓ |
+| Auditoria do contexto | sim | sim | 7 | testes de `context`; app real: chave falsa achada em "AGENTS.md, linha 5" | ✓ |
+| Biblioteca de pedidos | 21 pedidos | reescrita do zero nos 10 idiomas + favoritos + pedidos próprios + virar skill | 7 | `library.test.ts`, `LibraryPage.test.tsx`; app real: favorito, prompt próprio, skill em `loja`, sessão em modo Planejar | ✓ |
+| Anexos | sim | sim, cópia sem sobrescrever | 7 | teste; app real: `briefing.txt` duas vezes virou `briefing.txt` e `briefing (2).txt`, idênticos ao original | ✓ |
+| Checkpoints e histórico de andamento | sim | sim, mesmo formato | 7 | testes de `progress`; app real: arquivo da v1 lido e escrito, revisão pelo outro agente em modo Planejar | ✓ |
+| Compactar checkpoints antigos | sim | sim | 7 | testes de `progress`; app real: 4 checkpoints, o mais antigo foi para `DOCS/LEGADO/ANDAMENTO-checkpoints-<data>.md` | ✓ |
+| Backup ZIP seguro e restauração | sim | sim, regras reescritas cobrindo as categorias da v1 (D-25) e busca de credenciais no conteúdo (D-28) | 7 e 8 | `archive.rs` (links, `./`, `..`, credenciais, ZIPs hostis); app real: ZIP sem `node_modules`, `.env` e `.git`, restaurado idêntico (3 bugs corrigidos); Fase 8: 3 arquivos com chave falsa apontados com a linha e deixados fora (41 → 38 arquivos, `grep` no ZIP sem nenhuma chave) | ✓ |
+| Status, diff, commits, branches | status | completo, só leitura (D-26) | 7 | `git_worktrees.rs`; app real: 38 mudanças iguais ao `git status`, diff colorido | ✓ |
+| Worktrees por agente, sessões paralelas | sim | sim (D-09, D-26) | 7 | `git_worktrees.rs`; app real: criar, `git worktree list`, limpar entrada obsoleta | ✓ |
+| Comparar alterações entre worktrees | não | `git diff A...B`, só leitura | 7 | teste; app real: 2 arquivos do commit do worktree | ✓ |
+| Proteção contra remover alterações | sim | sim; arquivos ignorados confirmados pelo nome (D-26) | 7 | worktree sujo recusado, `.env` ignorado depois da confirmação recusado; app real: removido com `node_modules/` confirmado, branch mantida | ✓ |
+| Nunca mesclar automaticamente | sim | sim | 7 | revisão de código: nenhum `merge`, `commit` ou `push` no backend | ✓ |
 
 ## Painel, diagnóstico e configurações
 
 | Funcionalidade | v1 | v2 | Fase | Prova | Estado |
 |---|---|---|---|---|---|
-| Visão geral com estado real | parcial | sim, com horário de cada verificação | 8 | sem dados fictícios: teste de "não verificado" | ○ |
-| Atualizações disponíveis | app | app, CLIs, RTK, TokenEconomizer | 8 | simulado | ○ |
-| Diagnóstico exportável sanitizado | sim | sim | 8 | teste de sanitização | ○ |
-| Tema claro, escuro e preto, cor de destaque, atalhos, acessibilidade, aparência macOS 27 (D-19, D-21) | parcial | sim | 3, 4 e 8 | temas, cor de destaque, ⌘/Ctrl+1–8 e "Aumentar contraste" feitos e testados no app real; paleta de ações e revisão de acessibilidade na Fase 8 | ✱ |
+| Visão geral com estado real | parcial | sim, com horário de cada verificação | 8 | `Overview.test.tsx` (só valores do backend; "não verificado" quando falha); app real com "Verificado às" e "Verificar de novo" | ✓ |
+| Atualizações disponíveis | app | app, CLIs, RTK, TokenEconomizer | 5, 6 e 8 | `releases.rs` com as tags reais; app real: Codex 0.177.4, Claude Code 2.1.347 e app 1.0.0 lidos do GitHub e "Em dia"; `claude update` real no terminal do app (falhou pelo bloqueio de rede deste ambiente, e a tela disse isso). RTK e TokenEconomizer nas Fases 5 e 6 | ✓ |
+| Diagnóstico exportável sanitizado | sim | sim, Markdown em inglês sem segredos, e-mails nem pasta pessoal (D-28) | 8 | testes de `sanitize` e `render_report`; app real: o `codex doctor` cru tinha `/root/p7/home/.codex`, o arquivo salvo tem `~/.codex`; "Copiar" e "Salvar como…" | ✓ |
+| Tema claro, escuro e preto, cor de destaque, atalhos, acessibilidade, aparência macOS 27 (D-19, D-21, D-28) | parcial | sim | 3, 4 e 8 | temas, cor de destaque, ⌘/Ctrl+1–8, "Aumentar contraste", paleta de comandos e Configurações testados no app real; `contrast.test.ts` (4,5:1 em todo texto, nos 3 temas); Tab preso nos diálogos; falta conferir ⌘K e ⌘, no Mac do dono | ✱ |
 | Idiomas da interface | pt-BR, en, es | 10 idiomas, inglês por padrão, "Automático" pelo sistema | 3 | paridade de chaves e marcadores (`i18n.test.ts`); revisão nativa pendente | ✓ |
 | Sobre: autoria, site e doação | "Desenvolvido por Anglerson" e "Pague um café" nas configurações | seção Sobre em Configurações; os endereços ficam fixos no backend e a interface só nomeia o link | 8 | `SettingsPage.test.tsx`, `links.rs` + app real: os dois botões entregaram `https://anglerson.com.br` e `https://pixgg.com/Anglerson` ao `xdg-open` | ✓ |
 | Statusline do Claude | terminal | fora do escopo inicial | — | — | ○ |
@@ -113,9 +113,9 @@ Legenda de estado: ○ planejado · ✱ em andamento · ✓ pronto e verificado.
 
 | Funcionalidade | v1 | v2 | Fase | Prova | Estado |
 |---|---|---|---|---|---|
-| Importar recentes, favoritos, preferências, biblioteca, andamento | — | lendo `STATE_DIR`, `desktop.json` e `UserDefaults` `dev.anglerson.assistente-ia` | 9 | cópias de teste dos três formatos | ○ |
-| Prévia da migração | — | sim | 9 | teste | ○ |
-| Nunca migrar credenciais e sessões | — | lista de bloqueio | 9 | teste | ○ |
+| Importar recentes, favoritos, preferências, biblioteca, andamento | — | lendo `STATE_DIR`, `desktop.json` e `UserDefaults` `dev.anglerson.assistente-ia` (D-29); a biblioteca da v1 não tinha pedidos da pessoa e o andamento fica no projeto | 9 | `core/tests/migration.rs` (15 testes, formatos copiados de uma execução real da v1, `defaults export` simulado); app real com o estado gravado pela própria v1: 3 projetos, 2 favoritos, 2 perfis, pasta e idioma; falta o Mac do dono | ✱ |
+| Prévia da migração | — | sim | 9 | `ImportDialog.test.tsx` (5 testes); app real: prévia, pasta sumida desmarcada, importar de novo sem efeito | ✓ |
+| Nunca migrar credenciais e sessões | — | lista fixa de arquivos lidos, nada mais aberto | 9 | teste com `auth.json` e `.env` na pasta da v1: nada sai; valor com cara de chave descartado; app real com os mesmos arquivos | ✓ |
 | CI macOS, Windows, Linux | sim (v1) | sim (v2), `.github/workflows/ci.yml` | 3 em diante | escrito e validado; só roda no GitHub depois do push autorizado | ✱ |
-| Empacotamento e publicação | rascunho de release | rascunho de release; publicação só com autorização | 10 | — | ○ |
-| Substituir a `main`, apagar backup, releases e tags da v1 | — | decisão D-15 | 10 | confirmação antes de executar | ○ |
+| Empacotamento e publicação | rascunho de release | rascunho de release; publicação só com autorização | 10 | `release.yml` e a v1.0.0 publicados pelo dono em 14/12/2026; as Fases 7–10 estão prontas no código, ainda em 1.0.0 por decisão do dono (15/12/2026), com o CHANGELOG em "Unreleased", README e capturas (`docs/evidencias/fase-10.md`); `versions.test.ts` confere a versão nos 7 lugares; falta escolher o número e publicar | ✱ |
+| Substituir a `main`, apagar backup, releases e tags da v1 | — | decisão D-15 | 10 | feito pelo dono no repositório renomeado: `git ls-remote` em 15/12/2026 mostra só `main` (b9151a0) e a tag `v1.0.0` | ✓ |

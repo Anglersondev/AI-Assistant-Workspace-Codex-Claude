@@ -1,5 +1,6 @@
 import { ArrowLeft, FolderOpen, LogIn, LogOut, Pencil, Plus, Trash2, X } from "lucide-react";
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
+import { trapTab } from "../../components/ui";
 import { useI18n, type MessageKey } from "../../i18n";
 import {
   accountEnv,
@@ -103,6 +104,7 @@ function StatusText({ entry, agent }: { entry: AuthEntry | undefined; agent: Age
  */
 export function AccountsDialog({ onClose, api = realApi }: { onClose: (changed: boolean) => void; api?: AccountsApi }) {
   const { t } = useI18n();
+  const dialogBox = useRef<HTMLDivElement>(null);
   const [view, setView] = useState<AccountsView | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [auth, setAuth] = useState<Record<string, AuthEntry>>({});
@@ -140,6 +142,7 @@ export function AccountsDialog({ onClose, api = realApi }: { onClose: (changed: 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape" && !busy) close();
+      else if (event.key === "Tab" && dialogBox.current) trapTab(event, dialogBox.current);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -204,7 +207,7 @@ export function AccountsDialog({ onClose, api = realApi }: { onClose: (changed: 
 
   return (
     <div className="fixed inset-0 z-50 grid place-items-center bg-black/40 p-6" onMouseDown={(e) => e.target === e.currentTarget && !busy && close()}>
-      <div role="dialog" aria-modal="true" aria-labelledby="accounts-title" className="flex max-h-full w-full max-w-[760px] flex-col overflow-hidden rounded-xl border border-line bg-surface shadow-2xl">
+      <div ref={dialogBox} role="dialog" aria-modal="true" aria-labelledby="accounts-title" className="flex max-h-full w-full max-w-[760px] flex-col overflow-hidden rounded-xl border border-line bg-surface shadow-2xl">
         <header className="flex items-center gap-2 border-b border-line px-5 py-3.5">
           {mode.kind !== "list" && mode.kind !== "login" ? (
             <button type="button" aria-label={t("account.back")} onClick={() => setMode({ kind: "list" })} className="grid size-7 place-items-center rounded-md text-ink-faint hover:text-ink">

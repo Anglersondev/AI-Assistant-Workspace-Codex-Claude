@@ -82,6 +82,16 @@ const THEME_NAMES: Record<TerminalTheme, MessageKey> = {
 /** Colours, font, size and cursor of the app's terminal. Changes apply at once. */
 export function AppearanceMenu({ prefs, onChange }: { prefs: TerminalPrefs; onChange: (patch: Partial<TerminalPrefs>) => void }) {
   const { t } = useI18n();
+  return (
+    <Popover label={t("term.appearance")} icon={<SlidersHorizontal aria-hidden className={ICON} strokeWidth={1.75} />} width={340}>
+      <TerminalAppearanceControls prefs={prefs} onChange={onChange} />
+    </Popover>
+  );
+}
+
+/** The controls of the terminal's look, shared by its menu and by Settings. */
+export function TerminalAppearanceControls({ prefs, onChange }: { prefs: TerminalPrefs; onChange: (patch: Partial<TerminalPrefs>) => void }) {
+  const { t } = useI18n();
   const appDark = typeof document !== "undefined" && document.documentElement.dataset.theme !== "light";
   const cursors: [CursorStyle, string][] = [
     ["block", t("term.cursorBlock")],
@@ -96,7 +106,7 @@ export function AppearanceMenu({ prefs, onChange }: { prefs: TerminalPrefs; onCh
   ];
 
   return (
-    <Popover label={t("term.appearance")} icon={<SlidersHorizontal aria-hidden className={ICON} strokeWidth={1.75} />} width={340}>
+    <>
       <Row label={t("term.theme")}>
         <div role="radiogroup" aria-label={t("term.theme")} className="grid grid-cols-4 gap-2">
           {TERMINAL_THEMES.map((theme) => {
@@ -153,7 +163,7 @@ export function AppearanceMenu({ prefs, onChange }: { prefs: TerminalPrefs; onCh
         <Choice label={t("term.cursor")} value={prefs.cursor} options={cursors} onChange={(cursor) => onChange({ cursor })} />
       </Row>
       <Toggle checked={prefs.blink} onChange={(blink) => onChange({ blink })} label={t("term.blink")} />
-    </Popover>
+    </>
   );
 }
 

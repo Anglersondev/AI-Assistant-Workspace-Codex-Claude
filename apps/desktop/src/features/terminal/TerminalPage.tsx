@@ -18,6 +18,7 @@ import {
   type SessionStart,
   type WorkMode,
 } from "../../lib/ipc";
+import { AGENT_NAMES } from "../../lib/agents";
 import { displayCommand, effortChoices, modelChoices, planAvailable } from "./options";
 import { startSession, type LiveSession } from "./sessions";
 import { filterSessions, NO_FILTER, projectName, type SessionFilter } from "./sessionFilter";
@@ -27,7 +28,6 @@ import { columnsFor, loadPrefs, savePrefs, type TerminalPrefs } from "./terminal
 // xterm.js is most of the interface's code; load it only when a session opens.
 const XtermView = lazy(() => import("./XtermView").then((module) => ({ default: module.XtermView })));
 
-const AGENT_NAMES: Record<Agent, string> = { codex: "Codex CLI", claude: "Claude Code" };
 const STARTS: [SessionStart, MessageKey][] = [
   ["new", "term.startNew"],
   ["continue_last", "term.startContinue"],

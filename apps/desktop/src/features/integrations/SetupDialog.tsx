@@ -2,6 +2,7 @@ import { X } from "lucide-react";
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { useI18n, type MessageKey } from "../../i18n";
 import { agentIpc, errorDetail, rtkSetupIpc, type Manager, type SetupAction, type SetupOutcome } from "../../lib/ipc";
+import { trapTab } from "../../components/ui";
 import { openSession, type LiveSession } from "../terminal/sessions";
 
 const XtermView = lazy(() => import("../terminal/XtermView").then((m) => ({ default: m.XtermView })));
@@ -53,6 +54,9 @@ interface SetupDialogProps {
   command: string;
   onClose: (changed: boolean) => void;
   api?: SetupApi;
+  /** For tools other than RTK: the dialog title and the "checking again" line. */
+  title?: string;
+  checkingText?: string;
 }
 
 /**
@@ -60,10 +64,11 @@ interface SetupDialogProps {
  * the dialog, so the person sees every line and can answer questions. The
  * result shown is RTK's state checked again afterwards.
  */
-export function SetupDialog({ action, manager, command, onClose, api }: SetupDialogProps) {
+export function SetupDialog({ action, manager, command, onClose, api, title, checkingText }: SetupDialogProps) {
   const { t } = useI18n();
   const [step, setStep] = useState<Step>({ kind: "ready" });
   const primary = useRef<HTMLButtonElement>(null);
+  const box = useRef<HTMLDivElement>(null);
   const busy = step.kind === "starting" || step.kind === "running" || step.kind === "checking";
   const ran = step.kind !== "ready" && step.kind !== "starting" && !(step.kind === "error" && !step.session);
   const calls: SetupApi = api ?? {
@@ -83,6 +88,7 @@ export function SetupDialog({ action, manager, command, onClose, api }: SetupDia
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") close();
+      else if (event.key === "Tab" && box.current) trapTab(event, box.current);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -118,6 +124,7 @@ export function SetupDialog({ action, manager, command, onClose, api }: SetupDia
   return (
     <div className="fixed inset-0 z-50 grid place-items-center bg-black/40 p-6" onMouseDown={(e) => e.target === e.currentTarget && close()}>
       <div
+        ref={box}
         role="dialog"
         aria-modal="true"
         aria-labelledby="setup-title"
@@ -125,7 +132,7 @@ export function SetupDialog({ action, manager, command, onClose, api }: SetupDia
       >
         <header className="flex items-center justify-between gap-3 border-b border-line px-5 py-3.5">
           <h2 id="setup-title" className="text-[15px] font-semibold text-ink">
-            {t(TITLES[action])}
+            {title ?? t(TITLES[action])}
           </h2>
           <button
             type="button"
@@ -160,7 +167,7 @@ export function SetupDialog({ action, manager, command, onClose, api }: SetupDia
           ) : null}
           {step.kind === "checking" ? (
             <p role="status" className="text-ink-muted">
-              {t("setup.checking")}
+              {checkingText ?? t("setup.checking")}
             </p>
           ) : null}
           {result ? (

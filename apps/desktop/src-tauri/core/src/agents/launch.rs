@@ -244,10 +244,10 @@ fn strip_verbatim(path: PathBuf) -> PathBuf {
     #[cfg(windows)]
     {
         let text = path.display().to_string();
-        if let Some(rest) = text.strip_prefix(r"\\?\") {
-            if !rest.starts_with("UNC\\") {
-                return PathBuf::from(rest);
-            }
+        if let Some(rest) = text.strip_prefix(r"\\?\")
+            && !rest.starts_with("UNC\\")
+        {
+            return PathBuf::from(rest);
         }
     }
     path

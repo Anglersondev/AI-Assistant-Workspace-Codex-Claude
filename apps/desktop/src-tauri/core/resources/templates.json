@@ -1,0 +1,525 @@
+{
+ "gitignore": ".DS_Store\n.env\n.env.*\n!.env.example\nnode_modules/\n.next/\ndist/\nbuild/\n.venv/\n__pycache__/\n*.pem\n*.key\n{legacy}/\n",
+ "languages": {
+  "en": {
+   "agents_md": "# Project instructions\n\n<!-- Shared by Codex (reads AGENTS.md) and Claude Code (imports it from CLAUDE.md). Keep it under 200 lines. -->\n\n## Goal and context\n- Goal: describe what you want to build and for whom.\n- Context: describe the business, the audience and important references.\n\n## Working preferences\n- Respond in English with clear explanations.\n- Read the relevant files and preserve existing work.\n- Before large changes, present a short plan.\n- Do not expose passwords, keys, tokens or .env files.\n- When done, report the changes, the checks actually performed and what is left.\n- Update {progress} after each meaningful step.\n\n## Project requirements\n- Fill in the technologies, style, constraints and success criteria.\n- Consult the documents in {docs}/ when relevant; do not load every attachment for each request.\n\n## Efficiency\n- Read only what is needed: search or list before opening whole files, and do not reread what is already in the conversation.\n- Reply briefly and directly; show a snippet or a diff instead of whole files.\n- Plan large tasks first and split them into steps.\n- Keep {progress} short (about 40 lines): condense instead of accumulating.\n",
+   "claude_md": "@AGENTS.md\n\n## Claude Code only\n<!-- The shared instructions are in AGENTS.md, imported above. Add below only what applies to Claude Code. -->\n",
+   "progress_md": "# Project progress\n\n## What works\n\n## Important decisions\n\n## Next step\n\n## How to run and verify\n\n<!-- Confirmed facts and outstanding work only, in about 40 lines. Checkpoints are added at the end. -->\n",
+   "readme_md": "# {name}\n\n## Goal\n\nDescribe the purpose of the project.\n\n## Layout\n\n- AGENTS.md: shared instructions for Codex and Claude Code (CLAUDE.md imports it).\n- .agents/skills/ and .claude/skills/: ready-made requests ($name in Codex, /name in Claude Code).\n- {docs}/: decisions and progress ({progress}).\n- {attachments}/: images, PDFs and references.\n- {code}/: the code, or any folders the project needs.\n",
+   "legacy_note_name": "README.txt",
+   "legacy_note": "Original files saved by AI Assistant Workspace on {date}, before the project was organized.\nNothing was deleted.\n\nCopied here and then rewritten in the project:\n{rewritten}\n\nMoved here unchanged (they are no longer in the project):\n{moved}\n",
+   "kept_agents": "## Notes kept from the previous AGENTS.md",
+   "checkpoint": {
+    "files": "Changed files",
+    "tests": "Tests and results",
+    "decisions": "Decisions made",
+    "open_issues": "Open issues",
+    "next": "Next step",
+    "no_tests": "No test result recorded.",
+    "earlier": "Earlier checkpoints"
+   },
+   "continue_prompt": "Read {progress}, including its latest checkpoint if there is one.\nCheck the actual state of the files (and git status, if this is a repository) against what is recorded.\nContinue with the recorded next step if its scope is clear; otherwise ask what is missing.\nWhen finished, update {progress} with what was actually completed.",
+   "review_prompt": "Review the latest checkpoint in {progress} without changing files. Check the changes with git diff, the recorded tests and the security, performance and architecture risks. Reply with a list of issues by severity (critical, high, medium, low), each with file, line and suggested fix, and finish with the recommended next step.",
+   "skills": [
+    {
+     "id": "start",
+     "name": "start-here",
+     "description": "Start a task: read the relevant files, implement it, run the checks and report.",
+     "body": "The task is the text that came with this command. If there is none, ask for it.\n1. Read the files relevant to the task (the project instructions are already loaded).\n2. State the expected result and how it will be checked.\n3. Implement it, preserving existing work, and run the checks.\n4. Report what changed, the checks actually run and what is left."
+    },
+    {
+     "id": "plan",
+     "name": "plan-change",
+     "description": "Plan a change without editing files: steps, decisions and blocking questions.",
+     "body": "The change to plan is the text that came with this command. If there is none, ask for it.\nAnalyse the relevant files without changing anything.\nPresent a short plan: steps, decisions to make and the questions that block execution.\nWait for my go-ahead before implementing."
+    },
+    {
+     "id": "continue",
+     "name": "continue-work",
+     "description": "Resume the work from the progress file and continue the recorded next step.",
+     "body": "Read {progress}, including its latest checkpoint if there is one.\nCheck the actual state of the files (and git status, if this is a repository) against what is recorded.\nContinue with the recorded next step if its scope is clear; otherwise ask what is missing.\nWhen finished, update {progress} with what was actually completed."
+    },
+    {
+     "id": "wrap_up",
+     "name": "wrap-up",
+     "description": "End the session: report what was done and condense the progress file.",
+     "body": "Let's wrap up this session. In a few lines, report what was completed, decisions, useful commands, outstanding work and the next task.\nThen update {progress}, condensing older content: about 40 lines maximum, confirmed facts only.\nDo not repeat code or long excerpts."
+    },
+    {
+     "id": "summary",
+     "name": "quick-summary",
+     "description": "Summarize the conversation in up to 15 lines to resume it in a new session.",
+     "body": "This conversation has grown long. Write a context summary of up to 15 lines that can start a new conversation: goal, current state, decisions and next task.\nList the key files the new conversation should read. Do not include code."
+    }
+   ]
+  },
+  "pt-BR": {
+   "agents_md": "# Instruções do projeto\n\n<!-- Compartilhadas pelo Codex (lê o AGENTS.md) e pelo Claude Code (importa pelo CLAUDE.md). Mantenha abaixo de 200 linhas. -->\n\n## Objetivo e contexto\n- Objetivo: descreva o que deseja construir e para quem.\n- Contexto: descreva o negócio, o público e as referências importantes.\n\n## Preferências de trabalho\n- Responda em português, com explicações claras.\n- Leia os arquivos relevantes e preserve o trabalho existente.\n- Antes de mudanças extensas, apresente um plano curto.\n- Não exponha senhas, chaves, tokens ou arquivos .env.\n- Ao concluir, informe as mudanças, as verificações realmente feitas e as pendências.\n- Atualize {progress} ao concluir cada etapa relevante.\n\n## Requisitos do projeto\n- Preencha tecnologias, estilo, limites e critérios de sucesso.\n- Consulte os documentos em {docs}/ quando forem relevantes; não carregue todos os anexos a cada pedido.\n\n## Eficiência\n- Leia só o necessário: busque ou liste antes de abrir arquivos inteiros e não releia o que já está na conversa.\n- Responda curto e direto; mostre um trecho ou um diff em vez de arquivos inteiros.\n- Em tarefas grandes, planeje primeiro e divida em etapas.\n- Mantenha {progress} curto (cerca de 40 linhas): condense em vez de acumular.\n",
+   "claude_md": "@AGENTS.md\n\n## Só para o Claude Code\n<!-- As instruções compartilhadas estão no AGENTS.md, importado acima. Escreva abaixo só o que vale para o Claude Code. -->\n",
+   "progress_md": "# Andamento do projeto\n\n## O que funciona\n\n## Decisões importantes\n\n## Próximo passo\n\n## Como executar e verificar\n\n<!-- Só fatos confirmados e pendências, em cerca de 40 linhas. Os checkpoints entram no fim. -->\n",
+   "readme_md": "# {name}\n\n## Objetivo\n\nDescreva a finalidade do projeto.\n\n## Organização\n\n- AGENTS.md: instruções compartilhadas pelo Codex e pelo Claude Code (o CLAUDE.md importa).\n- .agents/skills/ e .claude/skills/: pedidos prontos ($nome no Codex, /nome no Claude Code).\n- {docs}/: decisões e andamento ({progress}).\n- {attachments}/: imagens, PDFs e referências.\n- {code}/: o código, ou as pastas que o projeto precisar.\n",
+   "legacy_note_name": "LEIA-ME.txt",
+   "legacy_note": "Arquivos originais guardados pelo AI Assistant Workspace em {date}, antes de organizar o projeto.\nNada foi apagado.\n\nCopiados para cá e depois reescritos no projeto:\n{rewritten}\n\nMovidos para cá sem alteração (não estão mais no projeto):\n{moved}\n",
+   "kept_agents": "## Notas mantidas do AGENTS.md anterior",
+   "checkpoint": {
+    "files": "Arquivos alterados",
+    "tests": "Testes e resultados",
+    "decisions": "Decisões tomadas",
+    "open_issues": "Problemas pendentes",
+    "next": "Próximo passo",
+    "no_tests": "Nenhum teste informado.",
+    "earlier": "Checkpoints anteriores"
+   },
+   "continue_prompt": "Leia {progress}, incluindo o checkpoint mais recente, se houver.\nConfira o estado real dos arquivos (e o git status, se for um repositório) com o que está registrado.\nContinue pelo próximo passo registrado se o escopo estiver claro; caso contrário, pergunte o que falta.\nAo terminar, atualize {progress} com o que foi realmente concluído.",
+   "review_prompt": "Revise o checkpoint mais recente em {progress} sem alterar arquivos. Confira as mudanças com git diff, os testes registrados e os riscos de segurança, desempenho e arquitetura. Responda com uma lista de problemas por severidade (crítico, alto, médio, baixo), cada um com arquivo, linha e correção sugerida, e termine com o próximo passo recomendado.",
+   "skills": [
+    {
+     "id": "start",
+     "name": "comece-aqui",
+     "description": "Começar uma tarefa: ler os arquivos relevantes, implementar, verificar e relatar.",
+     "body": "A tarefa é o texto que veio com este comando. Se não houver, pergunte qual é.\n1. Leia os arquivos relevantes para a tarefa (as instruções do projeto já estão carregadas).\n2. Diga o resultado esperado e como ele será verificado.\n3. Implemente preservando o trabalho existente e rode as verificações.\n4. Informe o que mudou, as verificações realmente feitas e o que falta."
+    },
+    {
+     "id": "plan",
+     "name": "planejar",
+     "description": "Planejar uma mudança sem alterar arquivos: etapas, decisões e dúvidas que impedem a execução.",
+     "body": "A mudança a planejar é o texto que veio com este comando. Se não houver, pergunte qual é.\nAnalise os arquivos relevantes sem alterar nada.\nApresente um plano curto: etapas, decisões a tomar e dúvidas que impedem a execução.\nAguarde meu pedido para implementar."
+    },
+    {
+     "id": "continue",
+     "name": "continuar",
+     "description": "Retomar o trabalho pelo arquivo de andamento e seguir o próximo passo registrado.",
+     "body": "Leia {progress}, incluindo o checkpoint mais recente, se houver.\nConfira o estado real dos arquivos (e o git status, se for um repositório) com o que está registrado.\nContinue pelo próximo passo registrado se o escopo estiver claro; caso contrário, pergunte o que falta.\nAo terminar, atualize {progress} com o que foi realmente concluído."
+    },
+    {
+     "id": "wrap_up",
+     "name": "encerrar-sessao",
+     "description": "Encerrar a sessão: relatar o que foi feito e condensar o andamento.",
+     "body": "Vamos encerrar esta sessão. Em poucas linhas: o que foi concluído, decisões, comandos úteis, pendências e a próxima tarefa.\nDepois atualize {progress} condensando o conteúdo antigo: no máximo cerca de 40 linhas, só fatos confirmados.\nNão repita código nem trechos longos."
+    },
+    {
+     "id": "summary",
+     "name": "resumo-rapido",
+     "description": "Resumir a conversa em até 15 linhas para continuar numa sessão nova.",
+     "body": "Esta conversa ficou longa. Escreva um resumo de contexto de até 15 linhas para começar uma conversa nova: objetivo, estado atual, decisões e próxima tarefa.\nListe os arquivos-chave que a nova conversa deve ler. Não inclua código."
+    }
+   ]
+  },
+  "es": {
+   "agents_md": "# Instrucciones del proyecto\n\n<!-- Compartidas por Codex (lee AGENTS.md) y Claude Code (lo importa desde CLAUDE.md). Mantenlas por debajo de 200 líneas. -->\n\n## Objetivo y contexto\n- Objetivo: describe qué quieres crear y para quién.\n- Contexto: describe el negocio, el público y las referencias importantes.\n\n## Preferencias de trabajo\n- Responde en español con explicaciones claras.\n- Lee los archivos pertinentes y conserva el trabajo existente.\n- Antes de cambios grandes, presenta un plan breve.\n- No expongas contraseñas, claves, tokens ni archivos .env.\n- Al terminar, informa de los cambios, las comprobaciones realmente hechas y lo pendiente.\n- Actualiza {progress} al completar cada etapa importante.\n\n## Requisitos del proyecto\n- Completa las tecnologías, el estilo, las restricciones y los criterios de éxito.\n- Consulta los documentos de {docs}/ cuando sean pertinentes; no cargues todos los adjuntos en cada solicitud.\n\n## Eficiencia\n- Lee solo lo necesario: busca o lista antes de abrir archivos completos y no vuelvas a leer lo que ya está en la conversación.\n- Responde de forma breve y directa; muestra un fragmento o un diff en lugar de archivos completos.\n- Planifica primero las tareas grandes y divídelas en pasos.\n- Mantén {progress} breve (unas 40 líneas): resume en lugar de acumular.\n",
+   "claude_md": "@AGENTS.md\n\n## Solo para Claude Code\n<!-- Las instrucciones compartidas están en AGENTS.md, importado arriba. Escribe abajo solo lo que aplica a Claude Code. -->\n",
+   "progress_md": "# Progreso del proyecto\n\n## Lo que funciona\n\n## Decisiones importantes\n\n## Próximo paso\n\n## Cómo ejecutar y comprobar\n\n<!-- Solo hechos confirmados y tareas pendientes, en unas 40 líneas. Los checkpoints se añaden al final. -->\n",
+   "readme_md": "# {name}\n\n## Objetivo\n\nDescribe el propósito del proyecto.\n\n## Organización\n\n- AGENTS.md: instrucciones compartidas por Codex y Claude Code (CLAUDE.md lo importa).\n- .agents/skills/ y .claude/skills/: solicitudes listas ($nombre en Codex, /nombre en Claude Code).\n- {docs}/: decisiones y progreso ({progress}).\n- {attachments}/: imágenes, PDF y referencias.\n- {code}/: el código, o las carpetas que necesite el proyecto.\n",
+   "legacy_note_name": "LEEME.txt",
+   "legacy_note": "Archivos originales guardados por AI Assistant Workspace el {date}, antes de organizar el proyecto.\nNo se eliminó nada.\n\nCopiados aquí y después reescritos en el proyecto:\n{rewritten}\n\nMovidos aquí sin cambios (ya no están en el proyecto):\n{moved}\n",
+   "kept_agents": "## Notas conservadas del AGENTS.md anterior",
+   "checkpoint": {
+    "files": "Archivos modificados",
+    "tests": "Pruebas y resultados",
+    "decisions": "Decisiones tomadas",
+    "open_issues": "Problemas pendientes",
+    "next": "Próximo paso",
+    "no_tests": "No se registraron resultados de pruebas.",
+    "earlier": "Checkpoints anteriores"
+   },
+   "continue_prompt": "Lee {progress}, incluido su último checkpoint si lo hay.\nComprueba el estado real de los archivos (y git status, si es un repositorio) frente a lo registrado.\nContinúa con el próximo paso registrado si el alcance está claro; si no, pregunta qué falta.\nAl terminar, actualiza {progress} con lo que realmente se completó.",
+   "review_prompt": "Revisa el último checkpoint de {progress} sin modificar archivos. Comprueba los cambios con git diff, las pruebas registradas y los riesgos de seguridad, rendimiento y arquitectura. Responde con una lista de problemas por gravedad (crítico, alto, medio, bajo), cada uno con archivo, línea y corrección sugerida, y termina con el próximo paso recomendado.",
+   "skills": [
+    {
+     "id": "start",
+     "name": "empieza-aqui",
+     "description": "Empezar una tarea: leer los archivos pertinentes, implementarla, comprobarla e informar.",
+     "body": "La tarea es el texto que acompaña a este comando. Si no lo hay, pregunta cuál es.\n1. Lee los archivos pertinentes para la tarea (las instrucciones del proyecto ya están cargadas).\n2. Indica el resultado esperado y cómo se comprobará.\n3. Impleméntala conservando el trabajo existente y ejecuta las comprobaciones.\n4. Informa de lo que cambió, las comprobaciones realmente hechas y lo pendiente."
+    },
+    {
+     "id": "plan",
+     "name": "planificar",
+     "description": "Planificar un cambio sin modificar archivos: pasos, decisiones y dudas que bloquean la ejecución.",
+     "body": "El cambio a planificar es el texto que acompaña a este comando. Si no lo hay, pregunta cuál es.\nAnaliza los archivos pertinentes sin modificar nada.\nPresenta un plan breve: pasos, decisiones por tomar y dudas que bloquean la ejecución.\nEspera mi confirmación antes de implementar."
+    },
+    {
+     "id": "continue",
+     "name": "continuar",
+     "description": "Retomar el trabajo desde el archivo de progreso y seguir el próximo paso registrado.",
+     "body": "Lee {progress}, incluido su último checkpoint si lo hay.\nComprueba el estado real de los archivos (y git status, si es un repositorio) frente a lo registrado.\nContinúa con el próximo paso registrado si el alcance está claro; si no, pregunta qué falta.\nAl terminar, actualiza {progress} con lo que realmente se completó."
+    },
+    {
+     "id": "wrap_up",
+     "name": "cerrar-sesion",
+     "description": "Cerrar la sesión: informar de lo hecho y resumir el progreso.",
+     "body": "Vamos a cerrar esta sesión. En pocas líneas: lo completado, las decisiones, los comandos útiles, lo pendiente y la próxima tarea.\nDespués actualiza {progress} resumiendo el contenido antiguo: unas 40 líneas como máximo, solo hechos confirmados.\nNo repitas código ni fragmentos largos."
+    },
+    {
+     "id": "summary",
+     "name": "resumen-rapido",
+     "description": "Resumir la conversación en hasta 15 líneas para retomarla en una sesión nueva.",
+     "body": "Esta conversación se ha alargado. Escribe un resumen de contexto de hasta 15 líneas para empezar una conversación nueva: objetivo, estado actual, decisiones y próxima tarea.\nEnumera los archivos clave que debe leer la nueva conversación. No incluyas código."
+    }
+   ]
+  },
+  "fr": {
+   "agents_md": "# Instructions du projet\n\n<!-- Partagées par Codex (lit AGENTS.md) et Claude Code (l'importe depuis CLAUDE.md). Restez sous 200 lignes. -->\n\n## Objectif et contexte\n- Objectif : décrivez ce que vous voulez construire et pour qui.\n- Contexte : décrivez l'activité, le public et les références importantes.\n\n## Préférences de travail\n- Réponds en français avec des explications claires.\n- Lis les fichiers pertinents et préserve le travail existant.\n- Avant des changements importants, présente un plan court.\n- N'expose ni mots de passe, ni clés, ni jetons, ni fichiers .env.\n- À la fin, indique les changements, les vérifications réellement faites et ce qui reste.\n- Mets à jour {progress} après chaque étape importante.\n\n## Exigences du projet\n- Complétez les technologies, le style, les contraintes et les critères de réussite.\n- Consulte les documents de {docs}/ quand ils sont utiles ; ne charge pas toutes les pièces jointes à chaque demande.\n\n## Efficacité\n- Lis seulement le nécessaire : cherche ou liste avant d'ouvrir des fichiers entiers, et ne relis pas ce qui est déjà dans la conversation.\n- Réponds de façon brève et directe ; montre un extrait ou un diff plutôt que des fichiers entiers.\n- Planifie d'abord les grandes tâches et découpe-les en étapes.\n- Garde {progress} court (environ 40 lignes) : condense au lieu d'accumuler.\n",
+   "claude_md": "@AGENTS.md\n\n## Pour Claude Code uniquement\n<!-- Les instructions partagées sont dans AGENTS.md, importé ci-dessus. Ajoutez ci-dessous uniquement ce qui concerne Claude Code. -->\n",
+   "progress_md": "# Avancement du projet\n\n## Ce qui fonctionne\n\n## Décisions importantes\n\n## Prochaine étape\n\n## Comment lancer et vérifier\n\n<!-- Seulement des faits confirmés et le travail restant, en 40 lignes environ. Les checkpoints sont ajoutés à la fin. -->\n",
+   "readme_md": "# {name}\n\n## Objectif\n\nDécrivez la finalité du projet.\n\n## Organisation\n\n- AGENTS.md : instructions partagées par Codex et Claude Code (CLAUDE.md l'importe).\n- .agents/skills/ et .claude/skills/ : demandes prêtes à l'emploi ($nom dans Codex, /nom dans Claude Code).\n- {docs}/ : décisions et avancement ({progress}).\n- {attachments}/ : images, PDF et références.\n- {code}/ : le code, ou les dossiers dont le projet a besoin.\n",
+   "legacy_note_name": "README.txt",
+   "legacy_note": "Fichiers d'origine conservés par AI Assistant Workspace le {date}, avant l'organisation du projet.\nRien n'a été supprimé.\n\nCopiés ici puis réécrits dans le projet :\n{rewritten}\n\nDéplacés ici sans modification (ils ne sont plus dans le projet) :\n{moved}\n",
+   "kept_agents": "## Notes conservées de l'ancien AGENTS.md",
+   "checkpoint": {
+    "files": "Fichiers modifiés",
+    "tests": "Tests et résultats",
+    "decisions": "Décisions prises",
+    "open_issues": "Problèmes ouverts",
+    "next": "Prochaine étape",
+    "no_tests": "Aucun résultat de test enregistré.",
+    "earlier": "Checkpoints précédents"
+   },
+   "continue_prompt": "Lis {progress}, y compris son dernier checkpoint s'il y en a un.\nCompare l'état réel des fichiers (et git status, s'il s'agit d'un dépôt) avec ce qui est enregistré.\nPoursuis la prochaine étape enregistrée si son périmètre est clair ; sinon, demande ce qui manque.\nÀ la fin, mets à jour {progress} avec ce qui a réellement été fait.",
+   "review_prompt": "Relis le dernier checkpoint de {progress} sans modifier de fichiers. Vérifie les changements avec git diff, les tests enregistrés et les risques de sécurité, de performance et d'architecture. Réponds par une liste de problèmes par gravité (critique, élevée, moyenne, faible), chacun avec fichier, ligne et correction proposée, et termine par la prochaine étape recommandée.",
+   "skills": [
+    {
+     "id": "start",
+     "name": "commencer-ici",
+     "description": "Commencer une tâche : lire les fichiers utiles, la réaliser, la vérifier et en rendre compte.",
+     "body": "La tâche est le texte fourni avec cette commande. S'il n'y en a pas, demande-la.\n1. Lis les fichiers utiles à la tâche (les instructions du projet sont déjà chargées).\n2. Indique le résultat attendu et comment il sera vérifié.\n3. Réalise-la en préservant le travail existant et lance les vérifications.\n4. Indique ce qui a changé, les vérifications réellement faites et ce qui reste."
+    },
+    {
+     "id": "plan",
+     "name": "planifier",
+     "description": "Planifier un changement sans modifier de fichiers : étapes, décisions et questions bloquantes.",
+     "body": "Le changement à planifier est le texte fourni avec cette commande. S'il n'y en a pas, demande-le.\nAnalyse les fichiers utiles sans rien modifier.\nPrésente un plan court : étapes, décisions à prendre et questions qui bloquent l'exécution.\nAttends mon accord avant de réaliser."
+    },
+    {
+     "id": "continue",
+     "name": "continuer",
+     "description": "Reprendre le travail depuis le fichier d'avancement et poursuivre l'étape enregistrée.",
+     "body": "Lis {progress}, y compris son dernier checkpoint s'il y en a un.\nCompare l'état réel des fichiers (et git status, s'il s'agit d'un dépôt) avec ce qui est enregistré.\nPoursuis la prochaine étape enregistrée si son périmètre est clair ; sinon, demande ce qui manque.\nÀ la fin, mets à jour {progress} avec ce qui a réellement été fait."
+    },
+    {
+     "id": "wrap_up",
+     "name": "clore-session",
+     "description": "Clore la session : résumer ce qui a été fait et condenser l'avancement.",
+     "body": "Clôturons cette session. En quelques lignes : ce qui est terminé, les décisions, les commandes utiles, le travail restant et la prochaine tâche.\nPuis mets à jour {progress} en condensant l'ancien contenu : 40 lignes environ au maximum, seulement des faits confirmés.\nNe répète ni code ni longs extraits."
+    },
+    {
+     "id": "summary",
+     "name": "resume-rapide",
+     "description": "Résumer la conversation en 15 lignes maximum pour la reprendre dans une nouvelle session.",
+     "body": "Cette conversation est devenue longue. Écris un résumé de contexte de 15 lignes maximum pour démarrer une nouvelle conversation : objectif, état actuel, décisions et prochaine tâche.\nListe les fichiers clés que la nouvelle conversation doit lire. N'inclus pas de code."
+    }
+   ]
+  },
+  "de": {
+   "agents_md": "# Projektanweisungen\n\n<!-- Gemeinsam für Codex (liest AGENTS.md) und Claude Code (importiert sie aus CLAUDE.md). Unter 200 Zeilen halten. -->\n\n## Ziel und Kontext\n- Ziel: Beschreiben Sie, was Sie bauen möchten und für wen.\n- Kontext: Beschreiben Sie das Geschäft, die Zielgruppe und wichtige Referenzen.\n\n## Arbeitsweise\n- Antworte auf Deutsch mit klaren Erklärungen.\n- Lies die relevanten Dateien und erhalte vorhandene Arbeit.\n- Lege vor größeren Änderungen einen kurzen Plan vor.\n- Gib keine Passwörter, Schlüssel, Tokens oder .env-Dateien preis.\n- Berichte am Ende über die Änderungen, die tatsächlich durchgeführten Prüfungen und was offen ist.\n- Aktualisiere {progress} nach jedem wichtigen Schritt.\n\n## Projektanforderungen\n- Ergänzen Sie Technologien, Stil, Einschränkungen und Erfolgskriterien.\n- Ziehe die Dokumente in {docs}/ heran, wenn sie relevant sind; lade nicht bei jeder Anfrage alle Anhänge.\n\n## Effizienz\n- Lies nur das Nötige: suche oder liste, bevor du ganze Dateien öffnest, und lies nicht erneut, was schon im Gespräch steht.\n- Antworte kurz und direkt; zeige einen Ausschnitt oder ein Diff statt ganzer Dateien.\n- Plane große Aufgaben zuerst und teile sie in Schritte.\n- Halte {progress} kurz (etwa 40 Zeilen): verdichten statt anhäufen.\n",
+   "claude_md": "@AGENTS.md\n\n## Nur für Claude Code\n<!-- Die gemeinsamen Anweisungen stehen in AGENTS.md, oben importiert. Ergänzen Sie unten nur, was für Claude Code gilt. -->\n",
+   "progress_md": "# Projektfortschritt\n\n## Was funktioniert\n\n## Wichtige Entscheidungen\n\n## Nächster Schritt\n\n## Ausführen und prüfen\n\n<!-- Nur bestätigte Fakten und offene Arbeit, in etwa 40 Zeilen. Checkpoints werden am Ende angefügt. -->\n",
+   "readme_md": "# {name}\n\n## Ziel\n\nBeschreiben Sie den Zweck des Projekts.\n\n## Aufbau\n\n- AGENTS.md: gemeinsame Anweisungen für Codex und Claude Code (CLAUDE.md importiert sie).\n- .agents/skills/ und .claude/skills/: fertige Anfragen ($name in Codex, /name in Claude Code).\n- {docs}/: Entscheidungen und Fortschritt ({progress}).\n- {attachments}/: Bilder, PDFs und Referenzen.\n- {code}/: der Code oder die Ordner, die das Projekt braucht.\n",
+   "legacy_note_name": "README.txt",
+   "legacy_note": "Originaldateien, gesichert von AI Assistant Workspace am {date}, bevor das Projekt neu geordnet wurde.\nNichts wurde gelöscht.\n\nHierher kopiert und danach im Projekt neu geschrieben:\n{rewritten}\n\nUnverändert hierher verschoben (nicht mehr im Projekt):\n{moved}\n",
+   "kept_agents": "## Übernommene Notizen aus der bisherigen AGENTS.md",
+   "checkpoint": {
+    "files": "Geänderte Dateien",
+    "tests": "Tests und Ergebnisse",
+    "decisions": "Getroffene Entscheidungen",
+    "open_issues": "Offene Punkte",
+    "next": "Nächster Schritt",
+    "no_tests": "Kein Testergebnis erfasst.",
+    "earlier": "Frühere Checkpoints"
+   },
+   "continue_prompt": "Lies {progress}, einschließlich des letzten Checkpoints, falls vorhanden.\nVergleiche den tatsächlichen Stand der Dateien (und git status, falls es ein Repository ist) mit dem Erfassten.\nSetze den erfassten nächsten Schritt fort, wenn sein Umfang klar ist; sonst frage, was fehlt.\nAktualisiere danach {progress} mit dem, was tatsächlich erledigt wurde.",
+   "review_prompt": "Prüfe den letzten Checkpoint in {progress}, ohne Dateien zu ändern. Prüfe die Änderungen mit git diff, die erfassten Tests sowie Risiken bei Sicherheit, Leistung und Architektur. Antworte mit einer Liste von Problemen nach Schweregrad (kritisch, hoch, mittel, niedrig), jeweils mit Datei, Zeile und vorgeschlagener Korrektur, und schließe mit dem empfohlenen nächsten Schritt.",
+   "skills": [
+    {
+     "id": "start",
+     "name": "hier-starten",
+     "description": "Eine Aufgabe beginnen: relevante Dateien lesen, umsetzen, prüfen und berichten.",
+     "body": "Die Aufgabe ist der Text, der mit diesem Befehl kam. Fehlt er, frage danach.\n1. Lies die für die Aufgabe relevanten Dateien (die Projektanweisungen sind schon geladen).\n2. Nenne das erwartete Ergebnis und wie es geprüft wird.\n3. Setze es um, erhalte vorhandene Arbeit und führe die Prüfungen aus.\n4. Berichte, was sich geändert hat, welche Prüfungen tatsächlich liefen und was offen ist."
+    },
+    {
+     "id": "plan",
+     "name": "planen",
+     "description": "Eine Änderung planen, ohne Dateien zu ändern: Schritte, Entscheidungen und blockierende Fragen.",
+     "body": "Die zu planende Änderung ist der Text, der mit diesem Befehl kam. Fehlt er, frage danach.\nAnalysiere die relevanten Dateien, ohne etwas zu ändern.\nLege einen kurzen Plan vor: Schritte, zu treffende Entscheidungen und Fragen, die die Umsetzung blockieren.\nWarte auf meine Freigabe, bevor du umsetzt."
+    },
+    {
+     "id": "continue",
+     "name": "fortsetzen",
+     "description": "Die Arbeit anhand der Fortschrittsdatei wieder aufnehmen und den erfassten Schritt fortsetzen.",
+     "body": "Lies {progress}, einschließlich des letzten Checkpoints, falls vorhanden.\nVergleiche den tatsächlichen Stand der Dateien (und git status, falls es ein Repository ist) mit dem Erfassten.\nSetze den erfassten nächsten Schritt fort, wenn sein Umfang klar ist; sonst frage, was fehlt.\nAktualisiere danach {progress} mit dem, was tatsächlich erledigt wurde."
+    },
+    {
+     "id": "wrap_up",
+     "name": "sitzung-beenden",
+     "description": "Die Sitzung beenden: Erledigtes berichten und den Fortschritt verdichten.",
+     "body": "Lass uns diese Sitzung abschließen. In wenigen Zeilen: was erledigt ist, Entscheidungen, nützliche Befehle, offene Arbeit und die nächste Aufgabe.\nAktualisiere danach {progress} und verdichte ältere Inhalte: höchstens etwa 40 Zeilen, nur bestätigte Fakten.\nWiederhole keinen Code und keine langen Auszüge."
+    },
+    {
+     "id": "summary",
+     "name": "kurzfassung",
+     "description": "Das Gespräch in höchstens 15 Zeilen zusammenfassen, um in einer neuen Sitzung weiterzumachen.",
+     "body": "Dieses Gespräch ist lang geworden. Schreibe eine Kontextzusammenfassung von höchstens 15 Zeilen, mit der ein neues Gespräch beginnen kann: Ziel, aktueller Stand, Entscheidungen und nächste Aufgabe.\nNenne die wichtigsten Dateien, die das neue Gespräch lesen soll. Keinen Code einfügen."
+    }
+   ]
+  },
+  "it": {
+   "agents_md": "# Istruzioni del progetto\n\n<!-- Condivise da Codex (legge AGENTS.md) e Claude Code (lo importa da CLAUDE.md). Restare sotto le 200 righe. -->\n\n## Obiettivo e contesto\n- Obiettivo: descrivi cosa vuoi costruire e per chi.\n- Contesto: descrivi l'attività, il pubblico e i riferimenti importanti.\n\n## Preferenze di lavoro\n- Rispondi in italiano con spiegazioni chiare.\n- Leggi i file pertinenti e preserva il lavoro esistente.\n- Prima di modifiche estese, presenta un piano breve.\n- Non esporre password, chiavi, token o file .env.\n- Alla fine, riporta le modifiche, le verifiche realmente eseguite e ciò che resta.\n- Aggiorna {progress} dopo ogni passo importante.\n\n## Requisiti del progetto\n- Completa tecnologie, stile, vincoli e criteri di successo.\n- Consulta i documenti in {docs}/ quando servono; non caricare tutti gli allegati a ogni richiesta.\n\n## Efficienza\n- Leggi solo il necessario: cerca o elenca prima di aprire file interi e non rileggere ciò che è già nella conversazione.\n- Rispondi in modo breve e diretto; mostra un estratto o un diff invece di file interi.\n- Pianifica prima i compiti grandi e dividili in passi.\n- Mantieni {progress} breve (circa 40 righe): condensa invece di accumulare.\n",
+   "claude_md": "@AGENTS.md\n\n## Solo per Claude Code\n<!-- Le istruzioni condivise sono in AGENTS.md, importato sopra. Aggiungi qui sotto solo ciò che vale per Claude Code. -->\n",
+   "progress_md": "# Avanzamento del progetto\n\n## Cosa funziona\n\n## Decisioni importanti\n\n## Prossimo passo\n\n## Come eseguire e verificare\n\n<!-- Solo fatti confermati e lavoro in sospeso, in circa 40 righe. I checkpoint vengono aggiunti in fondo. -->\n",
+   "readme_md": "# {name}\n\n## Obiettivo\n\nDescrivi lo scopo del progetto.\n\n## Struttura\n\n- AGENTS.md: istruzioni condivise da Codex e Claude Code (CLAUDE.md lo importa).\n- .agents/skills/ e .claude/skills/: richieste pronte ($nome in Codex, /nome in Claude Code).\n- {docs}/: decisioni e avanzamento ({progress}).\n- {attachments}/: immagini, PDF e riferimenti.\n- {code}/: il codice, o le cartelle di cui il progetto ha bisogno.\n",
+   "legacy_note_name": "README.txt",
+   "legacy_note": "File originali salvati da AI Assistant Workspace il {date}, prima di riorganizzare il progetto.\nNon è stato eliminato nulla.\n\nCopiati qui e poi riscritti nel progetto:\n{rewritten}\n\nSpostati qui senza modifiche (non sono più nel progetto):\n{moved}\n",
+   "kept_agents": "## Note mantenute dal precedente AGENTS.md",
+   "checkpoint": {
+    "files": "File modificati",
+    "tests": "Test e risultati",
+    "decisions": "Decisioni prese",
+    "open_issues": "Problemi aperti",
+    "next": "Prossimo passo",
+    "no_tests": "Nessun risultato di test registrato.",
+    "earlier": "Checkpoint precedenti"
+   },
+   "continue_prompt": "Leggi {progress}, compreso l'ultimo checkpoint se presente.\nConfronta lo stato reale dei file (e git status, se è un repository) con quanto registrato.\nProsegui con il prossimo passo registrato se l'ambito è chiaro; altrimenti chiedi cosa manca.\nAlla fine, aggiorna {progress} con ciò che è stato realmente completato.",
+   "review_prompt": "Rivedi l'ultimo checkpoint in {progress} senza modificare file. Controlla le modifiche con git diff, i test registrati e i rischi di sicurezza, prestazioni e architettura. Rispondi con un elenco di problemi per gravità (critica, alta, media, bassa), ciascuno con file, riga e correzione suggerita, e concludi con il prossimo passo consigliato.",
+   "skills": [
+    {
+     "id": "start",
+     "name": "inizia-qui",
+     "description": "Iniziare un compito: leggere i file pertinenti, realizzarlo, verificarlo e riferire.",
+     "body": "Il compito è il testo arrivato con questo comando. Se manca, chiedilo.\n1. Leggi i file pertinenti al compito (le istruzioni del progetto sono già caricate).\n2. Indica il risultato atteso e come verrà verificato.\n3. Realizzalo preservando il lavoro esistente ed esegui le verifiche.\n4. Riferisci cosa è cambiato, le verifiche realmente eseguite e ciò che resta."
+    },
+    {
+     "id": "plan",
+     "name": "pianifica",
+     "description": "Pianificare una modifica senza toccare i file: passi, decisioni e domande bloccanti.",
+     "body": "La modifica da pianificare è il testo arrivato con questo comando. Se manca, chiedilo.\nAnalizza i file pertinenti senza modificare nulla.\nPresenta un piano breve: passi, decisioni da prendere e domande che bloccano l'esecuzione.\nAttendi il mio via libera prima di realizzare."
+    },
+    {
+     "id": "continue",
+     "name": "continua",
+     "description": "Riprendere il lavoro dal file di avanzamento e proseguire il passo registrato.",
+     "body": "Leggi {progress}, compreso l'ultimo checkpoint se presente.\nConfronta lo stato reale dei file (e git status, se è un repository) con quanto registrato.\nProsegui con il prossimo passo registrato se l'ambito è chiaro; altrimenti chiedi cosa manca.\nAlla fine, aggiorna {progress} con ciò che è stato realmente completato."
+    },
+    {
+     "id": "wrap_up",
+     "name": "chiudi-sessione",
+     "description": "Chiudere la sessione: riferire il lavoro svolto e condensare l'avanzamento.",
+     "body": "Chiudiamo questa sessione. In poche righe: cosa è stato completato, decisioni, comandi utili, lavoro in sospeso e prossimo compito.\nPoi aggiorna {progress} condensando il contenuto precedente: al massimo circa 40 righe, solo fatti confermati.\nNon ripetere codice né estratti lunghi."
+    },
+    {
+     "id": "summary",
+     "name": "riassunto-rapido",
+     "description": "Riassumere la conversazione in al massimo 15 righe per riprenderla in una nuova sessione.",
+     "body": "Questa conversazione è diventata lunga. Scrivi un riassunto di contesto di al massimo 15 righe per iniziare una nuova conversazione: obiettivo, stato attuale, decisioni e prossimo compito.\nElenca i file chiave che la nuova conversazione deve leggere. Non includere codice."
+    }
+   ]
+  },
+  "zh-CN": {
+   "agents_md": "# 项目说明\n\n<!-- 由 Codex（读取 AGENTS.md）和 Claude Code（通过 CLAUDE.md 导入）共用。请保持在 200 行以内。 -->\n\n## 目标与背景\n- 目标：说明要构建什么、为谁构建。\n- 背景：说明业务、受众和重要参考资料。\n\n## 工作偏好\n- 用简体中文回答，解释清楚。\n- 阅读相关文件，保留已有的工作。\n- 进行较大改动前，先给出简短计划。\n- 不要泄露密码、密钥、令牌或 .env 文件。\n- 完成后，说明改动内容、实际执行的检查以及剩余工作。\n- 每完成一个重要步骤后更新 {progress}。\n\n## 项目要求\n- 填写技术栈、风格、约束和成功标准。\n- 需要时查阅 {docs}/ 中的文档；不要每次请求都加载所有附件。\n\n## 效率\n- 只读必要内容：打开整个文件前先搜索或列出，不要重复阅读对话中已有的内容。\n- 回答简短直接；展示片段或 diff，而不是整个文件。\n- 大任务先规划，再拆分成步骤。\n- 保持 {progress} 简短（约 40 行）：浓缩而不是累积。\n",
+   "claude_md": "@AGENTS.md\n\n## 仅适用于 Claude Code\n<!-- 共用说明在上方导入的 AGENTS.md 中。下面只添加适用于 Claude Code 的内容。 -->\n",
+   "progress_md": "# 项目进展\n\n## 已经可用的部分\n\n## 重要决定\n\n## 下一步\n\n## 如何运行和验证\n\n<!-- 只记录已确认的事实和待办工作，约 40 行。检查点追加在末尾。 -->\n",
+   "readme_md": "# {name}\n\n## 目标\n\n说明项目的用途。\n\n## 结构\n\n- AGENTS.md：Codex 和 Claude Code 共用的说明（CLAUDE.md 会导入它）。\n- .agents/skills/ 和 .claude/skills/：现成的请求（Codex 中用 $名称，Claude Code 中用 /名称）。\n- {docs}/：决定和进展（{progress}）。\n- {attachments}/：图片、PDF 和参考资料。\n- {code}/：代码，或项目需要的任何文件夹。\n",
+   "legacy_note_name": "README.txt",
+   "legacy_note": "AI Assistant Workspace 于 {date} 在整理项目之前保存的原始文件。\n没有删除任何内容。\n\n复制到这里，然后在项目中重写：\n{rewritten}\n\n原样移动到这里（已不在项目中）：\n{moved}\n",
+   "kept_agents": "## 保留自原 AGENTS.md 的内容",
+   "checkpoint": {
+    "files": "已修改的文件",
+    "tests": "测试与结果",
+    "decisions": "已做出的决定",
+    "open_issues": "未解决的问题",
+    "next": "下一步",
+    "no_tests": "未记录测试结果。",
+    "earlier": "较早的检查点"
+   },
+   "continue_prompt": "阅读 {progress}，包括最近的检查点（如有）。\n将文件的实际状态（如果是仓库，还包括 git status）与记录进行核对。\n如果范围清楚，就继续记录中的下一步；否则询问缺少什么。\n完成后，用实际完成的内容更新 {progress}。",
+   "review_prompt": "在不修改文件的前提下审查 {progress} 中最近的检查点。用 git diff 检查改动、已记录的测试，以及安全、性能和架构方面的风险。按严重程度（严重、高、中、低）列出问题，每项注明文件、行号和建议的修复，最后给出建议的下一步。",
+   "skills": [
+    {
+     "id": "start",
+     "name": "start-here",
+     "description": "开始一项任务：阅读相关文件、实现、检查并汇报。",
+     "body": "任务是随此命令附带的文字。如果没有，请询问。\n1. 阅读与任务相关的文件（项目说明已加载）。\n2. 说明预期结果以及如何检查。\n3. 在保留已有工作的前提下实现，并运行检查。\n4. 汇报改动内容、实际执行的检查以及剩余工作。"
+    },
+    {
+     "id": "plan",
+     "name": "plan-change",
+     "description": "在不修改文件的情况下规划改动：步骤、决定和阻塞问题。",
+     "body": "要规划的改动是随此命令附带的文字。如果没有，请询问。\n分析相关文件，不做任何修改。\n给出简短计划：步骤、需要做的决定，以及阻碍执行的问题。\n在我确认之前不要实施。"
+    },
+    {
+     "id": "continue",
+     "name": "continue-work",
+     "description": "根据进展文件恢复工作，继续记录中的下一步。",
+     "body": "阅读 {progress}，包括最近的检查点（如有）。\n将文件的实际状态（如果是仓库，还包括 git status）与记录进行核对。\n如果范围清楚，就继续记录中的下一步；否则询问缺少什么。\n完成后，用实际完成的内容更新 {progress}。"
+    },
+    {
+     "id": "wrap_up",
+     "name": "wrap-up",
+     "description": "结束会话：汇报已完成的工作并浓缩进展文件。",
+     "body": "我们来结束本次会话。用几行说明：已完成的内容、决定、有用的命令、待办工作和下一个任务。\n然后更新 {progress}，浓缩旧内容：最多约 40 行，只写已确认的事实。\n不要重复代码或长段落。"
+    },
+    {
+     "id": "summary",
+     "name": "quick-summary",
+     "description": "用最多 15 行总结对话，以便在新会话中继续。",
+     "body": "这次对话已经很长了。写一份最多 15 行的上下文摘要，用于开始新的对话：目标、当前状态、决定和下一个任务。\n列出新对话应阅读的关键文件。不要包含代码。"
+    }
+   ]
+  },
+  "ja": {
+   "agents_md": "# プロジェクトの指示\n\n<!-- Codex（AGENTS.md を読む）と Claude Code（CLAUDE.md から読み込む）で共有します。200 行未満に保ってください。 -->\n\n## 目的と背景\n- 目的：何を誰のために作るのかを書いてください。\n- 背景：事業、対象ユーザー、重要な参考資料を書いてください。\n\n## 作業の進め方\n- 日本語で、わかりやすく説明して回答してください。\n- 関連するファイルを読み、既存の作業を保持してください。\n- 大きな変更の前に、短い計画を示してください。\n- パスワード、キー、トークン、.env ファイルを表に出さないでください。\n- 完了したら、変更内容、実際に行った確認、残りの作業を報告してください。\n- 重要な段階を終えるたびに {progress} を更新してください。\n\n## プロジェクトの要件\n- 技術、スタイル、制約、成功の基準を記入してください。\n- 必要なときに {docs}/ の文書を参照し、依頼のたびにすべての添付を読み込まないでください。\n\n## 効率\n- 必要なものだけを読む：ファイル全体を開く前に検索や一覧を使い、会話にすでにある内容を読み直さない。\n- 短く直接的に答える：ファイル全体ではなく抜粋や diff を示す。\n- 大きな作業はまず計画し、段階に分ける。\n- {progress} は短く（約 40 行）保つ：積み重ねず要約する。\n",
+   "claude_md": "@AGENTS.md\n\n## Claude Code のみ\n<!-- 共有の指示は上で読み込んでいる AGENTS.md にあります。以下には Claude Code だけに当てはまることを書いてください。 -->\n",
+   "progress_md": "# プロジェクトの進捗\n\n## 動いているもの\n\n## 重要な決定\n\n## 次のステップ\n\n## 実行と確認の方法\n\n<!-- 確認済みの事実と残りの作業だけを約 40 行で。チェックポイントは末尾に追加されます。 -->\n",
+   "readme_md": "# {name}\n\n## 目的\n\nプロジェクトの目的を書いてください。\n\n## 構成\n\n- AGENTS.md：Codex と Claude Code が共有する指示（CLAUDE.md が読み込みます）。\n- .agents/skills/ と .claude/skills/：用意された依頼（Codex では $名前、Claude Code では /名前）。\n- {docs}/：決定と進捗（{progress}）。\n- {attachments}/：画像、PDF、参考資料。\n- {code}/：コード、またはプロジェクトに必要なフォルダー。\n",
+   "legacy_note_name": "README.txt",
+   "legacy_note": "AI Assistant Workspace が {date} に、プロジェクトを整理する前に保存した元のファイルです。\n何も削除していません。\n\nここにコピーしてから、プロジェクト内で書き直したもの：\n{rewritten}\n\n変更せずにここへ移動したもの（プロジェクトにはもうありません）：\n{moved}\n",
+   "kept_agents": "## 以前の AGENTS.md から残したメモ",
+   "checkpoint": {
+    "files": "変更したファイル",
+    "tests": "テストと結果",
+    "decisions": "決定事項",
+    "open_issues": "未解決の課題",
+    "next": "次のステップ",
+    "no_tests": "テスト結果は記録されていません。",
+    "earlier": "以前のチェックポイント"
+   },
+   "continue_prompt": "{progress} を読んでください。最新のチェックポイントがあればそれも含めます。\nファイルの実際の状態（リポジトリなら git status も）を記録と照らし合わせてください。\n範囲が明確なら記録された次のステップを続け、そうでなければ足りない情報を質問してください。\n終わったら、実際に完了した内容で {progress} を更新してください。",
+   "review_prompt": "ファイルを変更せずに {progress} の最新のチェックポイントをレビューしてください。git diff で変更を、記録されたテストを、そしてセキュリティ、パフォーマンス、アーキテクチャのリスクを確認してください。重大度（重大、高、中、低）ごとに、ファイル、行、修正案を添えて問題を列挙し、最後に推奨する次のステップを示してください。",
+   "skills": [
+    {
+     "id": "start",
+     "name": "start-here",
+     "description": "作業を始める：関連ファイルを読み、実装し、確認して報告する。",
+     "body": "作業内容はこのコマンドと一緒に渡されたテキストです。なければ質問してください。\n1. 作業に関係するファイルを読んでください（プロジェクトの指示は読み込み済みです）。\n2. 期待する結果と確認方法を述べてください。\n3. 既存の作業を保ちながら実装し、確認を実行してください。\n4. 変更内容、実際に行った確認、残りの作業を報告してください。"
+    },
+    {
+     "id": "plan",
+     "name": "plan-change",
+     "description": "ファイルを変更せずに変更を計画する：手順、決定事項、妨げになる質問。",
+     "body": "計画する変更はこのコマンドと一緒に渡されたテキストです。なければ質問してください。\n何も変更せずに関連ファイルを分析してください。\n短い計画を示してください：手順、決めるべきこと、実行を妨げる質問。\n実装は私の了承を待ってください。"
+    },
+    {
+     "id": "continue",
+     "name": "continue-work",
+     "description": "進捗ファイルから作業を再開し、記録された次のステップを続ける。",
+     "body": "{progress} を読んでください。最新のチェックポイントがあればそれも含めます。\nファイルの実際の状態（リポジトリなら git status も）を記録と照らし合わせてください。\n範囲が明確なら記録された次のステップを続け、そうでなければ足りない情報を質問してください。\n終わったら、実際に完了した内容で {progress} を更新してください。"
+    },
+    {
+     "id": "wrap_up",
+     "name": "wrap-up",
+     "description": "セッションを終える：行ったことを報告し、進捗ファイルを要約する。",
+     "body": "このセッションを締めくくりましょう。数行で、完了したこと、決定、役に立つコマンド、残りの作業、次の作業を報告してください。\nそのあと古い内容を要約して {progress} を更新してください：最大約 40 行、確認済みの事実のみ。\nコードや長い抜粋を繰り返さないでください。"
+    },
+    {
+     "id": "summary",
+     "name": "quick-summary",
+     "description": "新しいセッションで再開するために、会話を 15 行以内で要約する。",
+     "body": "この会話は長くなりました。新しい会話を始めるための 15 行以内の要約を書いてください：目的、現在の状態、決定、次の作業。\n新しい会話で読むべき主要なファイルを挙げてください。コードは含めないでください。"
+    }
+   ]
+  },
+  "ko": {
+   "agents_md": "# 프로젝트 지침\n\n<!-- Codex(AGENTS.md를 읽음)와 Claude Code(CLAUDE.md에서 가져옴)가 함께 사용합니다. 200줄 미만으로 유지하세요. -->\n\n## 목표와 배경\n- 목표: 무엇을 누구를 위해 만들려는지 적어 주세요.\n- 배경: 비즈니스, 대상 사용자, 중요한 참고 자료를 적어 주세요.\n\n## 작업 방식\n- 한국어로 명확하게 설명하며 답하세요.\n- 관련 파일을 읽고 기존 작업을 보존하세요.\n- 큰 변경 전에는 짧은 계획을 제시하세요.\n- 비밀번호, 키, 토큰, .env 파일을 노출하지 마세요.\n- 끝나면 변경 사항, 실제로 수행한 확인, 남은 작업을 보고하세요.\n- 중요한 단계를 마칠 때마다 {progress}를 업데이트하세요.\n\n## 프로젝트 요구 사항\n- 기술, 스타일, 제약, 성공 기준을 채워 주세요.\n- 필요할 때 {docs}/의 문서를 참고하고, 요청마다 모든 첨부 파일을 불러오지 마세요.\n\n## 효율\n- 필요한 것만 읽으세요: 파일 전체를 열기 전에 검색하거나 목록을 보고, 대화에 이미 있는 내용은 다시 읽지 마세요.\n- 짧고 직접적으로 답하세요: 파일 전체 대신 일부나 diff를 보여 주세요.\n- 큰 작업은 먼저 계획하고 단계로 나누세요.\n- {progress}는 짧게(약 40줄) 유지하세요: 쌓지 말고 요약하세요.\n",
+   "claude_md": "@AGENTS.md\n\n## Claude Code 전용\n<!-- 공용 지침은 위에서 가져온 AGENTS.md에 있습니다. 아래에는 Claude Code에만 해당하는 내용만 추가하세요. -->\n",
+   "progress_md": "# 프로젝트 진행 상황\n\n## 작동하는 것\n\n## 중요한 결정\n\n## 다음 단계\n\n## 실행 및 확인 방법\n\n<!-- 확인된 사실과 남은 작업만 약 40줄로 적습니다. 체크포인트는 끝에 추가됩니다. -->\n",
+   "readme_md": "# {name}\n\n## 목표\n\n프로젝트의 목적을 적어 주세요.\n\n## 구성\n\n- AGENTS.md: Codex와 Claude Code가 함께 쓰는 지침(CLAUDE.md가 가져옵니다).\n- .agents/skills/와 .claude/skills/: 미리 준비된 요청(Codex에서는 $이름, Claude Code에서는 /이름).\n- {docs}/: 결정과 진행 상황({progress}).\n- {attachments}/: 이미지, PDF, 참고 자료.\n- {code}/: 코드 또는 프로젝트에 필요한 폴더.\n",
+   "legacy_note_name": "README.txt",
+   "legacy_note": "AI Assistant Workspace가 {date}에 프로젝트를 정리하기 전에 보관한 원본 파일입니다.\n아무것도 삭제하지 않았습니다.\n\n여기로 복사한 뒤 프로젝트에서 다시 쓴 파일:\n{rewritten}\n\n변경 없이 여기로 옮긴 파일(더 이상 프로젝트에 없음):\n{moved}\n",
+   "kept_agents": "## 이전 AGENTS.md에서 유지한 메모",
+   "checkpoint": {
+    "files": "변경된 파일",
+    "tests": "테스트와 결과",
+    "decisions": "내린 결정",
+    "open_issues": "미해결 문제",
+    "next": "다음 단계",
+    "no_tests": "기록된 테스트 결과가 없습니다.",
+    "earlier": "이전 체크포인트"
+   },
+   "continue_prompt": "{progress}를 읽으세요. 최근 체크포인트가 있으면 함께 읽으세요.\n파일의 실제 상태(저장소라면 git status도)를 기록된 내용과 비교하세요.\n범위가 분명하면 기록된 다음 단계를 이어서 하고, 그렇지 않으면 무엇이 부족한지 물어보세요.\n끝나면 실제로 완료한 내용으로 {progress}를 업데이트하세요.",
+   "review_prompt": "파일을 바꾸지 말고 {progress}의 최근 체크포인트를 검토하세요. git diff로 변경 사항을, 기록된 테스트를, 그리고 보안, 성능, 아키텍처 위험을 확인하세요. 심각도(치명, 높음, 중간, 낮음)별로 파일, 줄, 제안하는 수정과 함께 문제 목록으로 답하고, 권장하는 다음 단계로 마무리하세요.",
+   "skills": [
+    {
+     "id": "start",
+     "name": "start-here",
+     "description": "작업 시작: 관련 파일을 읽고 구현하고 확인한 뒤 보고합니다.",
+     "body": "작업은 이 명령과 함께 전달된 텍스트입니다. 없으면 물어보세요.\n1. 작업과 관련된 파일을 읽으세요(프로젝트 지침은 이미 불러와져 있습니다).\n2. 기대하는 결과와 확인 방법을 말하세요.\n3. 기존 작업을 보존하며 구현하고 확인을 실행하세요.\n4. 변경 사항, 실제로 수행한 확인, 남은 작업을 보고하세요."
+    },
+    {
+     "id": "plan",
+     "name": "plan-change",
+     "description": "파일을 바꾸지 않고 변경을 계획합니다: 단계, 결정, 진행을 막는 질문.",
+     "body": "계획할 변경은 이 명령과 함께 전달된 텍스트입니다. 없으면 물어보세요.\n아무것도 바꾸지 말고 관련 파일을 분석하세요.\n짧은 계획을 제시하세요: 단계, 내려야 할 결정, 실행을 막는 질문.\n구현하기 전에 제 승인을 기다리세요."
+    },
+    {
+     "id": "continue",
+     "name": "continue-work",
+     "description": "진행 파일에서 작업을 재개하고 기록된 다음 단계를 이어 갑니다.",
+     "body": "{progress}를 읽으세요. 최근 체크포인트가 있으면 함께 읽으세요.\n파일의 실제 상태(저장소라면 git status도)를 기록된 내용과 비교하세요.\n범위가 분명하면 기록된 다음 단계를 이어서 하고, 그렇지 않으면 무엇이 부족한지 물어보세요.\n끝나면 실제로 완료한 내용으로 {progress}를 업데이트하세요."
+    },
+    {
+     "id": "wrap_up",
+     "name": "wrap-up",
+     "description": "세션 마무리: 한 일을 보고하고 진행 파일을 요약합니다.",
+     "body": "이번 세션을 마무리합시다. 몇 줄로 완료한 일, 결정, 유용한 명령, 남은 작업, 다음 작업을 알려 주세요.\n그다음 이전 내용을 요약해 {progress}를 업데이트하세요: 최대 약 40줄, 확인된 사실만.\n코드나 긴 발췌를 반복하지 마세요."
+    },
+    {
+     "id": "summary",
+     "name": "quick-summary",
+     "description": "새 세션에서 이어 가도록 대화를 15줄 이내로 요약합니다.",
+     "body": "이 대화가 길어졌습니다. 새 대화를 시작할 수 있도록 15줄 이내의 맥락 요약을 쓰세요: 목표, 현재 상태, 결정, 다음 작업.\n새 대화가 읽어야 할 핵심 파일을 나열하세요. 코드는 넣지 마세요."
+    }
+   ]
+  },
+  "ru": {
+   "agents_md": "# Инструкции проекта\n\n<!-- Общие для Codex (читает AGENTS.md) и Claude Code (импортирует его из CLAUDE.md). Держите объём меньше 200 строк. -->\n\n## Цель и контекст\n- Цель: опишите, что вы хотите создать и для кого.\n- Контекст: опишите бизнес, аудиторию и важные материалы.\n\n## Как работать\n- Отвечай по-русски, с понятными объяснениями.\n- Читай нужные файлы и сохраняй существующую работу.\n- Перед крупными изменениями предлагай короткий план.\n- Не раскрывай пароли, ключи, токены и файлы .env.\n- В конце сообщай об изменениях, действительно выполненных проверках и о том, что осталось.\n- Обновляй {progress} после каждого важного шага.\n\n## Требования проекта\n- Укажите технологии, стиль, ограничения и критерии успеха.\n- Обращайся к документам в {docs}/, когда это нужно; не загружай все вложения при каждом запросе.\n\n## Эффективность\n- Читай только нужное: ищи или выводи список перед тем, как открывать файлы целиком, и не перечитывай то, что уже есть в разговоре.\n- Отвечай коротко и по делу; показывай фрагмент или diff вместо целых файлов.\n- Большие задачи сначала планируй и дели на шаги.\n- Держи {progress} коротким (около 40 строк): сжимай, а не накапливай.\n",
+   "claude_md": "@AGENTS.md\n\n## Только для Claude Code\n<!-- Общие инструкции находятся в AGENTS.md, импортированном выше. Ниже добавляйте только то, что относится к Claude Code. -->\n",
+   "progress_md": "# Ход проекта\n\n## Что работает\n\n## Важные решения\n\n## Следующий шаг\n\n## Как запустить и проверить\n\n<!-- Только подтверждённые факты и оставшаяся работа, примерно 40 строк. Контрольные точки добавляются в конец. -->\n",
+   "readme_md": "# {name}\n\n## Цель\n\nОпишите назначение проекта.\n\n## Структура\n\n- AGENTS.md: общие инструкции для Codex и Claude Code (CLAUDE.md импортирует его).\n- .agents/skills/ и .claude/skills/: готовые запросы ($имя в Codex, /имя в Claude Code).\n- {docs}/: решения и ход работы ({progress}).\n- {attachments}/: изображения, PDF и справочные материалы.\n- {code}/: код или любые папки, нужные проекту.\n",
+   "legacy_note_name": "README.txt",
+   "legacy_note": "Исходные файлы, сохранённые AI Assistant Workspace {date} перед упорядочиванием проекта.\nНичего не удалено.\n\nСкопированы сюда, а затем переписаны в проекте:\n{rewritten}\n\nПеренесены сюда без изменений (их больше нет в проекте):\n{moved}\n",
+   "kept_agents": "## Заметки, сохранённые из прежнего AGENTS.md",
+   "checkpoint": {
+    "files": "Изменённые файлы",
+    "tests": "Тесты и результаты",
+    "decisions": "Принятые решения",
+    "open_issues": "Открытые вопросы",
+    "next": "Следующий шаг",
+    "no_tests": "Результаты тестов не записаны.",
+    "earlier": "Ранние контрольные точки"
+   },
+   "continue_prompt": "Прочитай {progress}, включая последнюю контрольную точку, если она есть.\nСверь фактическое состояние файлов (и git status, если это репозиторий) с записанным.\nПродолжи записанный следующий шаг, если его рамки ясны; иначе спроси, чего не хватает.\nПо завершении обнови {progress} тем, что действительно сделано.",
+   "review_prompt": "Проверь последнюю контрольную точку в {progress}, не изменяя файлы. Проверь изменения через git diff, записанные тесты и риски безопасности, производительности и архитектуры. Ответь списком проблем по серьёзности (критическая, высокая, средняя, низкая), для каждой укажи файл, строку и предлагаемое исправление, и закончи рекомендуемым следующим шагом.",
+   "skills": [
+    {
+     "id": "start",
+     "name": "start-here",
+     "description": "Начать задачу: прочитать нужные файлы, выполнить, проверить и отчитаться.",
+     "body": "Задача — это текст, переданный с этой командой. Если его нет, спроси.\n1. Прочитай файлы, относящиеся к задаче (инструкции проекта уже загружены).\n2. Опиши ожидаемый результат и как он будет проверен.\n3. Выполни задачу, сохраняя существующую работу, и запусти проверки.\n4. Сообщи, что изменилось, какие проверки действительно выполнены и что осталось."
+    },
+    {
+     "id": "plan",
+     "name": "plan-change",
+     "description": "Спланировать изменение, не трогая файлы: шаги, решения и блокирующие вопросы.",
+     "body": "Изменение для планирования — это текст, переданный с этой командой. Если его нет, спроси.\nПроанализируй нужные файлы, ничего не меняя.\nПредложи короткий план: шаги, решения, которые нужно принять, и вопросы, мешающие выполнению.\nДождись моего согласия, прежде чем выполнять."
+    },
+    {
+     "id": "continue",
+     "name": "continue-work",
+     "description": "Возобновить работу по файлу хода проекта и продолжить записанный шаг.",
+     "body": "Прочитай {progress}, включая последнюю контрольную точку, если она есть.\nСверь фактическое состояние файлов (и git status, если это репозиторий) с записанным.\nПродолжи записанный следующий шаг, если его рамки ясны; иначе спроси, чего не хватает.\nПо завершении обнови {progress} тем, что действительно сделано."
+    },
+    {
+     "id": "wrap_up",
+     "name": "wrap-up",
+     "description": "Завершить сессию: рассказать о сделанном и сжать файл хода проекта.",
+     "body": "Давай завершим эту сессию. В нескольких строках: что сделано, решения, полезные команды, оставшаяся работа и следующая задача.\nЗатем обнови {progress}, сжав старое содержимое: не больше примерно 40 строк, только подтверждённые факты.\nНе повторяй код и длинные фрагменты."
+    },
+    {
+     "id": "summary",
+     "name": "quick-summary",
+     "description": "Кратко изложить разговор (до 15 строк), чтобы продолжить в новой сессии.",
+     "body": "Этот разговор стал длинным. Напиши сводку контекста до 15 строк, с которой можно начать новый разговор: цель, текущее состояние, решения и следующая задача.\nПеречисли ключевые файлы, которые нужно прочитать в новом разговоре. Не включай код."
+    }
+   ]
+  }
+ }
+}

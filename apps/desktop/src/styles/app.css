@@ -37,13 +37,13 @@
   --line-strong: #d0d0d6;
   --ink: #18181b;
   --ink-muted: #52525b;
-  --ink-faint: #8a8a94;
-  --accent: #10a37f;
-  --accent-soft: #10a37f1a;
+  --ink-faint: #6b6b75;
+  --accent: #0c795e;
+  --accent-soft: #0c795e1a;
   --on-accent: #ffffff;
-  --ok: #16a34a;
+  --ok: #117d39;
   --warn: #c2410c;
-  --bad: #dc2626;
+  --bad: #d32222;
   --idle: #a1a1aa;
   color-scheme: light;
 }
@@ -57,7 +57,7 @@
   --line-strong: #32353b;
   --ink: #ececef;
   --ink-muted: #a1a1aa;
-  --ink-faint: #6b6b75;
+  --ink-faint: #83838e;
   --accent: #34d399;
   --accent-soft: #34d3991f;
   --on-accent: #06140f;
@@ -78,7 +78,7 @@
   --line-strong: #2c2c30;
   --ink: #f2f2f4;
   --ink-muted: #a1a1aa;
-  --ink-faint: #67676f;
+  --ink-faint: #7d7d87;
   --accent: #34d399;
   --accent-soft: #34d3991f;
   --on-accent: #06140f;
@@ -137,6 +137,25 @@
     --ink-muted: #e4e4e7;
     --ink-faint: #c4c4cc;
   }
+  /* The system accent colours, darkened until text on them and in them
+     reaches 4.5:1 (light) or given dark text (dark). */
+  [data-accent="blue"] { --accent: #006de3; }
+  [data-accent="purple"] { --accent: #a63fda; }
+  [data-accent="pink"] { --accent: #e2002b; }
+  [data-accent="red"] { --accent: #e20c00; }
+  [data-accent="orange"] { --accent: #a66100; --on-accent: #ffffff; }
+  [data-accent="yellow"] { --accent: #8a6e00; --on-accent: #ffffff; }
+  [data-accent="green"] { --accent: #198229; }
+  [data-accent="graphite"] { --accent: #717176; }
+  [data-theme="dark"][data-accent], [data-theme="black"][data-accent] { --on-accent: #0b0b0c; }
+  [data-theme="dark"][data-accent="blue"], [data-theme="black"][data-accent="blue"] { --accent: #0a84ff; }
+  [data-theme="dark"][data-accent="purple"], [data-theme="black"][data-accent="purple"] { --accent: #bf5af2; }
+  [data-theme="dark"][data-accent="pink"], [data-theme="black"][data-accent="pink"] { --accent: #ff375f; }
+  [data-theme="dark"][data-accent="red"], [data-theme="black"][data-accent="red"] { --accent: #ff453a; }
+  [data-theme="dark"][data-accent="orange"], [data-theme="black"][data-accent="orange"] { --accent: #ff9f0a; }
+  [data-theme="dark"][data-accent="yellow"], [data-theme="black"][data-accent="yellow"] { --accent: #ffd60a; }
+  [data-theme="dark"][data-accent="green"], [data-theme="black"][data-accent="green"] { --accent: #32d74b; }
+  [data-theme="dark"][data-accent="graphite"], [data-theme="black"][data-accent="graphite"] { --accent: #98989d; }
 }
 
 html,
@@ -157,16 +176,29 @@ body {
   cursor: default;
 }
 
+/* Code, paths and diffs are read character by character: "<!--" or "->"
+   must not turn into arrows through font ligatures. */
+.font-mono,
+code,
+pre,
+kbd {
+  font-variant-ligatures: none;
+}
+
 /* Text the user may want to copy: versions, paths, commands. */
 .selectable {
   user-select: text;
   cursor: text;
 }
 
-:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-  border-radius: 6px;
+/* In the base layer, so a component's own focus style (focus:outline-none on
+   fields that show focus with their border) can replace this ring. */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

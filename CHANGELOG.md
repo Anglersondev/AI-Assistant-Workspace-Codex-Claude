@@ -1,5 +1,34 @@
 # Changelog
 
+## 1.0.0 · Build 2 — 2026-12-15
+
+Project management, worktrees, the prompt library, diagnostics, a full Settings page and the import from version 1 join the terminal, account, RTK and TokenEconomizer work of 1.0.0.
+
+### Added
+
+- Projects: open, create and organize projects, with agent instructions, context size, progress checkpoints and hand-off to the other agent for review.
+- Git status, diff, branches and commits (read-only), and one worktree per agent and task with compare and safe removal.
+- Prompt library: ready-made and your own prompts, favorites and categories; start a session with one, or add it to a project as a skill for both agents.
+- ZIP backup and restore. The preview now also points out files whose content looks like a password, key or token, with the line, and leaves them out by default.
+- Diagnostics page: system and tool versions, the official `codex doctor --json` and `claude doctor` checks, update checks against the official release tags (only when asked), updating Codex CLI and Claude Code through their own `update` command, and a shareable report with credentials, e-mail addresses and the home folder removed.
+- Settings page: appearance, terminal, keyboard shortcuts, privacy and data (with "Reset interface preferences") and About.
+- Command palette: ⌘K on macOS, Ctrl+Shift+P on Windows and Linux.
+- Import from version 1 (Assistente IA): recent and favorite projects, the folder for new projects, the language and each project's agent, model, effort and mode, after a preview. Passwords, tokens and sign-ins are never read.
+- New projects open in the folder used last time.
+
+### Changed
+
+- Text contrast is at least 4.5:1 in every theme; the default light accent is slightly darker.
+- Tab stays inside open dialogs, and the language selector has an accessible name.
+- Diagnostics gives the tool paths the free width, so they are no longer cut off at the default window size.
+- English text uses US spelling throughout ("color").
+
+### Known limitations
+
+- macOS builds still use an ad-hoc signature (no Developer ID or notarization).
+- This cycle was verified on Linux and by cross-platform lint and tests. On a real Mac, the ⌘ shortcuts, reading version 1's macOS preferences and per-account Keychain sign-ins still need a manual check.
+- Updating Codex CLI or Claude Code runs their own `update` command; the result depends on that command and on network access to the vendor's servers.
+
 ## 1.0.0 — 2026-12-14
 
 First public beta packaging of AI Assistant Workspace, based on the supplied phase-6 source snapshot.

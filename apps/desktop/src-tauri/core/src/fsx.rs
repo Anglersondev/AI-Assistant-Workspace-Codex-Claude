@@ -15,10 +15,10 @@ use crate::error::{CoreError, Result};
 /// Refuses when `target` is a symbolic link, so a planted link cannot redirect
 /// the write to another file. Keeps the existing file's permissions on Unix.
 pub fn write_atomic(target: &Path, contents: &[u8]) -> Result<()> {
-    if let Ok(meta) = fs::symlink_metadata(target) {
-        if meta.file_type().is_symlink() {
-            return Err(CoreError::SymlinkTarget(target.display().to_string()));
-        }
+    if let Ok(meta) = fs::symlink_metadata(target)
+        && meta.file_type().is_symlink()
+    {
+        return Err(CoreError::SymlinkTarget(target.display().to_string()));
     }
     let folder = target
         .parent()

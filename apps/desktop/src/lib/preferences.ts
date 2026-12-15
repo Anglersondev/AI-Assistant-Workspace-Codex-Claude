@@ -75,3 +75,47 @@ export function loadLanguage(): LanguagePreference {
 export function saveLanguage(value: LanguagePreference) {
   write(LANGUAGE_KEY, value);
 }
+
+/** Whether the person picked a language, or the app still uses the default. */
+export function languageChosen(): boolean {
+  return read(LANGUAGE_KEY) !== null;
+}
+
+const PROJECT_PARENT_KEY = "aiw.projectParent";
+const V1_NOTICE_KEY = "aiw.v1Notice";
+
+/** The folder new projects go in, last chosen (or brought from version 1). */
+export function loadProjectParent(): string | null {
+  return read(PROJECT_PARENT_KEY) || null;
+}
+
+export function saveProjectParent(path: string) {
+  write(PROJECT_PARENT_KEY, path);
+}
+
+/** Whether the Overview may still offer to import version 1's data. */
+export function v1NoticeShown(): boolean {
+  return read(V1_NOTICE_KEY) === null;
+}
+
+/** Stops offering it: after an import, or when the person says "Not now". */
+export function hideV1Notice() {
+  write(V1_NOTICE_KEY, "hidden");
+}
+
+/** Every interface preference the app stores, the terminal's included. */
+export const INTERFACE_KEYS = [THEME_KEY, ACCENT_KEY, SIDEBAR_KEY, LANGUAGE_KEY, "aiw.terminal"] as const;
+
+/**
+ * Forgets the look, language and terminal choices. Projects, accounts, the
+ * library and anything else kept by the backend are not touched.
+ */
+export function resetInterfacePrefs() {
+  for (const key of INTERFACE_KEYS) {
+    try {
+      window.localStorage.removeItem(key);
+    } catch {
+      // Nothing stored, nothing to forget.
+    }
+  }
+}

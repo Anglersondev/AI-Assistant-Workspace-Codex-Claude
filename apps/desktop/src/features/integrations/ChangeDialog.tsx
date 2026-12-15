@@ -1,6 +1,7 @@
 import { FileText, ShieldCheck, Undo2, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { StatusLabel } from "../../components/StatusDot";
+import { trapTab } from "../../components/ui";
 import { useI18n } from "../../i18n";
 import {
   backupIpc,
@@ -51,6 +52,7 @@ interface ChangeDialogProps {
  */
 export function ChangeDialog({ agent, action, account = null, onClose, api = DEFAULT_API }: ChangeDialogProps) {
   const { t } = useI18n();
+  const dialogBox = useRef<HTMLDivElement>(null);
   const [step, setStep] = useState<Step>({ kind: "planning" });
   const primary = useRef<HTMLButtonElement>(null);
   const changed = step.kind === "done" || step.kind === "undoing" || step.kind === "undone" || (step.kind === "error" && !!step.report);
@@ -80,6 +82,7 @@ export function ChangeDialog({ agent, action, account = null, onClose, api = DEF
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") close();
+      else if (event.key === "Tab" && dialogBox.current) trapTab(event, dialogBox.current);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -107,7 +110,7 @@ export function ChangeDialog({ agent, action, account = null, onClose, api = DEF
 
   return (
     <div className="fixed inset-0 z-50 grid place-items-center bg-black/40 p-6" onMouseDown={(e) => e.target === e.currentTarget && close()}>
-      <div
+      <div ref={dialogBox}
         role="dialog"
         aria-modal="true"
         aria-labelledby="change-title"

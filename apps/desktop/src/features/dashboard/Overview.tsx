@@ -1,10 +1,12 @@
-import { RefreshCw } from "lucide-react";
-import type { ReactNode } from "react";
+import { RefreshCw, Star } from "lucide-react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Panel, SectionTitle } from "../../components/Panel";
 import { StatusLabel, type Tone } from "../../components/StatusDot";
 import { useI18n, type MessageKey } from "../../i18n";
 import { agentIpc, ipc, rtkIpc, type Agent, type AgentAuth, type AuthStatus, type Probe, type RtkStatus, type ToolName } from "../../lib/ipc";
+import { relativeTime } from "../../lib/format";
 import { useCheck, type CheckRun } from "../../lib/useCheck";
+import { projectsIpc, type ListedProject } from "../../lib/workspaceIpc";
 import { formatCount, formatPercent, hookTone } from "../integrations/rtkView";
 import { probeTone, ToolCard } from "./ToolCard";
 
@@ -64,10 +66,25 @@ interface OverviewProps {
   check?: () => Promise<Probe[]>;
   checkAuth?: () => Promise<AgentAuth[]>;
   checkRtk?: () => Promise<RtkStatus>;
+  listProjects?: () => Promise<ListedProject[]>;
+  onOpenProject?: (path: string) => void;
+  /** Shown under the title, such as the offer to import version 1's data. */
+  banner?: ReactNode;
 }
 
-export function Overview({ check = ipc.probeTools, checkAuth = agentIpc.auth, checkRtk = rtkIpc.status }: OverviewProps) {
+export function Overview({ check = ipc.probeTools, checkAuth = agentIpc.auth, checkRtk = rtkIpc.status, listProjects = projectsIpc.list, onOpenProject, banner }: OverviewProps) {
   const { t, language } = useI18n();
+  const [recents, setRecents] = useState<ListedProject[] | null>(null);
+  useEffect(() => {
+    let current = true;
+    listProjects().then(
+      (list) => current && setRecents(list.filter((p) => p.exists).slice(0, 6)),
+      () => current && setRecents([]),
+    );
+    return () => {
+      current = false;
+    };
+  }, [listProjects]);
   const { run, refresh: refreshProbes } = useCheck(check, NO_PROBES);
   const { run: authRun, refresh: refreshAuth } = useCheck(checkAuth, NO_AUTH);
   const { run: rtkRun, refresh: refreshRtk } = useCheck<RtkStatus | null>(checkRtk, null);
@@ -105,6 +122,8 @@ export function Overview({ check = ipc.probeTools, checkAuth = agentIpc.auth, ch
           </button>
         </div>
       </header>
+
+      {banner}
 
       {run.status === "error" ? (
         <div role="alert" className="rounded-lg border border-warn/40 bg-warn/10 px-4 py-3 text-[13px] text-ink">
@@ -188,7 +207,27 @@ export function Overview({ check = ipc.probeTools, checkAuth = agentIpc.auth, ch
           </Panel>
           <div className="mt-6">
             <SectionTitle>{t("recent.title")}</SectionTitle>
-            <Panel className="px-4 py-3 text-[12px] text-ink-faint">{t("recent.empty")}</Panel>
+            {recents && recents.length > 0 ? (
+              <Panel className="divide-y divide-line">
+                {recents.map((p) => (
+                  <button
+                    key={p.path}
+                    type="button"
+                    onClick={() => onOpenProject?.(p.path)}
+                    className="flex w-full items-center gap-2 px-4 py-2.5 text-left hover:bg-canvas"
+                  >
+                    {p.favorite ? <Star aria-label={t("proj.favorites")} className="size-3 shrink-0 text-warn" fill="currentColor" /> : null}
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate text-[13px] font-medium text-ink">{p.name}</span>
+                      <span className="block truncate font-mono text-[11px] text-ink-faint">{p.path}</span>
+                    </span>
+                    <span className="shrink-0 text-[11px] text-ink-faint">{relativeTime(p.last_opened, language)}</span>
+                  </button>
+                ))}
+              </Panel>
+            ) : (
+              <Panel className="px-4 py-3 text-[12px] text-ink-faint">{recents === null ? t("status.checking") : t("recent.empty")}</Panel>
+            )}
           </div>
         </section>
       </div>

@@ -1,0 +1,149 @@
+[
+ {
+  "key": "auditoria",
+  "category": "quality",
+  "title": "Vollständiges Audit",
+  "summary": "Das Projekt prüfen und Korrekturen priorisieren",
+  "text": "Prüfe dieses Projekt, bevor du eine Datei änderst.\n1. Lies die Projektanweisungen, die Fortschrittsdatei und die Ordnerstruktur.\n2. Führe die vorhandenen Tests, Lint und Build aus und notiere die tatsächlichen Ergebnisse.\n3. Liste Probleme bei Funktion, Sicherheit, Leistung, Architektur und Dokumentation auf, jeweils mit Datei und Zeile.\n4. Ordne sie von P0 (kritisch) bis P3 (Verbesserung) ein und erkläre die Auswirkung.\n5. Schlage einen Plan in kleinen Schritten vor und frage vor jeder größeren Änderung.\nBezeichne nichts als getestet, was du nicht ausgeführt hast."
+ },
+ {
+  "key": "bug",
+  "category": "fix",
+  "title": "Fehler beheben",
+  "summary": "Nachstellen, Ursache beheben, Behebung belegen",
+  "text": "Behebe den unten beschriebenen Fehler.\n1. Stelle ihn nach und zeige den genauen Befehl oder Schritt, der fehlschlägt.\n2. Finde die eigentliche Ursache, nicht nur das Symptom.\n3. Schreibe einen Test, der wegen des Fehlers fehlschlägt.\n4. Nimm die kleinste Änderung vor, die die Ursache beseitigt, und führe den Test erneut aus.\n5. Führe die zugehörigen Tests aus, um sicherzugehen, dass nichts anderes kaputtging, und erkläre mögliche Nebenwirkungen der Korrektur.\n\nFehler: [was passiert und was passieren sollte]"
+ },
+ {
+  "key": "seguranca",
+  "category": "fix",
+  "title": "Sicherheitsprüfung",
+  "summary": "Ausnutzbare Risiken finden und beheben",
+  "text": "Prüfe die Sicherheit dieses Projekts mit Fokus auf tatsächlich ausnutzbare Risiken:\n- ungeprüfte Eingaben und Injektionen (SQL, Shell-Befehle, Dateipfade), XSS und CSRF;\n- Authentifizierung, Autorisierung und Sitzungen;\n- Geheimnisse im Code, in Logs oder in der Git-Historie;\n- Abhängigkeiten mit bekannten Schwachstellen, nur mit bereits installierten Werkzeugen;\n- Dateiberechtigungen, Uploads und Downloads.\nNenne für jeden Fund Datei, Zeile, Angriffsszenario und Schweregrad. Behebe die kritischen mit Tests.\nGib den Wert eines gefundenen Geheimnisses nie aus; sage nur, wo es steht."
+ },
+ {
+  "key": "desempenho",
+  "category": "fix",
+  "title": "Leistung",
+  "summary": "Erst messen, dann optimieren",
+  "text": "Untersuche die Leistung von [Ansicht, Route oder Befehl].\n1. Miss den aktuellen Stand mit einer wiederholbaren Methode und notiere die Zahlen.\n2. Finde den wichtigsten Engpass (Abfragen, Schleifen, Festplatte, Rendering, Netzwerk oder Speicher).\n3. Schlage die Änderung mit dem größten Gewinn bei geringstem Risiko vor.\n4. Setze sie um, miss unter gleichen Bedingungen erneut und vergleiche vorher und nachher.\nWenn du nicht messen kannst, sag es und gib jede Zahl als Schätzung an."
+ },
+ {
+  "key": "refatoracao",
+  "category": "quality",
+  "title": "Refactoring",
+  "summary": "Vereinfachen, ohne das Verhalten zu ändern",
+  "text": "Überarbeite [Modul oder Datei], ohne zu ändern, was es tut.\n- Stelle zuerst sicher, dass Tests das aktuelle Verhalten abdecken; ergänze fehlende.\n- Ändere in kleinen, prüfbaren Schritten: Namen, Duplikate, lange Funktionen, Kopplung.\n- Führe nach jedem Schritt die Tests aus.\n- Mische Refactoring nicht mit neuen Funktionen.\nFasse am Ende zusammen, was sich geändert hat und warum der Code jetzt einfacher ist."
+ },
+ {
+  "key": "arquitetura",
+  "category": "plan",
+  "title": "Architektur",
+  "summary": "Bewerten und die Entscheidung festhalten",
+  "text": "Analysiere die Architektur dieses Projekts.\n1. Beschreibe die wichtigsten Module, ihre Aufgaben und ihre Abhängigkeiten.\n2. Zeige unerwünschte Kopplung, vermischte Zuständigkeiten und einzelne Ausfallpunkte auf.\n3. Vergleiche für das wichtigste Problem bis zu drei Optionen mit Aufwand und Risiko.\n4. Empfiehl eine und halte sie in der Projektdokumentation als kurzen Entscheidungseintrag fest.\nSchreibe nicht das ganze System neu: Schlage eine schrittweise Migration vor."
+ },
+ {
+  "key": "funcionalidade",
+  "category": "build",
+  "title": "Neue Funktion",
+  "summary": "Planen, bauen und testen",
+  "text": "Baue die unten beschriebene Funktion.\n1. Lies den zugehörigen Code und erkläre, wo die Funktion hineinpasst.\n2. Lege einen kurzen Plan vor: betroffene Dateien, Risiken und Tests.\n3. Setze sie in kleinen Schritten um, mit Tests für den Normalfall, Grenzfälle und Fehler.\n4. Aktualisiere die Dokumentation und die Fortschrittsdatei.\n\nFunktion: [was sie tun soll und für wen]"
+ },
+ {
+  "key": "wordpress",
+  "category": "build",
+  "title": "WordPress",
+  "summary": "Theme oder Plugin nach den offiziellen Standards",
+  "text": "Arbeite an diesem WordPress-Projekt nach den offiziellen Coding-Standards:\n- nutze Hooks, Nonces und Berechtigungsprüfungen (current_user_can);\n- prüfe und bereinige Eingaben (sanitize_*) und maskiere jede Ausgabe (esc_*);\n- bereite Abfragen mit $wpdb->prepare vor;\n- lade Skripte und Stile mit wp_enqueue_script und wp_enqueue_style;\n- bleibe kompatibel mit den PHP- und WordPress-Versionen, die das Projekt angibt;\n- ändere nie den WordPress-Kern oder Plugins von Drittanbietern.\n\nAufgabe: [beschreibe sie]"
+ },
+ {
+  "key": "frontend",
+  "category": "build",
+  "title": "Frontend",
+  "summary": "Layout, Zustände und responsive Darstellung",
+  "text": "Prüfe die Oberfläche von [Seite oder Komponente]:\n- Layout auf Telefon, Tablet und Desktop;\n- Zustände für Laden, leer, Fehler und Erfolg;\n- einheitliche Abstände, Typografie und Farben;\n- Leistung: Bilder, Schriften, blockierende Skripte und Bundle-Größe;\n- grundlegende Barrierefreiheit: sichtbarer Fokus, Beschriftungen und Kontrast.\nSetze die Korrekturen um und erkläre, wie man jede im Browser prüft."
+ },
+ {
+  "key": "backend",
+  "category": "build",
+  "title": "Backend",
+  "summary": "Validierung, Fehler und Zuverlässigkeit",
+  "text": "Prüfe das Backend von [Route, Dienst oder Modul]:\n- Eingabeprüfung und einheitliche Fehlermeldungen;\n- Ausnahmebehandlung, Zeitlimits und Wiederholungen;\n- Transaktionen und Nebenläufigkeit;\n- nützliche Logs ohne sensible Daten;\n- Unit- und Integrationstests für die Hauptabläufe.\nBehebe, was nötig ist, und notiere Offenes in der Fortschrittsdatei."
+ },
+ {
+  "key": "banco",
+  "category": "build",
+  "title": "Datenbank",
+  "summary": "Schema, Abfragen und Migrationen",
+  "text": "Prüfe die Datenbank dieses Projekts:\n- Schema, Schlüssel, Indizes und Integritätsbedingungen;\n- langsame oder N+1-Abfragen, wenn möglich mit Abfrage und Ausführungsplan;\n- Migrationen, die sich rückgängig machen lassen und für vorhandene Daten sicher sind;\n- eine Sicherung vor jeder zerstörenden Änderung.\nFühre keine Migrationen in der Produktion aus. Schlage die Befehle vor und erkläre das Risiko jedes einzelnen."
+ },
+ {
+  "key": "api",
+  "category": "build",
+  "title": "APIs",
+  "summary": "Eine API entwerfen oder prüfen",
+  "text": "Prüfe die API [Name oder Route]:\n- Vertrag: Methoden, Statuscodes, Fehlerformat und Paginierung;\n- Authentifizierung, Autorisierung und Nutzungslimits;\n- Eingabeprüfung und Kompatibilität mit bestehenden Clients;\n- aktuelle Dokumentation (OpenAPI oder Gleichwertiges);\n- Vertragstests für Erfolg und Fehler.\nListe inkompatible Änderungen getrennt auf und schlage eine Version oder einen Migrationsweg vor."
+ },
+ {
+  "key": "seo",
+  "category": "web",
+  "title": "Technisches SEO",
+  "summary": "Das technische SEO der Website prüfen",
+  "text": "Führe ein technisches SEO-Audit dieser Website durch:\n- Titel, Meta-Beschreibungen, Überschriften und kanonische URLs;\n- sitemap.xml, robots.txt und als noindex markierte Seiten;\n- gültige strukturierte Daten (schema.org);\n- Leistung und Core Web Vitals (LCP, INP, CLS), wenn möglich gemessen;\n- defekte Links, Weiterleitungen und doppelte Inhalte.\nOrdne die Korrekturen nach Wirkung und setze die um, die vom Code abhängen."
+ },
+ {
+  "key": "acessibilidade",
+  "category": "web",
+  "title": "Barrierefreiheit",
+  "summary": "Nach WCAG 2.2 AA prüfen",
+  "text": "Prüfe die Barrierefreiheit von [Seite oder Komponente] nach WCAG 2.2, Stufe AA:\n- vollständige Tastaturbedienung und sichtbarer Fokus;\n- Beschriftungen, Alternativtexte und zugängliche Namen;\n- Farbkontrast und vergrößerbarer Text;\n- korrektes semantisches HTML und ARIA;\n- Fehler- und Statusmeldungen, die Screenreadern angesagt werden.\nBehebe die Probleme und nenne jeweils das WCAG-Kriterium."
+ },
+ {
+  "key": "testes",
+  "category": "quality",
+  "title": "Tests",
+  "summary": "Tests schreiben und stärken",
+  "text": "Verbessere die Tests von [Modul].\n1. Führe die vorhandenen Tests aus und berichte das tatsächliche Ergebnis.\n2. Finde wichtiges Verhalten ohne Test, einschließlich Fehlern und Grenzfällen.\n3. Schreibe schnelle, deterministische Tests, die nicht vom Netzwerk abhängen.\n4. Entferne oder deaktiviere nie einen Test, damit die Suite besteht.\nZeige am Ende den Befehl, der die Tests ausführt, und das erzielte Ergebnis."
+ },
+ {
+  "key": "documentacao",
+  "category": "plan",
+  "title": "Dokumentation",
+  "summary": "Die Dokumentation aktualisieren",
+  "text": "Aktualisiere die Dokumentation passend zum aktuellen Code:\n- README mit Zweck, Voraussetzungen, Installation, Nutzung und Fehlerbehebung;\n- die Test-, Build- und Release-Befehle, die es wirklich gibt;\n- Konfigurationsvariablen, ohne geheime Werte;\n- einen Changelog-Eintrag für die aktuelle Version.\nEntferne veraltete Anleitungen und dokumentiere keine Funktionen, die es nicht gibt."
+ },
+ {
+  "key": "revisao",
+  "category": "quality",
+  "title": "Code-Review",
+  "summary": "Die aktuellen Änderungen prüfen",
+  "text": "Prüfe die aktuellen Git-Änderungen (git status, git diff und neue Dateien) wie eine erfahrene Prüferin oder ein erfahrener Prüfer:\n- Logikfehler, Grenzfälle und Regressionen;\n- Sicherheit und Fehlerbehandlung;\n- fehlende Tests;\n- Lesbarkeit und Einheitlichkeit mit dem übrigen Code.\nMarkiere jeden Punkt als blockierend, wichtig oder Vorschlag, mit Datei und Zeile. Ändere in diesem Schritt keine Dateien."
+ },
+ {
+  "key": "producao",
+  "category": "plan",
+  "title": "Produktionsreife",
+  "summary": "Was die Veröffentlichung noch blockiert",
+  "text": "Bereite dieses Projekt für die Produktion vor und liste auf, was die Veröffentlichung noch blockiert:\n- Tests, Lint und Build laufen erfolgreich;\n- Konfiguration je Umgebung, Geheimnisse außerhalb des Codes;\n- Logs, Überwachung und Fehlermeldungen für Nutzende;\n- Sicherung, Rückfallplan und sichere Migrationen;\n- aktuelle Abhängigkeiten ohne bekannte kritische Schwachstellen.\nLiefere eine Checkliste mit dem tatsächlichen Stand jedes Punkts. Veröffentliche oder deploye nichts ohne meine Erlaubnis."
+ },
+ {
+  "key": "tokens",
+  "category": "session",
+  "title": "Tokens sparen",
+  "summary": "Mit weniger Kontext arbeiten",
+  "text": "Erledige diese Aufgabe mit so wenig Kontext wie möglich:\n- lies nur die nötigen Dateien und suche (rg oder grep), bevor du ganze Dateien öffnest;\n- fasse lange Test- und Build-Ausgaben zusammen, statt sie einzufügen;\n- wiederhole nicht, was in den Projektanweisungen schon steht;\n- halte nach jedem Schritt Entscheidungen und Offenes in wenigen Zeilen in der Fortschrittsdatei fest.\n\nAufgabe: [beschreibe sie]"
+ },
+ {
+  "key": "continuar",
+  "category": "session",
+  "title": "Arbeit fortsetzen",
+  "summary": "Dort weitermachen, wo es aufhörte",
+  "text": "Setze die vorherige Aufgabe in diesem Projekt fort.\n1. Lies die Fortschrittsdatei, ihren letzten Checkpoint und den Git-Stand (git status und das aktuelle git log).\n2. Fasse in höchstens fünf Zeilen zusammen, was erledigt ist, was fehlt und was blockiert.\n3. Prüfe, dass die relevanten Tests weiterhin bestehen.\n4. Gehe zum nächsten offenen Schritt über und aktualisiere am Ende die Fortschrittsdatei."
+ },
+ {
+  "key": "revisao-alternativa",
+  "category": "session",
+  "title": "Prüfung durch den anderen Agenten",
+  "summary": "Die Arbeit des anderen Agenten prüfen",
+  "text": "Ein anderer Agent hat an diesem Projekt gearbeitet. Prüfe diese Arbeit, bevor du weitermachst.\n1. Lies die Fortschrittsdatei und ihren letzten Checkpoint, dann git status und git diff.\n2. Prüfe, ob jeder als erledigt gemeldete Punkt wirklich umgesetzt und getestet ist.\n3. Zeige Fehler, Risiken und fehlende Tests auf, mit Datei und Zeile.\n4. Ändere keine Dateien, bevor du die Prüfung vorgelegt hast; behebe danach nur, was bestätigt ist."
+ }
+]

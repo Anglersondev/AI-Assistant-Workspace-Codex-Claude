@@ -3,22 +3,29 @@ import { appShortcut, type PageId } from "./app/navigation";
 import { Sidebar } from "./components/Sidebar";
 import { Toolbar } from "./components/Toolbar";
 import { Overview } from "./features/dashboard/Overview";
-import { Placeholder } from "./features/placeholder/Placeholder";
-import { SettingsPage } from "./features/settings/SettingsPage";
+import { launchSession, type Launch } from "./features/terminal/launch";
 import type { LiveSession } from "./features/terminal/sessions";
 import { TerminalPage } from "./features/terminal/TerminalPage";
-import { I18nProvider, resolveLanguage, type LanguagePreference, type MessageKey } from "./i18n";
+import { I18nProvider, resolveLanguage, useI18n, type LanguagePreference } from "./i18n";
+import { Button, Notice } from "./components/ui";
 import { ipc, type Probe } from "./lib/ipc";
+import { migrationIpc } from "./lib/migrationIpc";
 import {
+  hideV1Notice,
+  languageChosen,
   loadAccent,
   loadLanguage,
+  loadProjectParent,
   loadSidebar,
   loadTheme,
+  resetInterfacePrefs,
   resolvedTheme,
   saveAccent,
   saveLanguage,
+  saveProjectParent,
   saveSidebar,
   saveTheme,
+  v1NoticeShown,
   type AccentPreference,
   type ThemePreference,
 } from "./lib/preferences";
@@ -26,12 +33,15 @@ import {
 /** RTK and TokenEconomizer screens load when first opened, keeping start-up light. */
 const IntegrationsPage = lazy(() => import("./features/integrations/IntegrationsPage").then((m) => ({ default: m.IntegrationsPage })));
 
-const PLACEHOLDERS: Record<Exclude<PageId, "overview" | "terminal" | "integrations" | "settings">, [MessageKey, MessageKey]> = {
-  projects: ["nav.projects", "placeholder.projects"],
-  worktrees: ["nav.worktrees", "placeholder.worktrees"],
-  library: ["nav.library", "placeholder.library"],
-  diagnostics: ["nav.diagnostics", "placeholder.diagnostics"],
-};
+const ProjectsPage = lazy(() => import("./features/projects/ProjectsPage").then((m) => ({ default: m.ProjectsPage })));
+const WorktreesPage = lazy(() => import("./features/worktrees/WorktreesPage").then((m) => ({ default: m.WorktreesPage })));
+const LibraryPage = lazy(() => import("./features/library/LibraryPage").then((m) => ({ default: m.LibraryPage })));
+
+const SettingsPage = lazy(() => import("./features/settings/SettingsPage").then((m) => ({ default: m.SettingsPage })));
+/** The palette's list and search load the first time it opens. */
+const AppPalette = lazy(() => import("./app/AppPalette").then((m) => ({ default: m.AppPalette })));
+const ImportDialog = lazy(() => import("./features/migration/ImportDialog").then((m) => ({ default: m.ImportDialog })));
+const DiagnosticsPage = lazy(() => import("./features/diagnostics/DiagnosticsPage").then((m) => ({ default: m.DiagnosticsPage })));
 
 function systemPrefersDark(): boolean {
   return typeof window !== "undefined" && typeof window.matchMedia === "function" && window.matchMedia("(prefers-color-scheme: dark)").matches;
@@ -47,8 +57,17 @@ export function App({ check }: { check?: () => Promise<Probe[]> }) {
   const [focus, setFocus] = useState(false);
   const [languagePreference, setLanguagePreference] = useState<LanguagePreference>(loadLanguage);
   const [version, setVersion] = useState<string | null>(null);
+  const [dataDir, setDataDir] = useState<string | null>(null);
+  const [palette, setPalette] = useState(false);
+  // Version 1's data: offered once on the Overview, and always in Settings.
+  const [v1Offer, setV1Offer] = useState(false);
+  const [importing, setImporting] = useState(false);
+  // Bumped after an import so the Overview lists the new projects.
+  const [projectsVersion, setProjectsVersion] = useState(0);
   // Sessions live here so they keep running while another page is shown.
   const [sessions, setSessions] = useState<LiveSession[]>([]);
+  // A project to select when the Projects page opens (from the Overview).
+  const [projectFocus, setProjectFocus] = useState<string | null>(null);
   // The operating system's languages, read by the backend. WebViews do not
   // always report them (WebKitGTK uses its own list), so they come first.
   const [systemLocales, setSystemLocales] = useState<string[]>([]);
@@ -81,11 +100,31 @@ export function App({ check }: { check?: () => Promise<Probe[]> }) {
     ipc.appInfo().then(
       (info) => {
         setVersion(info.version);
+        setDataDir(info.data_dir);
         setSystemLocales(info.locales);
       },
       () => setVersion(null),
     );
   }, []);
+
+  /**
+   * Opens a session from any page. Inside the app it joins the others and
+   * the Terminal page is shown; in the system terminal it runs there.
+   */
+  const launch = useCallback<Launch>(
+    (request) =>
+      launchSession(request, (session) => {
+        setSessions((list) => [...list, session]);
+        setFocus(false);
+        setPage("terminal");
+      }),
+    [],
+  );
+  const openProject = useCallback((path: string) => {
+    setProjectFocus(path);
+    setPage("projects");
+  }, []);
+  const focusHandled = useCallback(() => setProjectFocus(null), []);
 
   const changeSidebar = useCallback((shown: boolean) => {
     setSidebar(shown);
@@ -106,6 +145,8 @@ export function App({ check }: { check?: () => Promise<Probe[]> }) {
       if (shortcut.kind === "page") {
         setFocus(false);
         setPage(shortcut.page);
+      } else if (shortcut.kind === "palette") {
+        setPalette((open) => !open);
       } else if (shortcut.kind === "sidebar") {
         setFocus(false);
         setSidebar((shown) => {
@@ -130,6 +171,33 @@ export function App({ check }: { check?: () => Promise<Probe[]> }) {
     setLanguagePreference(value);
     saveLanguage(value);
   };
+  const resetPreferences = () => {
+    resetInterfacePrefs();
+    setTheme(loadTheme());
+    setAccent(loadAccent());
+    setSidebar(loadSidebar());
+    setLanguagePreference(loadLanguage());
+  };
+  const go = (target: PageId) => {
+    setFocus(false);
+    setPage(target);
+  };
+
+  useEffect(() => {
+    if (!v1NoticeShown()) return;
+    let current = true;
+    migrationIpc.available().then(
+      (found) => current && setV1Offer(found),
+      () => undefined,
+    );
+    return () => {
+      current = false;
+    };
+  }, []);
+  const dismissV1 = () => {
+    hideV1Notice();
+    setV1Offer(false);
+  };
 
   return (
     <I18nProvider language={language}>
@@ -148,13 +216,31 @@ export function App({ check }: { check?: () => Promise<Probe[]> }) {
                 onFocus={toggleFocus}
                 language={languagePreference}
                 onLanguage={changeLanguage}
+                onPalette={() => setPalette(true)}
               />
             </div>
           )}
           {/* `relative`: visually hidden labels (sr-only, absolutely positioned) stay inside this scroller instead of making the window scroll. */}
           <main className={`relative min-h-0 flex-1 overflow-y-auto ${focus ? "p-2" : "px-8 py-7"}`}>
             {page === "overview" ? (
-              <Overview check={check} />
+              <Overview
+                key={projectsVersion}
+                check={check}
+                onOpenProject={openProject}
+                banner={v1Offer ? <V1Banner onImport={() => setImporting(true)} onLater={dismissV1} /> : null}
+              />
+            ) : page === "projects" ? (
+              <Suspense fallback={null}>
+                <ProjectsPage launch={launch} focus={projectFocus} onFocusHandled={focusHandled} />
+              </Suspense>
+            ) : page === "worktrees" ? (
+              <Suspense fallback={null}>
+                <WorktreesPage launch={launch} />
+              </Suspense>
+            ) : page === "library" ? (
+              <Suspense fallback={null}>
+                <LibraryPage launch={launch} />
+              </Suspense>
             ) : page === "terminal" ? (
               <TerminalPage sessions={sessions} onSessions={setSessions} focusMode={focus} onFocusMode={toggleFocus} />
             ) : page === "integrations" ? (
@@ -162,13 +248,86 @@ export function App({ check }: { check?: () => Promise<Probe[]> }) {
                 <IntegrationsPage />
               </Suspense>
             ) : page === "settings" ? (
-              <SettingsPage version={version} />
+              <Suspense fallback={null}>
+                <SettingsPage
+                  version={version}
+                  dataDir={dataDir}
+                  onOpenDiagnostics={() => setPage("diagnostics")}
+                  onImportV1={() => setImporting(true)}
+                  appearance={{
+                    theme,
+                    onTheme: changeTheme,
+                    accent,
+                    onAccent: changeAccent,
+                    sidebar,
+                    onSidebar: changeSidebar,
+                    language: languagePreference,
+                    onLanguage: changeLanguage,
+                    onReset: resetPreferences,
+                  }}
+                />
+              </Suspense>
             ) : (
-              <Placeholder title={PLACEHOLDERS[page][0]} body={PLACEHOLDERS[page][1]} />
+              <Suspense fallback={null}>
+                <DiagnosticsPage version={version} onOpenIntegrations={() => setPage("integrations")} />
+              </Suspense>
             )}
           </main>
         </div>
       </div>
+      {importing ? (
+        <Suspense fallback={null}>
+          <ImportDialog
+            hasParent={loadProjectParent() !== null}
+            hasLanguage={languageChosen()}
+            onClose={() => setImporting(false)}
+            onApplied={({ parent, language: chosen }) => {
+              if (parent) saveProjectParent(parent);
+              if (chosen) changeLanguage(chosen);
+              dismissV1();
+              setProjectsVersion((v) => v + 1);
+            }}
+            onShowProjects={() => {
+              setImporting(false);
+              go("projects");
+            }}
+          />
+        </Suspense>
+      ) : null}
+      {palette ? (
+        <Suspense fallback={null}>
+          <AppPalette
+            onClose={() => setPalette(false)}
+            go={go}
+            onFocus={toggleFocus}
+            sidebar={sidebar}
+            onSidebar={changeSidebar}
+            onTheme={changeTheme}
+            onLanguage={changeLanguage}
+            onOpenProject={openProject}
+          />
+        </Suspense>
+      ) : null}
     </I18nProvider>
+  );
+}
+
+
+/** The one-time offer on the Overview to bring version 1's projects over. */
+function V1Banner({ onImport, onLater }: { onImport: () => void; onLater: () => void }) {
+  const { t } = useI18n();
+  return (
+    <Notice
+      action={
+        <div className="flex shrink-0 gap-2">
+          <Button onClick={onLater}>{t("mig.bannerLater")}</Button>
+          <Button variant="primary" onClick={onImport}>
+            {t("mig.bannerImport")}
+          </Button>
+        </div>
+      }
+    >
+      {t("mig.banner")}
+    </Notice>
   );
 }

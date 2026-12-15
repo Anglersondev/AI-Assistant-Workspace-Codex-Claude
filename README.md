@@ -8,9 +8,9 @@
 
 A local-first desktop workspace for **OpenAI Codex CLI** and **Claude Code**, built with **Tauri, Rust, React and TypeScript**, with integrated terminals, account-specific configuration folders, **RTK** controls and **Microsoft TokenEconomizer** integration.
 
-### [Download AI Assistant Workspace v1.0.0](https://github.com/Anglersondev/AI-Assistant-Workspace-Codex-Claude/releases/tag/v1.0.0)
+### [Download AI Assistant Workspace 1.0.0 · Build 2](https://github.com/Anglersondev/AI-Assistant-Workspace-Codex-Claude/releases/tag/v1.0.0-build.2)
 
-**[macOS · Apple silicon DMG](https://github.com/Anglersondev/AI-Assistant-Workspace-Codex-Claude/releases/download/v1.0.0/AI-Assistant-Workspace_1.0.0_macos-arm64.dmg)** · **[Windows & Linux installers / all assets](https://github.com/Anglersondev/AI-Assistant-Workspace-Codex-Claude/releases/tag/v1.0.0)** · [Installation guide](docs/GETTING_STARTED.md) · [Website](https://anglerson.com.br)
+**[Installers for macOS, Windows and Linux](https://github.com/Anglersondev/AI-Assistant-Workspace-Codex-Claude/releases/tag/v1.0.0-build.2)** · [Installation guide](docs/GETTING_STARTED.md) · [Website](https://anglerson.com.br)
 
 ![Version 1.0.0](https://img.shields.io/badge/version-1.0.0-10a37f)
 ![Public preview](https://img.shields.io/badge/status-public%20preview-d99a22)
@@ -19,9 +19,9 @@ A local-first desktop workspace for **OpenAI Codex CLI** and **Claude Code**, bu
 
 </div>
 
-> **v1.0.0 is a public preview for early testing.** Download installers from the release's **Assets** section. Source archives contain code, not an installed application. The working features and unfinished areas are explained below so you can decide whether this version fits your workflow.
+> **1.0.0 · Build 2** is a public preview with Projects, Git and Worktrees, the prompt library, Diagnostics, Settings, and import from Assistente IA. Choose your platform in the release Assets. The first 1.0.0 build is still available under its original tag.
 
-![AI Assistant Workspace 1.0.0 overview in English](docs/images/overview-en.png)
+![AI Assistant Workspace overview in English](docs/images/overview-en.png)
 
 ## What is AI Assistant Workspace?
 
@@ -46,7 +46,7 @@ A typical session is: **choose a folder → choose an agent and account → revi
 
 ## Download and installation
 
-The published version is **[v1.0.0](https://github.com/Anglersondev/AI-Assistant-Workspace-Codex-Claude/releases/tag/v1.0.0)**. The release page contains installers, release notes, screenshots and SHA-256 checksums. Match the installer to your operating system and CPU architecture.
+The latest release is **1.0.0 · Build 2**. The [release page](https://github.com/Anglersondev/AI-Assistant-Workspace-Codex-Claude/releases/tag/v1.0.0-build.2) contains installers, release notes, screenshots and SHA-256 checksums. Match the installer to your operating system and CPU architecture.
 
 | Platform | What to look for in release Assets | Installation |
 | --- | --- | --- |
@@ -89,18 +89,56 @@ When a required tool is missing or its capabilities cannot be read, the app show
 
 ## What each screen does
 
-| Screen | How you use it in v1.0.0 |
+| Screen | What you do there |
 | --- | --- |
-| **Overview** | Inspect detected tools, paths, versions, agent authentication status and RTK readings. Refresh the checks explicitly. |
+| **Overview** | Inspect detected tools, paths, versions, agent sign-in status and RTK readings, and reopen a recent project. Refresh the checks explicitly. |
+| **Projects** | Open an existing folder or create a new one, keep favorites and search the list. For each project: organize the agent instructions (`AGENTS.md`, with `CLAUDE.md` pointing to it), see how much context they take, save progress checkpoints, hand a checkpoint to the other agent for review, read Git status, diffs, branches and commits, add attachments, and back up or restore the project as a ZIP. |
 | **Terminal** | Launch and use agent sessions, choose accounts and folders, change terminal layouts, filter sessions and manage terminal appearance. |
+| **Worktrees** | Create one Git worktree per agent and task, open a session in it, compare its branch with the base branch, remove it safely and clean up stale entries. |
 | **Integrations** | Inspect and manage RTK and Microsoft TokenEconomizer. Choose the account before making an account-specific change. |
-| **Settings** | View project information, version, author and support links. Appearance and language controls are available in the main toolbar. The broader preferences/migration page is still in development. |
-| **Projects** | Placeholder for future project management, favorites and per-project workflows. |
-| **Worktrees** | Placeholder for future Git worktree management and comparisons. |
-| **Library** | Placeholder for the future prompt library. |
-| **Diagnostics** | Placeholder for expanded diagnostics and export features. |
+| **Library** | Browse ready-made prompts and your own, mark favorites, start a session with a prompt, or add it to a project as a skill that both agents can use. |
+| **Diagnostics** | See the system and tool versions, run the official `codex doctor` and `claude doctor` checks, check for updates when you ask, update Codex CLI and Claude Code through their own `update` command, and copy or save a report with personal data removed. |
+| **Settings** | Choose appearance, language, terminal defaults and where new sessions open, read the keyboard shortcuts, see what stays private, reset interface preferences, import from version 1, and read About. |
 
-The Terminal page can already launch an agent in a folder you select. The separate Projects page is a planned management feature. Likewise, split terminals are available today, while creating and managing Git worktrees through the interface remains on the roadmap.
+The **command palette** reaches every page and the common actions from the keyboard: press `⌘K` on macOS or `Ctrl+Shift+P` on Windows and Linux, then type a page, an action, a theme, a language or a project name.
+
+## Projects, checkpoints, worktrees and the prompt library
+
+### Projects
+
+A project is a folder you work in, kept in a list with favorites and search. Open an existing folder or create a new one; the new-project dialog shows the folder tree it will create before anything is written.
+
+**Organize…** adds the files both agents read. `AGENTS.md` holds the instructions, `CLAUDE.md` imports it so the text is written once, a progress file keeps the checkpoints, and five skills (start here, plan a change, continue work, wrap up, quick summary) are installed for both agents. Every change is listed before it is made, and any file it replaces is first copied to a dated folder under `DOCS/LEGACY`.
+
+Each project then has five tabs:
+
+| Tab | What it shows |
+| --- | --- |
+| **Overview** | The agent, model, effort, mode and account for this project, and three ways to start: continue where it stopped, a new session, or the agent's last session. |
+| **Context** | Which instruction files each agent loads at every session start, their size and an estimate in tokens, and warnings such as a line that looks like a key. |
+| **Progress** | Checkpoints and the hand-off between agents (below). |
+| **Git** | A read-only view of status, diffs, branches and recent commits. The app never commits, merges or pushes. |
+| **Files** | Attachments the agents can read, and a ZIP backup and restore. Backups leave out dependencies, build output, caches, the Git history and secret files; restoring never overwrites an existing folder. |
+
+![A project in the dark theme, with its instructions and detected scripts](docs/images/projects-en.png)
+
+### Checkpoints and hand-off
+
+A checkpoint records the files changed, tests and results, decisions, open problems and the one concrete next step. It is added to the end of the project's progress file. From the same form you can **save and continue with the other agent**, or **save and ask the other agent to review**: the review opens in Plan mode (read-only), so it checks the work without changing files. **Continue where it stopped** opens a new session that first reads the instructions and the progress file. Old checkpoints can be compacted into the legacy folder so the file stays short.
+
+![Saving a checkpoint and handing it from Claude Code to Codex CLI](docs/images/checkpoint-en.png)
+
+### Worktrees
+
+A worktree is a second folder of the same repository on its own branch. Choose a project, an agent and a task name, and the app creates `<project>-<agent>-<task>` on the branch `aiw/<agent>-<task>`, starting from the last commit. It warns first when the main folder has uncommitted changes, because those do not go into the worktree. From the list you can open Codex or Claude in any worktree, compare its branch with the base branch, remove it (the branch is kept) and clean up entries whose folder was deleted outside the app.
+
+![Two worktrees, one per agent, with the Codex branch compared to main](docs/images/worktrees-en.png)
+
+### Prompt library
+
+The library has 21 ready-made prompts in your language, in six categories (quality, fixing, building, web, planning and sessions), plus any you write yourself. Mark favorites, copy a prompt, start a session with it, or add it to a project as a skill: the same text is written for Codex (`.agents/skills`) and Claude Code (`.claude/skills`).
+
+![The prompt library with a favorite](docs/images/library-en.png)
 
 ## Working with Codex CLI and Claude Code
 
@@ -117,7 +155,7 @@ The workspace reads capabilities from the installed tools, prepares a launch spe
 - **First message:** an optional initial request for a new session.
 - **Open in:** the integrated terminal, or a detected system terminal where available.
 
-History and continuation are handled by the agent CLI. The workspace does not create an independent cloud transcript service or automatically transfer one agent's conversation into the other.
+History and continuation are handled by the agent CLI. The workspace does not create an independent cloud transcript service or copy one agent's conversation into the other. To pass work between agents, save a checkpoint on the Projects page: it goes to the project's progress file (`DOCS/PROGRESS.md` in English projects, named in the project's language), and the app can open the other agent with a request to review it.
 
 ### Parallel sessions and layouts
 
@@ -137,7 +175,7 @@ Closing a running terminal session requests that its process stop. Treat closing
 
 You can open Codex in one project folder to implement a change and Claude Code in another folder to investigate a related issue. Give each agent a concrete request and review their results in their respective terminals.
 
-If both processes work on the same files, they can interfere with each other. For isolated parallel changes, create separate checkouts or Git worktrees using your existing Git tools, then select a different folder for each session. The current app does not create those worktrees or merge the agents' work automatically.
+If both processes work on the same files, they can interfere with each other. For isolated parallel changes, open **Worktrees**, create one worktree per agent and task, and start each session from its own worktree. Each worktree gets its own folder and branch (`aiw/<agent>-<task>`). The page compares each branch with the base branch; merging the agents' work stays with you and Git.
 
 ### System terminals
 
@@ -259,19 +297,25 @@ The current capture environment had Python 3.9.6, so the screenshot correctly sh
 
 ## Appearance, languages and keyboard navigation
 
-The main toolbar provides language and appearance controls. English is the default language. The interface also includes Brazilian Portuguese, Spanish, French, German, Italian, Japanese, Korean, Russian and Simplified Chinese, with an Automatic option based on system languages.
+The main toolbar and the Settings page provide language and appearance controls. English is the default language. The interface also includes Brazilian Portuguese, Spanish, French, German, Italian, Japanese, Korean, Russian and Simplified Chinese, with an Automatic option based on system languages.
 
-Appearance options include system/light/dark/black window themes and accent colors. Integrated terminals have their own appearance controls: eight terminal themes, font choices, font sizes from 10 to 22, block/bar/underline cursors and cursor blinking. You can hide the new-session panel after opening a session, collapse the sidebar or enter focus mode to give the terminals more space.
+Appearance options include system/light/dark/black window themes and accent colors, all of them also on the Settings page. Integrated terminals have their own appearance controls: eight terminal themes, font choices, font sizes from 10 to 22, block/bar/underline cursors and cursor blinking. You can hide the new-session panel after opening a session, collapse the sidebar or enter focus mode to give the terminals more space.
 
 | Action | macOS | Windows / Linux |
 | --- | --- | --- |
 | Open sidebar pages in order | `⌘1` through `⌘8` | `Ctrl+1` through `Ctrl+8` |
 | Toggle sidebar | `Ctrl+⌘S` | `Ctrl+Shift+S` |
 | Toggle terminal focus mode | `Shift+⌘F` | `Ctrl+Shift+F` |
+| Open the command palette | `⌘K` | `Ctrl+Shift+P` |
+| Open Settings | `⌘,` | `Ctrl+,` |
+
+Integrated terminals let these shortcuts through to the app; every other key goes to the agent. Plain `Ctrl+K` is left to the shell on Windows and Linux, where it deletes to the end of the line.
+
+![Settings: theme, accent color, sidebar and language](docs/images/settings-en.png)
 
 The interface also responds to relevant system contrast and reduced-motion preferences. Native translation review and broader accessibility testing remain ongoing work.
 
-![About AI Assistant Workspace, version 1.0.0](docs/images/about-en.png)
+![About AI Assistant Workspace](docs/images/about-en.png)
 
 ## Local data, network activity and permissions
 
@@ -287,15 +331,23 @@ The `AIW_DATA_DIR` environment variable can override the workspace's data direct
 
 The workspace has no model endpoint or API key of its own. When you launch Codex or Claude, that process can read the selected project and communicate with its provider according to the agent's permissions and configuration. Integration install/update commands contact their upstream services. Local-first storage should therefore not be interpreted as offline model execution or a guarantee that project context never leaves the computer.
 
+The app collects no telemetry. It goes online only when you ask:
+
+- **Update checks** on the Diagnostics page read the version tags of the official repositories with `git ls-remote`. Nothing about you or your projects is sent.
+- **Diagnostic reports** replace credentials, e-mail addresses and your home folder before you copy or save them.
+- **Project backups** are ZIP files saved where you choose. The preview leaves out `.env`, `.git` and `node_modules`, and points out any file whose content looks like a password, key or token, with the line, so you can leave it out too. Those files are left out by default.
+
+![Diagnostics with tool versions and an update check](docs/images/diagnostics-en.png)
+
 The backend prepares executable paths and argument lists, validates supported options and keeps the interface from directly choosing arbitrary integration commands. macOS system-terminal launching has a dedicated quoted-script path, with regression tests for shell argument escaping. For implementation details, see the original [security notes](docs/seguranca.md) and [design decisions](docs/decisoes.md).
 
-## What v1.0.0 includes, and what is still planned
+## What changed in 1.0.0 · Build 2
 
-**v1.0.0** is a public preview based on the phase-6 implementation. That means terminal sessions, account controls, RTK and TokenEconomizer are the central working areas of this release.
+Build 2 adds working Projects, Worktrees, Library, Diagnostics and Settings screens, a command palette, and import from Assistente IA. The application still displays version 1.0.0. The changelog covers the features and fixes in this build. [Changelog](CHANGELOG.md)
 
-Project creation/organization, recent-project management, Git worktree management, the prompt library, cross-agent handoff/checkpoints, expanded diagnostic exports and migration from the previous application remain planned or unfinished. Their navigation entries must not be mistaken for completed features.
+This cycle was tested in the real app on Linux, and by automated tests and lint on macOS, Windows and Linux. Some checks need a real Mac and remain open: the `⌘` shortcuts, reading version 1's macOS preferences during the import, per-account Keychain sign-ins and first-session TokenEconomizer hook approval. Automated CI compilation is distinct from a full manual test of authenticated coding sessions on every operating system.
 
-Manual validation still needed includes broader real-account macOS Keychain checks, first-session TokenEconomizer hook approval on macOS, populated-project proposal/restore scenarios and more platform-specific desktop testing. Automated CI compilation is distinct from a full manual test of authenticated coding sessions on every operating system.
+Store distribution and automatic app updates are not included. Diagnostics checks version numbers for the app and its agents. For Build 2, download the installer from this page because both builds display version 1.0.0.
 
 See the [roadmap](docs/ROADMAP.md), [validation record](docs/VALIDATION.md) and original [feature matrix](docs/matriz-funcionalidades.md) for the evidence and remaining work. Planned features have no promised delivery date.
 
@@ -323,11 +375,15 @@ Yes. They are optional integrations. Ordinary agent sessions do not depend on in
 
 ### Does it automatically move a conversation from Codex to Claude?
 
-The current release launches separate sessions. Automatic context handoff and checkpoint workflows are still on the roadmap.
+Not the conversation itself: each agent keeps its own history. On the Projects page you can save a progress checkpoint to the project's progress file and open the other agent with a request to review it, and either agent can continue from the latest checkpoint.
 
-### Why is a Projects or Worktrees page marked In progress?
+### Can I bring my projects from the previous app (Assistente IA)?
 
-Those management pages are unfinished. You can already choose an existing folder in Terminal; use your existing Git tools to create separate checkouts/worktrees until their dedicated interface is implemented.
+Yes. When the app finds version 1's data on the computer, Overview offers to import it; you can also start from **Settings › Previous version**. A preview lists the recent and favorite projects, the folder for new projects, the language and each project's agent, model, effort and mode before anything changes. Passwords, tokens and sign-ins are never read, and version 1's files are left as they were.
+
+### Does it work with two agents in the same repository at once?
+
+Yes, with a worktree for each one. The Worktrees page creates a separate folder and branch per agent and task, so their edits do not collide, and compares each branch with the base when they finish.
 
 ### Why does the browser preview not operate like the desktop app?
 
@@ -339,7 +395,7 @@ RTK reports estimates from the commands it observes. TokenEconomizer reports usa
 
 ## Build from source
 
-Install **Node.js 22+**, a **current stable Rust toolchain**, and the [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/) for your operating system. The Rust manifest declares a minimum of 1.85; the locked dependency set can require a newer compiler. The local release was built with Node.js 26.15.0 and Rust 1.100.1.
+Install **Node.js 22+**, a **current stable Rust toolchain**, and the [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/) for your operating system. The Rust manifest declares a minimum of 1.89; the locked dependency set can require a newer compiler. The local release was built with Node.js 26.15.0 and Rust 1.100.1.
 
 ```bash
 git clone https://github.com/Anglersondev/AI-Assistant-Workspace-Codex-Claude.git
@@ -382,16 +438,18 @@ The CI checks frontend types/tests, Rust formatting/lint/tests and app compilati
 ## Documentation, support and contribution
 
 - [Getting started](docs/GETTING_STARTED.md): installation, first launch and troubleshooting.
-- [Roadmap](docs/ROADMAP.md): current scope and unfinished features.
+- [Roadmap](docs/ROADMAP.md): current scope and the checks still open.
 - [Validation](docs/VALIDATION.md): local checks and their practical limits.
 - [Changelog](CHANGELOG.md): release contents and packaging fixes.
 - [Contributing](CONTRIBUTING.md): development workflow and contribution expectations.
 - [Security policy](SECURITY.md): private vulnerability reporting.
 - [Support](SUPPORT.md): information to include in a bug report.
 
+The screenshots of Projects, Worktrees, Library, Diagnostics and Settings were taken on Linux with a sample project; the others come from macOS.
+
 Original engineering documents are preserved in Brazilian Portuguese: [architecture](docs/arquitetura.md), [decisions](docs/decisoes.md), [integration research and evidence](docs/integracoes.md), [security](docs/seguranca.md) and the [feature matrix](docs/matriz-funcionalidades.md).
 
-When reporting an issue, include the app version, operating system, CPU architecture, agent/integration versions, reproduction steps and a sanitized error message. Remove credentials, private account paths and company code from logs and screenshots.
+When reporting an issue, include the app version, operating system, CPU architecture, agent/integration versions, reproduction steps and a sanitized error message. **Diagnostics › Create report…** gathers the versions and checks with personal data already removed. Remove credentials, private account paths and company code from logs and screenshots.
 
 ## License and author
 

@@ -78,7 +78,7 @@ jobs:
           dest = Path('release-assets')
           dest.mkdir()
           for path in source.rglob('*'):
-              if path.is_file() and path.suffix in {'.dmg', '.exe', '.msi', '.deb', '.rpm', '.AppImage'}:
+              if path.is_file() and path.name.startswith('AI Assistant Workspace') and path.suffix in {'.dmg', '.exe', '.msi', '.deb', '.rpm', '.AppImage'}:
                   shutil.copy2(path, dest / path.name)
           files = sorted(dest.iterdir())
           if not files:

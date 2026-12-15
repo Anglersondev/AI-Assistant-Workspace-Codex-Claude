@@ -1,0 +1,35 @@
+Claude Code doctor
+
+Running: native (2.1.347)
+Commit: e75e57a3b8cb
+Platform: linux-x64
+Path: /opt/claude-code/bin/claude
+Config install method: not set
+Search: OK (/usr/bin/rg)
+Auto-updates: disabled (set by env: DISABLE_AUTOUPDATER)
+Auto-update channel: latest
+Last update attempt: none recorded
+Managed settings (remote): not fetched — no usable credentials for the settings fetch
+Organization policy: not fetched: no API key or claude.ai sign-in for the policy lookup (apiKeyHelper keys are not used for it)
+
+API connectivity
+- API (api.anthropic.com): answered HTTP 200 in 43 ms
+- Sign-in (platform.claude.com) via https_proxy: answered HTTP 200 in 381 ms
+- ANTHROPIC_BASE_URL: set to an Anthropic host · NODE_EXTRA_CA_CERTS: set · CLAUDE_CODE_CLIENT_CERT: not set
+
+Remote Control
+Inside a cloud session — Remote Control is unavailable here. Use it from the local session instead.
+
+5 warnings found
+- Native installation exists but ~/.local/bin is not in your PATH
+  Fix: Run: echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc then open a new terminal or run: source ~/.bashrc
+- Running native installation but config install method is 'not set'
+  Fix: Run claude install to update configuration
+- claude command at /tmp/p8/home/.local/bin/claude missing or broken (/tmp/p8/home/.local/bin does not exist)
+  Fix: Run claude install to repair the installation.
+- claude command at /tmp/p8/home/.local/bin/claude missing or broken
+  Fix: Run claude install to repair the installation.
+- Leftover npm global installation at /opt/node22/bin/claude
+  Fix: Run: npm -g uninstall @anthropic-ai/claude-code
+
+For a full setup checkup that can also fix issues, run /doctor in a Claude Code session on this machine.

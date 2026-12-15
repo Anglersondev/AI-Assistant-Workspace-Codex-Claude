@@ -81,7 +81,7 @@ describe("ChangeDialog", () => {
       fireEvent.click(screen.getByText("Undo"));
     });
     expect(fake.restore).toHaveBeenCalledWith("20261213-031000-rtk-enable-claude");
-    expect(screen.getByText(/1 files put back, 1 files created by the change removed/)).toBeTruthy();
+    expect(screen.getByText(/1 file put back, 1 file created by the change removed/)).toBeTruthy();
     // The "confirmed" box describes the state before the undo, so it goes away.
     expect(screen.queryByText(/confirms the change/)).toBeNull();
     fireEvent.click(screen.getByText("Close"));

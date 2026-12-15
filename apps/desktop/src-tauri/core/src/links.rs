@@ -1,5 +1,6 @@
-//! The app's own web links (the author's site and the donation page), opened
-//! in the default browser. The interface names a link; it never sends a URL,
+//! The app's own web links (the author's site, the donation page and the
+//! release pages of the app and of both agents), opened in the default
+//! browser. The interface names a link; it never sends a URL,
 //! so no other address can be opened through this path.
 
 use std::path::PathBuf;
@@ -15,15 +16,34 @@ pub enum Link {
     Website,
     /// Donation page (Pix), the same one the v1 used.
     Donate,
+    /// This app's releases.
+    AppReleases,
+    /// Codex CLI's releases, with their notes.
+    CodexReleases,
+    /// Claude Code's change log.
+    ClaudeChangelog,
 }
 
 impl Link {
-    pub const ALL: [Link; 2] = [Link::Website, Link::Donate];
+    pub const ALL: [Link; 5] = [
+        Link::Website,
+        Link::Donate,
+        Link::AppReleases,
+        Link::CodexReleases,
+        Link::ClaudeChangelog,
+    ];
 
     pub fn url(self) -> &'static str {
         match self {
             Link::Website => "https://anglerson.com.br",
             Link::Donate => "https://pixgg.com/Anglerson",
+            Link::AppReleases => {
+                "https://github.com/Anglersondev/AI-Assistant-Workspace-Codex-Claude/releases"
+            }
+            Link::CodexReleases => "https://github.com/openai/codex/releases",
+            Link::ClaudeChangelog => {
+                "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md"
+            }
         }
     }
 }
@@ -47,8 +67,27 @@ pub fn open(link: Link) -> Result<()> {
         program: "browser".into(),
         detail: "no program to open web addresses".into(),
     })?;
-    let mut child = std::process::Command::new(&program)
-        .args(&args)
+    spawn_detached(&program, &args)
+}
+
+/// Shows a folder in Finder, Explorer or the desktop's file manager. Only an
+/// existing folder, by its full canonical path, is accepted.
+pub fn reveal(folder: &std::path::Path) -> Result<()> {
+    let canonical = std::fs::canonicalize(folder)?;
+    if !canonical.is_dir() {
+        return Err(CoreError::NotAFile(folder.display().to_string()));
+    }
+    let text = canonical.display().to_string();
+    let (program, args) = opener(&text).ok_or_else(|| CoreError::Tool {
+        program: "file manager".into(),
+        detail: "no program to open folders".into(),
+    })?;
+    spawn_detached(&program, &args)
+}
+
+fn spawn_detached(program: &std::path::Path, args: &[String]) -> Result<()> {
+    let mut child = std::process::Command::new(program)
+        .args(args)
         .stdin(std::process::Stdio::null())
         .stdout(std::process::Stdio::null())
         .stderr(std::process::Stdio::null())
@@ -57,7 +96,6 @@ pub fn open(link: Link) -> Result<()> {
             program: program.display().to_string(),
             source,
         })?;
-    // Reap the opener when it exits so no zombie process is left behind.
     std::thread::spawn(move || {
         let _ = child.wait();
     });

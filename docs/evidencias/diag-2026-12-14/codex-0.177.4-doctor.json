@@ -1,0 +1,348 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "1797291093s since unix epoch",
+  "overallStatus": "fail",
+  "codexVersion": "0.177.4",
+  "checks": {
+    "app_server.status": {
+      "id": "app_server.status",
+      "category": "app-server",
+      "status": "ok",
+      "summary": "background server is not running",
+      "details": {
+        "control socket": "/tmp/p8/home/.codex/app-server-control/app-server-control.sock",
+        "daemon state dir": "/tmp/p8/home/.codex/app-server-daemon",
+        "dedicated pid file": "/tmp/p8/home/.codex/app-server-daemon/daemon.pid (missing)",
+        "dedicated update-loop pid file": "/tmp/p8/home/.codex/app-server-daemon/daemon-updater.pid (missing)",
+        "mode": "ephemeral",
+        "pid file": "/tmp/p8/home/.codex/app-server-daemon/app-server.pid (missing)",
+        "settings": "/tmp/p8/home/.codex/app-server-daemon/settings.json (missing)",
+        "status": "not running",
+        "update-loop pid file": "/tmp/p8/home/.codex/app-server-daemon/app-server-updater.pid (missing)"
+      },
+      "remediation": null,
+      "durationMs": 0
+    },
+    "auth.credentials": {
+      "id": "auth.credentials",
+      "category": "auth",
+      "status": "fail",
+      "summary": "no Codex credentials were found",
+      "details": {
+        "auth file": "/tmp/p8/home/.codex/auth.json",
+        "auth storage mode": "File"
+      },
+      "remediation": "Run codex login or provide an API key through a supported auth env var.",
+      "durationMs": 0
+    },
+    "config.load": {
+      "id": "config.load",
+      "category": "config",
+      "status": "ok",
+      "summary": "config loaded",
+      "details": {
+        "CODEX_HOME": "/tmp/p8/home/.codex",
+        "active thread overrides": "not inspected",
+        "config.toml": [
+          "/tmp/p8/home/.codex/config.toml",
+          "missing"
+        ],
+        "configuration load ms": "6",
+        "configuration scope": "invocation config, including cloud-managed policy",
+        "configured TUI mode": "fullscreen",
+        "cwd": "/tmp/p8",
+        "enabled feature flags": "daemon_auto_start, tui_workspace, shell_tool, view_image, sleep_tool, unified_exec, unified_exec_tty, shell_snapshot, content_item_kinds, untrusted_as_tool_output, code_mode_host, code_mode_host_output_truncation, code_mode_interrupt, instant_interrupt, terminal_resize_reflow, sqlite, write_stdin_approval, hooks, api_key_model_discovery, cli_daybreak, api_key_cyber_access_programs, enable_request_compression, unbounded_connection_retries, worktrees, system_proxy_fallback, multi_agent, hide_model_catalog_in_context, model_catalog_in_context, model_catalog_lookup, apps, mcp_connection_sharing, mcp_shared_repl_cwd, mcp_lazy_stdio_startup, mcp_oauth_refresh_coordination, tool_search_always_defer_mcp_tools, deferred_tool_world_state, command_sessions_world_state, incremental_tools, incremental_tools_legacy, incremental_tools_legacy_gcp, prediction_preserve_parent_tools, tool_suggest, plugins, in_app_browser, browser_annotation_api, in_app_chat, in_app_dictation, in_app_voice, pets, pets_creation, in_app_local_automation, in_app_updates, daemon_updates, browser_use, browser_use_full_cdp_access, browser_use_external, computer_use, remote_plugin, plugin_sharing, image_generation, unified_image_budget, resize_all_images, item_ids, concurrent_reasoning_summaries, skill_mcp_dependency_install, omit_skill_descriptions, mentions_v2, steer, defer_async_user_messaging, guardian_approval, guardian_include_additional_context, guardian_reuse_parent_compaction, goals, defer_goal_tools, reasoning_effort_override, collaboration_modes, tool_call_mcp_elicitation, auth_elicitation, bedrock_setup_wizard, gcp_setup_wizard, gateway_setup_wizard, fast_mode, ultrafast_mode, realtime_conversation, tui_app_server, compaction_image_budget, retain_client_tool_outputs, workspace_dependencies",
+        "feature flag overrides": "none",
+        "feature flags enabled": "88",
+        "log dir": "/tmp/p8/home/.codex/log",
+        "mcp servers": "0",
+        "model": "<default>",
+        "model provider": "openai",
+        "sqlite home": "/tmp/p8/home/.codex"
+      },
+      "remediation": null,
+      "durationMs": 0
+    },
+    "git.environment": {
+      "id": "git.environment",
+      "category": "git",
+      "status": "ok",
+      "summary": "git executable found; execution not verified",
+      "details": {
+        "PATH git #1": "/usr/bin/git",
+        "PATH git #2": "/bin/git",
+        "PATH git entries": "2",
+        "git execution": "not inspected (PATH helpers are not executed)",
+        "repo detected": "false",
+        "selected git": "/usr/bin/git"
+      },
+      "remediation": null,
+      "durationMs": 0
+    },
+    "installation": {
+      "id": "installation",
+      "category": "install",
+      "status": "ok",
+      "summary": "installation looks consistent",
+      "details": {
+        "current executable": "/tmp/p8/npm/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex",
+        "install context": "npm (package /tmp/p8/npm/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl, bin /tmp/p8/npm/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin, resources /tmp/p8/npm/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/codex-resources, path /tmp/p8/npm/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/codex-path)",
+        "managed by Vite+": "false",
+        "managed by bun": "false",
+        "managed by npm": "true",
+        "managed by pnpm": "false",
+        "managed package root": "/tmp/p8/npm/lib/node_modules/@openai/codex",
+        "npm update target": "not inspected (PATH helpers are not executed)"
+      },
+      "remediation": null,
+      "durationMs": 0
+    },
+    "mcp.config": {
+      "id": "mcp.config",
+      "category": "mcp",
+      "status": "ok",
+      "summary": "no MCP servers configured",
+      "details": {},
+      "remediation": null,
+      "durationMs": 0
+    },
+    "network.env": {
+      "id": "network.env",
+      "category": "network",
+      "status": "ok",
+      "summary": "network-related environment looks readable",
+      "details": {
+        "SSL_CERT_FILE": "readable file /root/.ccr/ca-bundle.crt",
+        "managed proxy": "not configured",
+        "proxy env vars present": "HTTPS_PROXY, NO_PROXY, https_proxy, no_proxy",
+        "respect system proxy": "disabled"
+      },
+      "remediation": null,
+      "durationMs": 0
+    },
+    "network.provider_reachability": {
+      "id": "network.provider_reachability",
+      "category": "reachability",
+      "status": "fail",
+      "summary": "one or more required provider endpoints are unreachable over HTTP",
+      "details": {
+        "ChatGPT inference URL": "https://chatgpt.com/backend-api/<redacted> connect failed (required)",
+        "reachability mode": "ChatGPT auth"
+      },
+      "remediation": "Check proxy, VPN, firewall, DNS, and custom CA configuration.",
+      "durationMs": 278
+    },
+    "network.websocket_reachability": {
+      "id": "network.websocket_reachability",
+      "category": "websocket",
+      "status": "warning",
+      "summary": "Responses WebSocket failed; HTTPS fallback may still work",
+      "details": {
+        "DNS": "lookup failed (failed to lookup address information: Name does not resolve)",
+        "auth mode": "none",
+        "connect timeout": "15000 ms",
+        "endpoint": "wss://api.openai.com/v1/<redacted>",
+        "handshake transport error": "network error: [redacted]",
+        "model provider": "openai",
+        "provider name": "OpenAI",
+        "proxy env vars present": "HTTPS_PROXY, NO_PROXY, https_proxy, no_proxy",
+        "supports websockets": "true",
+        "wire API": "responses"
+      },
+      "remediation": "Check proxy, VPN, firewall, DNS, custom CA, and WebSocket policy support.",
+      "durationMs": 272
+    },
+    "runtime.provenance": {
+      "id": "runtime.provenance",
+      "category": "runtime",
+      "status": "ok",
+      "summary": "running npm on linux-x86_64",
+      "details": {
+        "commit": "unknown",
+        "current executable": "/tmp/p8/npm/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex",
+        "install method": "npm (package /tmp/p8/npm/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl, bin /tmp/p8/npm/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin, resources /tmp/p8/npm/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/codex-resources, path /tmp/p8/npm/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/codex-path)",
+        "platform": "linux-x86_64",
+        "version": "0.177.4"
+      },
+      "remediation": null,
+      "durationMs": 0
+    },
+    "runtime.search": {
+      "id": "runtime.search",
+      "category": "search",
+      "status": "ok",
+      "summary": "search command found (bundled); execution not verified",
+      "details": {
+        "search command": "/tmp/p8/npm/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/codex-path/rg",
+        "search command readiness": "file exists",
+        "search provider": "bundled"
+      },
+      "remediation": null,
+      "durationMs": 0
+    },
+    "sandbox.filesystem_paths": {
+      "id": "sandbox.filesystem_paths",
+      "category": "sandbox",
+      "status": "ok",
+      "summary": "no explicit filesystem paths to probe",
+      "details": {},
+      "remediation": null,
+      "durationMs": 0
+    },
+    "sandbox.helpers": {
+      "id": "sandbox.helpers",
+      "category": "sandbox",
+      "status": "ok",
+      "summary": "sandbox configuration is readable",
+      "details": {
+        "approval policy": "OnRequest",
+        "codex-linux-sandbox helper": "/tmp/p8/npm/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex",
+        "denied-read glob rules": "0",
+        "denied-read rules": "0",
+        "filesystem sandbox": "restricted",
+        "glob scan max depth": "unbounded",
+        "managed filesystem source": "none",
+        "network sandbox": "restricted"
+      },
+      "remediation": null,
+      "durationMs": 0
+    },
+    "security.endpoint": {
+      "id": "security.endpoint",
+      "category": "security",
+      "status": "ok",
+      "summary": "endpoint protection is not inspected on this platform",
+      "details": {
+        "endpoint products": "not inspected on this platform"
+      },
+      "remediation": null,
+      "durationMs": 0
+    },
+    "state.paths": {
+      "id": "state.paths",
+      "category": "state",
+      "status": "ok",
+      "summary": "state paths and databases are inspectable",
+      "details": {
+        "CODEX_HOME": "/tmp/p8/home/.codex (missing)",
+        "active rollout files": "0 files, 0 total bytes, 0 average bytes",
+        "archived rollout files": "0 files, 0 total bytes, 0 average bytes",
+        "goals DB": "/tmp/p8/home/.codex/goals_1.sqlite (missing)",
+        "goals DB integrity": "skipped (missing)",
+        "log DB": "/tmp/p8/home/.codex/logs_2.sqlite (missing)",
+        "log DB integrity": "skipped (missing)",
+        "log dir": "/tmp/p8/home/.codex/log (missing)",
+        "memories DB": "/tmp/p8/home/.codex/memories_1.sqlite (missing)",
+        "memories DB integrity": "skipped (missing)",
+        "memories v2 DB": "/tmp/p8/home/.codex/memories_v2_1.sqlite (missing)",
+        "memories v2 DB integrity": "skipped (missing)",
+        "queue DB": "/tmp/p8/home/.codex/queue_1.sqlite (missing)",
+        "queue DB integrity": "skipped (missing)",
+        "sqlite home": "/tmp/p8/home/.codex (missing)",
+        "state DB": "/tmp/p8/home/.codex/state_5.sqlite (missing)",
+        "state DB integrity": "skipped (missing)",
+        "thread history DB": "/tmp/p8/home/.codex/thread_history_1.sqlite (missing)",
+        "thread history DB integrity": "skipped (missing)"
+      },
+      "remediation": null,
+      "durationMs": 0
+    },
+    "state.rollout_db_parity": {
+      "id": "state.rollout_db_parity",
+      "category": "threads",
+      "status": "ok",
+      "summary": "no rollout/state DB inventory to compare",
+      "details": {
+        "default model provider": "openai",
+        "rollout DB active files": "0",
+        "rollout DB archived files": "0",
+        "rollout DB malformed file names": "0",
+        "rollout DB rows": "skipped (state DB missing)",
+        "rollout DB scan cap reached": "false",
+        "rollout DB scan errors": "0"
+      },
+      "remediation": null,
+      "durationMs": 0
+    },
+    "system.disk": {
+      "id": "system.disk",
+      "category": "disk",
+      "status": "ok",
+      "summary": "sufficient free disk space (38.7 GiB)",
+      "details": {
+        "CODEX_HOME available": "38.7 GiB",
+        "failure threshold": "1.0 GiB",
+        "warning threshold": "5.0 GiB",
+        "worktree available": "38.7 GiB"
+      },
+      "remediation": null,
+      "durationMs": 0
+    },
+    "system.environment": {
+      "id": "system.environment",
+      "category": "system",
+      "status": "ok",
+      "summary": "OS language unavailable",
+      "details": {
+        "EDITOR": "not set",
+        "VISUAL": "not set",
+        "os": "Ubuntu 24.4.0 (noble) [64-bit]",
+        "os language": "unavailable",
+        "os type": "Ubuntu",
+        "os version": "24.4.0"
+      },
+      "remediation": null,
+      "durationMs": 18
+    },
+    "terminal.env": {
+      "id": "terminal.env",
+      "category": "terminal",
+      "status": "ok",
+      "summary": "terminal metadata was detected",
+      "details": {
+        "TERM": "linux",
+        "color output": "disabled (stdout is not a terminal)",
+        "stderr is terminal": "false",
+        "stdin is terminal": "false",
+        "stdout is terminal": "false",
+        "terminal": "unknown",
+        "terminal size": "80x24"
+      },
+      "remediation": null,
+      "durationMs": 5
+    },
+    "terminal.title": {
+      "id": "terminal.title",
+      "category": "title",
+      "status": "ok",
+      "summary": "terminal title default",
+      "details": {
+        "terminal title activity": "true",
+        "terminal title items": "activity, project-name",
+        "terminal title project source": "cwd",
+        "terminal title project value": "p8",
+        "terminal title source": "default"
+      },
+      "remediation": null,
+      "durationMs": 0
+    },
+    "updates.status": {
+      "id": "updates.status",
+      "category": "updates",
+      "status": "warning",
+      "summary": "update configuration is locally consistent",
+      "details": {
+        "check for update on startup": "true",
+        "latest version probe": "HTTP 403 Forbidden",
+        "npm update target": "not inspected (PATH helpers are not executed)",
+        "update action": "npm install -g @openai/codex",
+        "version cache": [
+          "/tmp/p8/home/.codex/version.json",
+          "missing"
+        ]
+      },
+      "remediation": null,
+      "durationMs": 64
+    }
+  }
+}

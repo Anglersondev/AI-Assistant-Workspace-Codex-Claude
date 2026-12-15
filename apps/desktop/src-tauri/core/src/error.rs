@@ -23,6 +23,11 @@ pub enum CoreError {
     NoTerminal,
     #[error("{program} failed: {detail}")]
     Tool { program: String, detail: String },
+    /// A request the app refuses on purpose (invalid name, unsafe path, a
+    /// file that would be overwritten…). `code` is stable and translated by
+    /// the interface; `detail` names the thing refused.
+    #[error("{code}: {detail}")]
+    Rule { code: &'static str, detail: String },
     #[error(transparent)]
     Io(#[from] io::Error),
     #[error(transparent)]
@@ -42,8 +47,19 @@ impl CoreError {
             CoreError::UnknownBackup(_) => "unknown_backup",
             CoreError::NoTerminal => "no_terminal",
             CoreError::Tool { .. } => "tool_failed",
+            CoreError::Rule { code, .. } => code,
             CoreError::Io(_) => "io",
             CoreError::Json(_) => "json",
+        }
+    }
+}
+
+impl CoreError {
+    /// Shorthand for [`CoreError::Rule`].
+    pub fn rule(code: &'static str, detail: impl Into<String>) -> Self {
+        CoreError::Rule {
+            code,
+            detail: detail.into(),
         }
     }
 }

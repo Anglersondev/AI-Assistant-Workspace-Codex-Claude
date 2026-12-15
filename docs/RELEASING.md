@@ -1,6 +1,6 @@
 # Release process
 
-1. Keep `package.json`, `package-lock.json`, `src-tauri/Cargo.toml`, local package entries in `Cargo.lock`, and `tauri.conf.json` on the same release version.
+1. Keep `package.json`, `package-lock.json`, `src-tauri/Cargo.toml`, local package entries in `Cargo.lock`, and `tauri.conf.json` on the same release version. `npm test` fails when they differ or when `CHANGELOG.md` has no `## <version> — ` heading (`src/release/versions.test.ts`).
 2. Update `CHANGELOG.md`, the English docs, screenshots and known limitations. Run the validation commands in the README.
 3. Commit the reviewed source and create an annotated `v…` tag. Pushing a tag runs **Release builds** on macOS ARM64, Windows x64 and Linux x64. Manual workflow dispatch is also available.
 4. Download each successful `installers-*` artifact, check its platform checksums, and attach the installers and checksums to a draft GitHub release. The workflow has read-only repository permissions and never publishes a release by itself.
