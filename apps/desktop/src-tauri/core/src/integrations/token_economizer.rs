@@ -79,7 +79,10 @@ pub fn find_python() -> Option<Python> {
         };
         let call = Invocation::new(&path);
         let call = if name == &"py" { call.arg("-3") } else { call };
-        let call = call.arg("--version").timeout(Duration::from_secs(8));
+        let call = call
+            .arg("--version")
+            .env("PYTHON_MANAGER_AUTOMATIC_INSTALL", "false")
+            .timeout(Duration::from_secs(8));
         let Ok(out) = process::run(&call) else {
             continue;
         };
