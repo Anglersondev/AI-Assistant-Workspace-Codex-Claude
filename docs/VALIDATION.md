@@ -1,5 +1,11 @@
 # Validation
 
+## TokenEconomizer Overview correction · 2026-12-15
+
+- Frontend production build and all 185 interface tests passed. The regression checks cover manual plugin installation, a missing app-managed clone, plugin-list failures and refreshing the installation state.
+- Opened the macOS build and read the default account's real installations from both agents. The card showed TokenEconomizer 0.1.0 installed and enabled for Claude Code and Codex, and reported the detected Python 3.9.6 prerequisite failure separately.
+- The card's Integrations button opened the management screen. The updated English Overview capture shows these actual readings.
+
 ## CLI install guidance and macOS package · 2026-12-15
 
 - `npm run build` passed after adding operating-system-specific CLI install instructions and clipboard buttons in Diagnostics.
