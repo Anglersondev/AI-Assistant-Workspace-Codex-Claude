@@ -229,6 +229,7 @@ export function App({ check }: { check?: () => Promise<Probe[]> }) {
                 check={check}
                 onOpenProject={openProject}
                 onOpenInstructions={() => setPage("instructions")}
+                onOpenIntegrations={() => setPage("integrations")}
                 banner={v1Offer ? <V1Banner onImport={() => setImporting(true)} onLater={dismissV1} /> : null}
               />
             ) : page === "projects" ? (

@@ -1,5 +1,9 @@
 AI Assistant Workspace is a local-first desktop workspace for **OpenAI Codex CLI and Claude Code**. Run both coding agents side by side, keep separate configuration folders for company and personal accounts, and work across projects with an integrated terminal, Git worktrees and checkpoints.
 
+## TokenEconomizer status fix
+
+Overview now reads the installed plugin from each agent for the default account, including manual installs. It shows the plugin version, source folder and Python prerequisite. **Check again** refreshes these readings, and the card opens **Integrations** for account-specific setup. Failed checks show an unknown status.
+
 ## Install, update and diagnose your tools
 
 - **Instructions** brings Codex CLI, Claude Code, RTK and Microsoft TokenEconomizer into one setup guide. It includes copyable commands, prerequisites and links to the official guides.

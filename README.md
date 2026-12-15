@@ -117,7 +117,7 @@ When a required tool is missing or its capabilities cannot be read, the app show
 
 | Screen | What you do there |
 | --- | --- |
-| **Overview** | Inspect detected tools, paths, versions, agent sign-in status and RTK readings, and reopen a recent project. Refresh the checks explicitly. |
+| **Overview** | Inspect detected tools, paths, versions, agent sign-in status and RTK readings, and reopen a recent project. The TokenEconomizer card reads the plugin installation for each agent in the default account, including manual installs, and flags a missing Python prerequisite. Check again refreshes the tools and integrations. |
 | **Projects** | Open an existing folder or create a new one, keep favorites and search the list. For each project: organize the agent instructions (`AGENTS.md`, with `CLAUDE.md` pointing to it), see how much context they take, save progress checkpoints, hand a checkpoint to the other agent for review, read Git status, diffs, branches and commits, add attachments, and back up or restore the project as a ZIP. |
 | **Terminal** | Launch and use agent sessions, choose accounts and folders, change terminal layouts, filter sessions and manage terminal appearance. |
 | **Worktrees** | Create one Git worktree per agent and task, open a session in it, compare its branch with the base branch, remove it safely and clean up stale entries. |

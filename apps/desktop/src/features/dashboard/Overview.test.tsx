@@ -1,14 +1,32 @@
 // @vitest-environment jsdom
-import { act, cleanup, render, screen } from "@testing-library/react";
-import { afterEach, beforeAll, describe, expect, it } from "vitest";
+import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { I18nProvider, loadDictionary } from "../../i18n";
-import type { AgentAuth, Probe } from "../../lib/ipc";
-import { OutsideAppError } from "../../lib/ipc";
+import type { AgentAuth, Probe, TeView } from "../../lib/ipc";
+import { OutsideAppError, teIpc } from "../../lib/ipc";
 import { Overview } from "./Overview";
 
-afterEach(cleanup);
+afterEach(() => { cleanup(); vi.restoreAllMocks(); });
 beforeAll(async () => {
   await loadDictionary("pt-BR");
+});
+
+const TE: TeView = {
+  python: { path: "/usr/bin/python3", version: "3.9.6", ok: false },
+  git: true,
+  clone_dir: "/app/TokenEconomizer",
+  clone: { state: "missing" },
+  agents: [
+    { agent: "claude", version: "2.1.347", plugin: { state: "installed", enabled: true, version: "0.1.0", from_app_clone: false, source: "/external/TokenEconomizer/plugin" }, tested: null, within_tested: null },
+    { agent: "codex", version: "0.177.4", plugin: { state: "unknown", detail: "The plugin list timed out" }, tested: null, within_tested: null },
+  ],
+  doctor: null,
+  profiles: [],
+  values: [],
+};
+
+beforeEach(() => {
+  vi.spyOn(teIpc, "view").mockResolvedValue({ ...TE, agents: [] });
 });
 
 const renderWith = async (check: () => Promise<Probe[]>, checkAuth: () => Promise<AgentAuth[]> = async () => []) => {
@@ -43,9 +61,31 @@ describe("Overview", () => {
     expect(screen.getAllByText("Não verificado").length).toBeGreaterThanOrEqual(4);
   });
 
-  it("never claims TokenEconomizer is installed here; it points to the Integrations page", async () => {
+  it("offers the Integrations page for managing the reported installation", async () => {
     await renderWith(async () => []);
     expect(screen.getByText(/ficam na tela Integrações/)).toBeTruthy();
+  });
+
+  it("detects a manual installation even when the app-managed clone is absent and reports Python separately", async () => {
+    vi.mocked(teIpc.view).mockResolvedValue(TE);
+    await renderWith(async () => []);
+    const card = within(screen.getByRole("heading", { name: "TokenEconomizer" }).closest("section")!);
+    expect(teIpc.view).toHaveBeenCalledWith(null);
+    expect(card.getByText("0.1.0")).toBeTruthy();
+    expect(card.getByText("/external/TokenEconomizer/plugin")).toBeTruthy();
+    expect(card.getByText(/3.10/)).toBeTruthy();
+    expect(card.getAllByText(/lista de plugins/i).length).toBeGreaterThan(0);
+    expect(card.queryByText("Não instalado")).toBeNull();
+  });
+
+  it("refreshes the plugin state with the other tool checks", async () => {
+    vi.mocked(teIpc.view).mockResolvedValueOnce(TE).mockResolvedValue({ ...TE, python: { path: "/python", version: "3.14.0", ok: true }, agents: TE.agents.map((agent) => ({ ...agent, plugin: { state: "not_installed" } })) });
+    await renderWith(async () => []);
+    expect(screen.getByText("0.1.0")).toBeTruthy();
+    await act(async () => { fireEvent.click(screen.getByRole("button", { name: "Verificar de novo" })); });
+    expect(teIpc.view).toHaveBeenCalledTimes(2);
+    expect(screen.queryByText("0.1.0")).toBeNull();
+    expect(screen.getByText("3.14.0")).toBeTruthy();
   });
 
   it("reports a backend failure with its detail", async () => {

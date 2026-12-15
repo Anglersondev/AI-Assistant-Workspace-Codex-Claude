@@ -3,15 +3,17 @@ import { useEffect, useState, type ReactNode } from "react";
 import { Panel, SectionTitle } from "../../components/Panel";
 import { StatusLabel, type Tone } from "../../components/StatusDot";
 import { useI18n, type MessageKey } from "../../i18n";
-import { agentIpc, ipc, rtkIpc, type Agent, type AgentAuth, type AuthStatus, type Probe, type RtkStatus, type ToolName } from "../../lib/ipc";
+import { agentIpc, ipc, rtkIpc, teIpc, type Agent, type AgentAuth, type AuthStatus, type Probe, type RtkStatus, type TeView, type ToolName } from "../../lib/ipc";
 import { relativeTime } from "../../lib/format";
 import { useCheck, type CheckRun } from "../../lib/useCheck";
 import { projectsIpc, type ListedProject } from "../../lib/workspaceIpc";
 import { formatCount, formatPercent, hookTone } from "../integrations/rtkView";
 import { probeTone, ToolCard } from "./ToolCard";
+import { TokenEconomizerCard } from "./TokenEconomizerCard";
 
 const NO_PROBES: Probe[] = [];
 const NO_AUTH: AgentAuth[] = [];
+const checkDefaultTokenEconomizer = () => teIpc.view(null);
 
 export function authTone(auth: AuthStatus): { tone: Tone; label: MessageKey } {
   switch (auth.state) {
@@ -66,14 +68,16 @@ interface OverviewProps {
   check?: () => Promise<Probe[]>;
   checkAuth?: () => Promise<AgentAuth[]>;
   checkRtk?: () => Promise<RtkStatus>;
+  checkTe?: () => Promise<TeView>;
   listProjects?: () => Promise<ListedProject[]>;
   onOpenProject?: (path: string) => void;
   onOpenInstructions?: () => void;
+  onOpenIntegrations?: () => void;
   /** Shown under the title, such as the offer to import version 1's data. */
   banner?: ReactNode;
 }
 
-export function Overview({ check = ipc.probeTools, checkAuth = agentIpc.auth, checkRtk = rtkIpc.status, listProjects = projectsIpc.list, onOpenProject, onOpenInstructions, banner }: OverviewProps) {
+export function Overview({ check = ipc.probeTools, checkAuth = agentIpc.auth, checkRtk = rtkIpc.status, checkTe = checkDefaultTokenEconomizer, listProjects = projectsIpc.list, onOpenProject, onOpenInstructions, onOpenIntegrations, banner }: OverviewProps) {
   const { t, language } = useI18n();
   const [recents, setRecents] = useState<ListedProject[] | null>(null);
   useEffect(() => {
@@ -89,9 +93,10 @@ export function Overview({ check = ipc.probeTools, checkAuth = agentIpc.auth, ch
   const { run, refresh: refreshProbes } = useCheck(check, NO_PROBES);
   const { run: authRun, refresh: refreshAuth } = useCheck(checkAuth, NO_AUTH);
   const { run: rtkRun, refresh: refreshRtk } = useCheck<RtkStatus | null>(checkRtk, null);
-  const refresh = () => Promise.all([refreshProbes(), refreshAuth(), refreshRtk()]);
+  const { run: teRun, refresh: refreshTe } = useCheck<TeView | null>(checkTe, null);
+  const refresh = () => Promise.all([refreshProbes(), refreshAuth(), refreshRtk(), refreshTe()]);
   const rtkSavings = rtkRun.value?.savings?.summary;
-  const loading = run.status === "loading";
+  const loading = run.status === "loading" || teRun.status === "loading" || authRun.status === "loading" || rtkRun.status === "loading";
   const probes = run.value;
   const byTool = (tool: ToolName) => probes.find((probe) => probe.tool === tool);
   const checkedAt = run.status === "ready" && probes[0]
@@ -156,7 +161,7 @@ export function Overview({ check = ipc.probeTools, checkAuth = agentIpc.auth, ch
             rows={[{ label: "card.hooks", value: <RtkHooks run={rtkRun} /> }]}
             note={rtkRun.value?.identity?.state === "not_rtk" ? t("rtk.notRtkShort") : undefined}
           />
-          <ToolCard name="TokenEconomizer" probe={undefined} loading={false} pending={["card.plugin"]} note={t("card.teSeeIntegrations")} />
+          <TokenEconomizerCard run={teRun} onOpenIntegrations={onOpenIntegrations} />
         </div>
       </section>
 

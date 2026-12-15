@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.0 · TokenEconomizer overview correction
+
+- Overview reads the actual TokenEconomizer plugin state from Codex CLI and Claude Code for the default account, including manual installations outside the app's clone.
+- Check again refreshes the integration state. The card reports each agent's version, plugin status, source folder and Python requirement, and links directly to Integrations.
+- A failed plugin check is shown as unknown instead of treating it as an absent installation.
+
 ## 1.0.0 · Setup guide refresh
 
 - Added an Instructions page for Codex CLI, Claude Code, RTK and Microsoft TokenEconomizer. Includes copyable commands, prerequisites and links to installation, update and diagnosis controls.

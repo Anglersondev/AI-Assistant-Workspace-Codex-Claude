@@ -35,7 +35,7 @@ const renderPage = async (api: LibraryApi) => {
     );
   });
   // The prompts of the language load in a separate file; wait until they are listed.
-  await waitFor(() => expect(screen.getByRole("list", { name: "Biblioteca" }).querySelectorAll("li").length).toBeGreaterThan(0));
+  await waitFor(() => expect(screen.getByRole("list", { name: "Biblioteca" }).querySelectorAll("li button").length).toBeGreaterThan(0));
 };
 
 describe("LibraryPage", () => {
