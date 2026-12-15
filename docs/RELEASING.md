@@ -4,7 +4,7 @@
 
 Keep the repository's About fields aligned with the actual release:
 
-- Description: `Desktop workspace for OpenAI Codex CLI and Claude Code: run AI coding agents side by side, keep separate accounts per company, and cut token usage with RTK and Microsoft TokenEconomizer. Local-first, MIT.`
+- Description: `Desktop workspace for OpenAI Codex CLI and Claude Code on macOS, Windows, and Linux. Run agents side by side, manage separate account profiles, Git worktrees, and project checkpoints, and track token usage with RTK and Microsoft TokenEconomizer. Local-first, MIT.`
 - Website: `https://anglerson.com.br`
 - Topics: `codex-cli`, `claude-code`, `openai-codex`, `anthropic`, `claude`, `ai-coding-assistant`, `ai-agents`, `coding-agent`, `developer-tools`, `desktop-app`, `tauri`, `rust`, `react`, `typescript`, `terminal`, `macos`, `token-optimization`, `rtk`, `tokeneconomizer`, `local-first`.
 

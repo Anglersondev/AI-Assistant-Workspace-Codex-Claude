@@ -1,6 +1,6 @@
 # Roadmap and known limitations
 
-The 1.0.0 Build 2 installers include Projects, Worktrees, Library, Diagnostics, Settings, and import from Assistente IA. The original engineering records document which flows were tested and on which platforms.
+The current 1.0.0 installers include Projects, Worktrees, Library, Diagnostics, Settings, and import from Assistente IA. Diagnostics includes official CLI setup commands. The engineering records document which flows were exercised and on which platforms.
 
 | Area | Scope in the current source |
 | --- | --- |

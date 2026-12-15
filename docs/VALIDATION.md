@@ -5,8 +5,8 @@
 - `npm run build` passed after adding operating-system-specific CLI install instructions and clipboard buttons in Diagnostics.
 - `cargo fmt --all --check` and `cargo check --workspace --locked` passed with Rust 1.100.1.
 - The native macOS app and Apple silicon DMG built from this source. `hdiutil verify` reports a valid checksum; the app is ad-hoc signed and not notarized.
-- Opened the built app on macOS, confirmed both missing-CLI rows offer **Install instructions**, and inspected the copyable Codex command dialog in English. No install command was run.
-- The social preview was regenerated from its SVG at 1280 × 640. The existing product screenshots and current GitHub release screenshots are in English and use the blue interface.
+- Opened the built app on macOS, confirmed both missing-CLI rows offer **Install instructions**, and tested the clipboard button in the Claude Code dialog. Both dialogs were captured in English.
+- The social preview was regenerated from its SVG at 1280 × 640. The English screenshot archive includes the two installation dialogs alongside the existing views in the blue theme.
 
 The GitHub Actions **Release builds** workflow records builds and package checks for macOS, Windows and Linux. The macOS observations above were made locally.
 
