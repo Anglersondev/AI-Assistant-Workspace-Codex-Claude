@@ -75,6 +75,10 @@ The app can detect a missing CLI, but it does not include Codex or Claude binari
 
 ### Install or update the agent CLIs from a terminal
 
+Open **Instructions** to find setup steps for all four tools. The RTK and TokenEconomizer guides lead to **Integrations**, where the account and agent determine which setup actions are available.
+
+![RTK and TokenEconomizer setup instructions in English](docs/images/integration-instructions-en.jpg)
+
 If **Diagnostics** reports a CLI as missing, select **Install instructions** to copy the official command for your operating system and open the vendor's installation guide. The app shows the commands; you run them in your terminal and complete sign-in with the provider.
 
 ![The English Codex CLI installation dialog in Diagnostics](docs/images/install-codex-en.jpg)

@@ -1,6 +1,10 @@
 AI Assistant Workspace is a local-first desktop workspace for **OpenAI Codex CLI and Claude Code**. Run both coding agents side by side, keep separate configuration folders for company and personal accounts, and work across projects with an integrated terminal, Git worktrees and checkpoints.
 
-**New in this build:** Open **Diagnostics → Install instructions** to copy official CLI commands for macOS, Windows and Linux. Run the command in your terminal and return to Diagnostics to check the installed version.
+## Install, update and diagnose your tools
+
+- **Instructions** brings Codex CLI, Claude Code, RTK and Microsoft TokenEconomizer into one setup guide. It includes copyable commands, prerequisites and links to the official guides.
+- **Integrations** is where you install and update RTK and TokenEconomizer for the selected account. TokenEconomizer requires Git, Python 3.10 or newer and an installed agent. The panel explains missing prerequisites before installation and now detects Python through the Windows launcher.
+- **Diagnostics** checks CLI health and versions. Existing CLIs can run their update commands after confirmation. Install Codex and Claude Code by running the official commands in your own terminal.
 
 ## What's included
 
@@ -27,7 +31,13 @@ Codex CLI and Claude Code are separate vendor tools; install and sign in to them
 <details>
 <summary>English screenshots</summary>
 
-### CLI installation instructions
+### Instructions
+
+![Instructions page in English](https://raw.githubusercontent.com/Anglersondev/AI-Assistant-Workspace-Codex-Claude/main/docs/images/instructions-en.jpg)
+
+![RTK and TokenEconomizer setup in English](https://raw.githubusercontent.com/Anglersondev/AI-Assistant-Workspace-Codex-Claude/main/docs/images/integration-instructions-en.jpg)
+
+### CLI installation dialogs
 
 ![Codex CLI installation dialog in English](https://raw.githubusercontent.com/Anglersondev/AI-Assistant-Workspace-Codex-Claude/main/docs/images/install-codex-en.jpg)
 
