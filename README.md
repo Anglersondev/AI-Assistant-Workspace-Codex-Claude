@@ -347,7 +347,7 @@ The backend prepares executable paths and argument lists, validates supported op
 
 Build 2 adds working Projects, Worktrees, Library, Diagnostics and Settings screens, a command palette, and import from Assistente IA. The application still displays version 1.0.0. The changelog covers the features and fixes in this build. [Changelog](CHANGELOG.md)
 
-This cycle was tested in the real app on Linux, and by automated tests and lint on macOS, Windows and Linux. Some checks need a real Mac and remain open: the `⌘` shortcuts, reading version 1's macOS preferences during the import, per-account Keychain sign-ins and first-session TokenEconomizer hook approval. Automated CI compilation is distinct from a full manual test of authenticated coding sessions on every operating system.
+The desktop app was exercised with sample projects on Linux and macOS. On macOS, Projects opened a sample Git repository and `⌘K` opened the command palette. Automated tests and lint ran on macOS, Windows and Linux. Importing real macOS preferences, per-account Keychain sign-ins, first-session TokenEconomizer hook approval and authenticated coding sessions remain open validation items.
 
 Store distribution and automatic app updates are not included. Diagnostics checks version numbers for the app and its agents. For Build 2, download the installer from this page because both builds display version 1.0.0.
 
@@ -447,7 +447,7 @@ The CI checks frontend types/tests, Rust formatting/lint/tests and app compilati
 - [Security policy](SECURITY.md): private vulnerability reporting.
 - [Support](SUPPORT.md): information to include in a bug report.
 
-The screenshots of Projects, Worktrees, Library, Diagnostics and Settings were taken on Linux with a sample project; the others come from macOS.
+The 12 release screenshots were captured on macOS with the app in English, the blue accent, and a sample project where applicable.
 
 Original engineering documents are preserved in Brazilian Portuguese: [architecture](docs/arquitetura.md), [decisions](docs/decisoes.md), [integration research and evidence](docs/integracoes.md), [security](docs/seguranca.md) and the [feature matrix](docs/matriz-funcionalidades.md).
 
