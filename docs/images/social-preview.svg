@@ -1,16 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640">
-<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0e171b"/><stop offset="1" stop-color="#101114"/></linearGradient><linearGradient id="mark"><stop stop-color="#5eead4"/><stop offset="1" stop-color="#22c55e"/></linearGradient></defs>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0d1626"/><stop offset="1" stop-color="#101114"/></linearGradient><linearGradient id="mark"><stop stop-color="#82c0ff"/><stop offset="1" stop-color="#0a84ff"/></linearGradient></defs>
 <rect width="1280" height="640" fill="url(#bg)"/>
-<path d="M0 540H1280M0 580H1280M980 0V640M1060 0V640M1140 0V640M1220 0V640" stroke="#5eead4" opacity=".045"/>
+<path d="M0 540H1280M0 580H1280M980 0V640M1060 0V640M1140 0V640M1220 0V640" stroke="#82c0ff" opacity=".045"/>
 <rect x="64" y="64" width="78" height="78" rx="20" fill="#1c1f24" stroke="#ffffff" stroke-opacity=".10"/>
 <path d="M85 89L101 104L85 119" fill="none" stroke="url(#mark)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="108" y="116" width="19" height="6" rx="3" fill="url(#mark)"/>
 <text x="166" y="110" font-family="Helvetica,Arial,sans-serif" font-size="21" font-weight="600" fill="#b0bdbc">AI ASSISTANT WORKSPACE</text>
-<rect x="1064" y="78" width="146" height="38" rx="19" fill="#5eead4" fill-opacity=".10" stroke="#5eead4" stroke-opacity=".3"/><text x="1137" y="103" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="600" fill="#5eead4">1.0 PREVIEW</text>
+<rect x="1064" y="78" width="146" height="38" rx="19" fill="#82c0ff" fill-opacity=".10" stroke="#82c0ff" stroke-opacity=".3"/><text x="1137" y="103" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="600" fill="#82c0ff">1.0 PREVIEW</text>
 <text x="64" y="255" font-family="Helvetica,Arial,sans-serif" font-size="66" font-weight="700" letter-spacing="-2" fill="#f2f6f5">Two AI coding agents.</text>
-<text x="64" y="335" font-family="Helvetica,Arial,sans-serif" font-size="66" font-weight="700" letter-spacing="-2" fill="#5eead4">One desktop workspace.</text>
+<text x="64" y="335" font-family="Helvetica,Arial,sans-serif" font-size="66" font-weight="700" letter-spacing="-2" fill="#82c0ff">One desktop workspace.</text>
 <text x="66" y="397" font-family="Helvetica,Arial,sans-serif" font-size="25" fill="#acb9ba">Codex CLI + Claude Code · Separate company accounts</text>
 <text x="66" y="438" font-family="Helvetica,Arial,sans-serif" font-size="23" fill="#acb9ba">Parallel terminals · RTK · Microsoft TokenEconomizer</text>
 <path d="M64 510H1216" stroke="#ffffff" stroke-opacity=".12"/>
 <text x="64" y="564" font-family="Helvetica,Arial,sans-serif" font-size="18" fill="#a0afad">LOCAL-FIRST   /   MIT LICENSE   /   BUILT WITH TAURI + RUST</text>
-<text x="1216" y="564" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="18" fill="#5eead4">anglerson.com.br</text>
+<text x="1216" y="564" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="18" fill="#82c0ff">anglerson.com.br</text>
 </svg>

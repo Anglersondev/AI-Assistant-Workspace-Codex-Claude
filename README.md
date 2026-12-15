@@ -12,7 +12,7 @@ A local-first desktop workspace for **OpenAI Codex CLI** and **Claude Code**, bu
 
 **[Installers for macOS, Windows and Linux](https://github.com/Anglersondev/AI-Assistant-Workspace-Codex-Claude/releases/tag/v1.0.0-build.2)** · [Installation guide](docs/GETTING_STARTED.md) · [Website](https://anglerson.com.br)
 
-![Version 1.0.0](https://img.shields.io/badge/version-1.0.0-10a37f)
+![Version 1.0.0](https://img.shields.io/badge/version-1.0.0-0065d0)
 ![Public preview](https://img.shields.io/badge/status-public%20preview-d99a22)
 ![MIT license](https://img.shields.io/github/license/Anglersondev/AI-Assistant-Workspace-Codex-Claude)
 [![CI](https://github.com/Anglersondev/AI-Assistant-Workspace-Codex-Claude/actions/workflows/ci.yml/badge.svg)](https://github.com/Anglersondev/AI-Assistant-Workspace-Codex-Claude/actions/workflows/ci.yml)

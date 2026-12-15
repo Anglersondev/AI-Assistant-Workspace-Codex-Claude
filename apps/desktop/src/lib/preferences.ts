@@ -5,7 +5,7 @@ import { DEFAULT_LANGUAGE, LANGUAGES, type Language, type LanguagePreference } f
  * no project data. Project state lives in the backend's state.json.
  */
 export type ThemePreference = "system" | "light" | "dark" | "black";
-/** "default" is the app's own green; the rest are macOS accent colours. */
+/** "default" is the app's own blue; the rest are macOS accent colours. */
 export type AccentPreference = "default" | "blue" | "purple" | "pink" | "red" | "orange" | "yellow" | "green" | "graphite";
 
 export const THEMES: readonly ThemePreference[] = ["system", "light", "dark", "black"];

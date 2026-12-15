@@ -18,7 +18,7 @@ Project management, worktrees, the prompt library, diagnostics, a full Settings 
 
 ### Changed
 
-- Text contrast is at least 4.5:1 in every theme; the default light accent is slightly darker.
+- Text contrast is at least 4.5:1 in every theme; the default accent uses an Apple-style blue in light, dark and black themes.
 - Tab stays inside open dialogs, and the language selector has an accessible name.
 - Diagnostics gives the tool paths the free width, so they are no longer cut off at the default window size.
 - English text uses US spelling throughout ("color").

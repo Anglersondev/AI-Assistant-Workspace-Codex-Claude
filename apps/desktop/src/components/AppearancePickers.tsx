@@ -18,7 +18,7 @@ const PREVIEW: Record<Exclude<ThemePreference, "system">, [string, string, strin
 
 /** The accent each choice shows in the picker (the light variant). */
 export const ACCENT_SWATCH: Record<AccentPreference, string> = {
-  default: "#0c795e",
+  default: "#0065d0",
   blue: "#007aff",
   purple: "#af52de",
   pink: "#ff2d55",
@@ -78,7 +78,7 @@ export function ThemePicker({ value, onChange, columns = "grid-cols-4" }: { valu
   );
 }
 
-/** The app's green and the eight macOS accent colours. */
+/** The app's blue and the eight macOS accent colours. */
 export function AccentPicker({ value, onChange }: { value: AccentPreference; onChange: (value: AccentPreference) => void }) {
   const { t } = useI18n();
   return (
