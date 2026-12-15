@@ -2,10 +2,15 @@
 
 ## Install
 
-1. Open the [releases page](https://github.com/Anglersondev/AI-Assistant-Workspace-Codex-Claude/releases) and select the 1.0.0 Build 2 installer for your operating system and CPU architecture.
-2. On Apple silicon, open the `.dmg` and drag **AI Assistant Workspace** into Applications. This beta is not notarized or signed with an Apple Developer ID. If macOS blocks it, use the system's Privacy & Security approval flow after confirming the download came from this repository. Do not disable Gatekeeper globally. [Apple's instructions](https://support.apple.com/en-us/102445).
-3. Install Codex CLI and/or Claude Code using their official documentation. Run them once in your regular terminal and complete their sign-in process.
-4. Launch the app. English is the default; the toolbar offers language and appearance controls.
+Open **Assets** on the [1.0.0 Build 2 release](https://github.com/Anglersondev/AI-Assistant-Workspace-Codex-Claude/releases/tag/v1.0.0-build.2) and choose the installer for your system.
+
+| Platform | Installer |
+| --- | --- |
+| macOS with Apple silicon (ARM64) | Open the `.dmg` and drag **AI Assistant Workspace** into Applications. This preview uses an ad-hoc signature and has no Apple notarization. [Apple's instructions](https://support.apple.com/en-us/102445) |
+| Windows x64 | Run the `.exe` setup or install the `.msi`. Both install the same app. |
+| Linux x64 | Use the `.deb` on Debian-family distributions, the `.rpm` on RPM-based distributions, or mark the `.AppImage` as executable and open it. |
+
+Install Codex CLI, Claude Code, or both using their official documentation. Run each agent in your regular terminal and complete its sign-in process. Then open AI Assistant Workspace. English is the default, and the toolbar offers language and appearance controls.
 
 ## Start a session
 
@@ -34,6 +39,6 @@ The app displays official tool output and status. A missing tool, unsupported ve
 - **Tool not found:** verify it works in your system terminal, restart the app, then check again.
 - **Unknown sign-in:** run the official CLI's authentication status command with the same account configuration folder.
 - **Empty model list:** CLI capabilities change between versions. Record the installed CLI version when reporting the issue.
-- **Projects shows “In progress”:** install Build 2 from the releases page. The original build and Build 2 both display version 1.0.0.
+- **Projects shows “In progress”:** install Build 2 from the link above. The original build and Build 2 both display version 1.0.0.
 
 See [support](../SUPPORT.md) before sharing logs. Never post credentials, company code or private account paths.

@@ -174,8 +174,7 @@ fn registry_keeps_favourites_and_twenty_recents() {
         fs::create_dir(&folder).unwrap();
         folders.push(folder);
     }
-    registry.open(&folders[0]).unwrap();
-    let favourite = fs::canonicalize(&folders[0]).unwrap();
+    let favourite = registry.open(&folders[0]).unwrap().path;
     registry.set_favorite(&favourite, true).unwrap();
     for folder in &folders[1..] {
         registry.open(folder).unwrap();

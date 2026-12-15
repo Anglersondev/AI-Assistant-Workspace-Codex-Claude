@@ -18,15 +18,19 @@ Project management, worktrees, the prompt library, diagnostics, a full Settings 
 
 ### Changed
 
-- Text contrast is at least 4.5:1 in every theme; the default accent uses an Apple-style blue in light, dark and black themes.
+- The default accent uses an Apple-inspired blue in light, dark and black themes. The app icon and social preview use the same blue palette. Accent text passes the 4.5:1 contrast checks.
 - Tab stays inside open dialogs, and the language selector has an accessible name.
 - Diagnostics gives the tool paths the free width, so they are no longer cut off at the default window size.
 - English text uses US spelling throughout ("color").
 
+### Fixed
+
+- Create Windows worktrees using the path format returned by Git.
+
 ### Known limitations
 
 - macOS builds still use an ad-hoc signature (no Developer ID or notarization).
-- This cycle was verified on Linux and by cross-platform lint and tests. On a real Mac, the ⌘ shortcuts, reading version 1's macOS preferences and per-account Keychain sign-ins still need a manual check.
+- The Mac build was opened and tested with a sample project. Reading version 1's macOS preferences and testing per-account Keychain sign-ins still need a manual check.
 - Updating Codex CLI or Claude Code runs their own `update` command; the result depends on that command and on network access to the vendor's servers.
 
 ## 1.0.0 — 2026-12-14
