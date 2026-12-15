@@ -100,7 +100,9 @@ When a required tool is missing or its capabilities cannot be read, the app show
 | **Diagnostics** | See the system and tool versions, run the official `codex doctor` and `claude doctor` checks, check for updates when you ask, update Codex CLI and Claude Code through their own `update` command, and copy or save a report with personal data removed. |
 | **Settings** | Choose appearance, language, terminal defaults and where new sessions open, read the keyboard shortcuts, see what stays private, reset interface preferences, import from version 1, and read About. |
 
-The **command palette** reaches every page and the common actions from the keyboard: press `⌘K` on macOS or `Ctrl+Shift+P` on Windows and Linux, then type a page, an action, a theme, a language or a project name.
+Press `⌘K` on macOS or `Ctrl+Shift+P` on Windows and Linux to open the command palette. Search for a page, action, theme, language or project by name.
+
+![Command palette in English](docs/images/command-palette-en.png)
 
 ## Projects, checkpoints, worktrees and the prompt library
 
@@ -120,25 +122,25 @@ Each project then has five tabs:
 | **Git** | A read-only view of status, diffs, branches and recent commits. The app never commits, merges or pushes. |
 | **Files** | Attachments the agents can read, and a ZIP backup and restore. Backups leave out dependencies, build output, caches, the Git history and secret files; restoring never overwrites an existing folder. |
 
-![A project in the dark theme, with its instructions and detected scripts](docs/images/projects-en.png)
+![A sample project with the blue interface and agent controls](docs/images/projects-en.png)
 
 ### Checkpoints and hand-off
 
 A checkpoint records the files changed, tests and results, decisions, open problems and the one concrete next step. It is added to the end of the project's progress file. From the same form you can **save and continue with the other agent**, or **save and ask the other agent to review**: the review opens in Plan mode (read-only), so it checks the work without changing files. **Continue where it stopped** opens a new session that first reads the instructions and the progress file. Old checkpoints can be compacted into the legacy folder so the file stays short.
 
-![Saving a checkpoint and handing it from Claude Code to Codex CLI](docs/images/checkpoint-en.png)
+![The checkpoint editor with a sample next step](docs/images/checkpoint-en.png)
 
 ### Worktrees
 
 A worktree is a second folder of the same repository on its own branch. Choose a project, an agent and a task name, and the app creates `<project>-<agent>-<task>` on the branch `aiw/<agent>-<task>`, starting from the last commit. It warns first when the main folder has uncommitted changes, because those do not go into the worktree. From the list you can open Codex or Claude in any worktree, compare its branch with the base branch, remove it (the branch is kept) and clean up entries whose folder was deleted outside the app.
 
-![Two worktrees, one per agent, with the Codex branch compared to main](docs/images/worktrees-en.png)
+![The worktree manager with an example repository selected](docs/images/worktrees-en.png)
 
 ### Prompt library
 
 The library has 21 ready-made prompts in your language, in six categories (quality, fixing, building, web, planning and sessions), plus any you write yourself. Mark favorites, copy a prompt, start a session with it, or add it to a project as a skill: the same text is written for Codex (`.agents/skills`) and Claude Code (`.claude/skills`).
 
-![The prompt library with a favorite](docs/images/library-en.png)
+![The prompt library with a built-in prompt selected](docs/images/library-en.png)
 
 ## Working with Codex CLI and Claude Code
 
@@ -337,7 +339,7 @@ The app collects no telemetry. It goes online only when you ask:
 - **Diagnostic reports** replace credentials, e-mail addresses and your home folder before you copy or save them.
 - **Project backups** are ZIP files saved where you choose. The preview leaves out `.env`, `.git` and `node_modules`, and points out any file whose content looks like a password, key or token, with the line, so you can leave it out too. Those files are left out by default.
 
-![Diagnostics with tool versions and an update check](docs/images/diagnostics-en.png)
+![Diagnostics with tool versions and update controls](docs/images/diagnostics-en.png)
 
 The backend prepares executable paths and argument lists, validates supported options and keeps the interface from directly choosing arbitrary integration commands. macOS system-terminal launching has a dedicated quoted-script path, with regression tests for shell argument escaping. For implementation details, see the original [security notes](docs/seguranca.md) and [design decisions](docs/decisoes.md).
 

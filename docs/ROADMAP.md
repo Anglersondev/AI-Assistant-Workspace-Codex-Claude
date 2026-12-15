@@ -23,7 +23,7 @@ The 1.0.0 Build 2 installers include Projects, Worktrees, Library, Diagnostics, 
 - First-session TokenEconomizer hook approval in real Codex/Claude sessions on macOS.
 - TokenEconomizer updates when upstream has a newer commit, and proposal apply/restore against populated real projects.
 - Platform-specific manual checks beyond the current capture/build environment.
-- On a real Mac: the `⌘` shortcuts and the command palette, and reading version 1's macOS preferences during the import.
+- On macOS, reading version 1’s preferences during import and checking the remaining keyboard shortcuts. Command–K was checked in Build 2.
 - With signed-in agents: a session reading `AGENTS.md` through `CLAUDE.md`, and project skills listed by both agents.
 - Native review of translations and broader accessibility validation.
 

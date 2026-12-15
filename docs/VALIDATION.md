@@ -1,5 +1,9 @@
 # Validation
 
+## 1.0.0 · Build 2 · macOS Apple silicon
+
+The frontend production build and 183 frontend tests passed on macOS, including the contrast checks for the blue accent. The Rust workspace tests, formatting and Clippy passed. The blue app opened on macOS, where Projects opened a sample Git repository and Command–K opened the palette. The English screenshots in the README were captured from that Mac build.
+
 ## 1.0.0 · Build 2 · Linux x86_64, 2026-12-15
 
 Local checks on Ubuntu 24.04.5 LTS with Node.js 22.23.5 and Rust 1.97.0, from the committed lockfiles:
