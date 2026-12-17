@@ -28,6 +28,9 @@ import { columnsFor, loadPrefs, savePrefs, type TerminalPrefs } from "./terminal
 // xterm.js is most of the interface's code; load it only when a session opens.
 const XtermView = lazy(() => import("./XtermView").then((module) => ({ default: module.XtermView })));
 
+/** Pause in typing before the command preview is asked for again. */
+const PLAN_DELAY_MS = 150;
+
 const STARTS: [SessionStart, MessageKey][] = [
   ["new", "term.startNew"],
   ["continue_last", "term.startContinue"],
@@ -71,7 +74,8 @@ export function TerminalPage({
   onFocusMode = () => {},
 }: {
   sessions: LiveSession[];
-  onSessions: (next: LiveSession[]) => void;
+  /** Takes a function of the current list, so a change made while a session was starting is not undone. */
+  onSessions: (change: (list: LiveSession[]) => LiveSession[]) => void;
   /** Only the terminals: no form, full width. */
   focusMode?: boolean;
   onFocusMode?: () => void;
@@ -173,20 +177,25 @@ export function TerminalPage({
       return;
     }
     let current = true;
-    agentIpc.plan(request).then(
-      (spec) => {
-        if (!current) return;
-        setPlan(spec);
-        setPlanError(null);
-      },
-      (error) => {
-        if (!current) return;
-        setPlan(null);
-        setPlanError(errorDetail(error));
-      },
-    );
+    // Typing the first message changes the request on every key. The preview
+    // is asked for once the typing pauses, not once per key.
+    const timer = window.setTimeout(() => {
+      agentIpc.plan(request).then(
+        (spec) => {
+          if (!current) return;
+          setPlan(spec);
+          setPlanError(null);
+        },
+        (error) => {
+          if (!current) return;
+          setPlan(null);
+          setPlanError(errorDetail(error));
+        },
+      );
+    }, PLAN_DELAY_MS);
     return () => {
       current = false;
+      window.clearTimeout(timer);
     };
     // requestKey captures every field of the request.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -209,7 +218,7 @@ export function TerminalPage({
         return;
       }
       const session = await startSession(request);
-      onSessions([...sessions, session]);
+      onSessions((list) => [...list, session]);
       setActive(session.info.id);
       setPrompt("");
     } catch (error) {
@@ -220,10 +229,16 @@ export function TerminalPage({
   };
 
   const onExit = useCallback(() => setTick((n) => n + 1), []);
+  // A session that ends while its tab is not the one shown has no view to
+  // report it; its tab must still stop showing it as running.
+  useEffect(() => {
+    const stops = sessions.filter((s) => s.exitCode === undefined).map((s) => s.onExit(onExit));
+    return () => stops.forEach((stop) => stop());
+  }, [sessions, onExit]);
   const close = (session: LiveSession) => {
     if (session.exitCode === undefined) void agentIpc.close(session.info.id).catch(() => {});
     const rest = sessions.filter((s) => s !== session);
-    onSessions(rest);
+    onSessions((list) => list.filter((s) => s !== session));
     if (active === session.info.id) setActive(rest.at(-1)?.info.id ?? null);
   };
   const visible = filterSessions(sessions, filter);

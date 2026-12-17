@@ -83,6 +83,7 @@ impl Library {
     }
 
     pub fn set_favorite(&self, id: &str, favorite: bool) -> Result<LibraryState> {
+        let _changing = fsx::changing();
         if !valid_id(id) {
             return Err(CoreError::rule("library.invalid_id", id));
         }
@@ -99,6 +100,7 @@ impl Library {
     }
 
     pub fn save(&self, draft: PromptDraft) -> Result<UserPrompt> {
+        let _changing = fsx::changing();
         let title = draft.title.trim();
         let category = draft.category.trim();
         if title.is_empty() || title.chars().count() > MAX_TITLE || title.contains(char::is_control)
@@ -153,6 +155,7 @@ impl Library {
     }
 
     pub fn remove(&self, id: &str) -> Result<LibraryState> {
+        let _changing = fsx::changing();
         let mut state = self.state()?;
         let before = state.prompts.len();
         state.prompts.retain(|p| p.id != id);
@@ -209,5 +212,24 @@ mod tests {
                 })
                 .is_err()
         );
+    }
+
+    /// Commands run on several threads: favourites marked at the same moment
+    /// must all be there afterwards.
+    #[test]
+    fn changes_made_at_the_same_time_are_all_kept() {
+        let dir = tempfile::tempdir().unwrap();
+        let file = dir.path().join("library.json");
+        std::thread::scope(|scope| {
+            for n in 0..16 {
+                let file = file.clone();
+                scope.spawn(move || {
+                    Library::new(file)
+                        .set_favorite(&format!("builtin:p{n}"), true)
+                        .unwrap();
+                });
+            }
+        });
+        assert_eq!(Library::new(file).state().unwrap().favorites.len(), 16);
     }
 }

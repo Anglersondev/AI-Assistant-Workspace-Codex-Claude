@@ -5,9 +5,24 @@ use std::fs::File;
 use std::fs::{self, OpenOptions};
 use std::io::Write;
 use std::path::{Path, PathBuf};
+use std::sync::{Mutex, MutexGuard, PoisonError};
 use std::time::{SystemTime, UNIX_EPOCH};
 
 use crate::error::{CoreError, Result};
+
+static CHANGES: Mutex<()> = Mutex::new(());
+
+/// Held while one of the app's own lists (projects, prompts, accounts) is
+/// read, changed and written back. Commands run on several threads; without
+/// it two changes made at the same moment both start from the old file and
+/// the second write drops the first one.
+///
+/// Take it once, at the start of the change, and never while already holding
+/// it. A thread that failed while holding it left the file as it was (the
+/// write is atomic), so the lock is simply taken over.
+pub fn changing() -> MutexGuard<'static, ()> {
+    CHANGES.lock().unwrap_or_else(PoisonError::into_inner)
+}
 
 /// Writes `contents` to `target` atomically: a temporary file in the same
 /// folder is written, flushed to disk and renamed over the target.

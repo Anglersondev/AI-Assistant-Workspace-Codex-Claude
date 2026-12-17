@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.0.0 · Stability and performance review
+
+### Fixed
+
+- The app no longer waits indefinitely at start-up, or in any check, when a program it ran left a background process holding its output open (for example a shell start-up file that starts a daemon). The time limit of each call now also covers reading the output.
+- Typing into a session whose program has stopped reading can no longer freeze the window or the other sessions. Input goes to a writer thread per session instead of being written while holding the lock shared by every session.
+- Favorites, own prompts, projects and accounts changed at the same moment are all saved. Each change now reads and writes its file under one lock.
+- A session that finished starting while another was opened or closed is no longer dropped from, or put back into, the list of tabs.
+- A tab whose program ended while another tab was shown stops showing it as running.
+
+### Faster
+
+- Terminal output that arrives while the interface is busy is delivered in one message instead of one message per small read, which matters most on macOS, where a pseudo-terminal hands over about 1 KiB at a time.
+- The command preview no longer starts the agent (`--version`) for every key typed in the first message: the version is remembered while the program file is unchanged, for up to 30 seconds, and the preview waits for a pause in typing.
+- Resizing the window measures each terminal once per frame and tells the program only when the number of columns or rows changed.
+- The kept output of a busy session is trimmed in steps instead of being copied on every piece of output.
+
 ## 1.0.0 · TokenEconomizer overview correction
 
 - Overview reads the actual TokenEconomizer plugin state from Codex CLI and Claude Code for the default account, including manual installations outside the app's clone.

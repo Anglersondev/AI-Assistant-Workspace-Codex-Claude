@@ -53,9 +53,15 @@ export function XtermView({
     // instead of reaching the program as control characters.
     terminal.attachCustomKeyEventHandler((event) => event.type !== "keydown" || appShortcut(event) === null);
     terminal.open(host.current);
+    // The size last sent to the program. A resize makes it redraw its whole
+    // screen, so it is only told when the number of columns or rows changed.
+    let sent = "";
     const fit = () => {
       try {
         fitAddon.fit();
+        const size = `${terminal.cols}x${terminal.rows}`;
+        if (size === sent) return;
+        sent = size;
         void agentIpc.resize(session.info.id, terminal.cols, terminal.rows).catch(() => {});
       } catch {
         // The view may be hidden while switching tabs.
@@ -63,7 +69,16 @@ export function XtermView({
     };
     fit();
     terminalRef.current = { terminal, fit };
-    const observer = new ResizeObserver(fit);
+    // Dragging the window edge reports a new size many times per frame; the
+    // terminal is measured once per frame.
+    let frame = 0;
+    const observer = new ResizeObserver(() => {
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        fit();
+      });
+    });
     observer.observe(host.current);
     const input = terminal.onData((data) => {
       if (session.exitCode === undefined) void agentIpc.write(session.info.id, data).catch(() => {});
@@ -84,6 +99,7 @@ export function XtermView({
       unsubscribe();
       input.dispose();
       observer.disconnect();
+      if (frame) cancelAnimationFrame(frame);
       terminal.dispose();
     };
   }, [session, onExit]);

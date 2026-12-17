@@ -102,3 +102,20 @@ fn missing_program_is_a_spawn_error() {
     let error = process::run(&Invocation::new(bin.path().join("does-not-exist"))).unwrap_err();
     assert_eq!(error.code(), "spawn_failed");
 }
+
+/// A shell start-up file can leave a background process holding the output
+/// open. The call must still end when the program itself ends.
+#[cfg(unix)]
+#[test]
+fn does_not_wait_for_a_background_process_that_keeps_the_output_open() {
+    let started = Instant::now();
+    let out = process::run(
+        &Invocation::new("/bin/sh") // test-only: shell quoting regression
+            .args(["-c", "sleep 20 & echo ready"])
+            .timeout(Duration::from_secs(10)),
+    )
+    .unwrap();
+    assert!(out.success());
+    assert_eq!(out.stdout, "ready\n");
+    assert!(started.elapsed() < Duration::from_secs(5));
+}

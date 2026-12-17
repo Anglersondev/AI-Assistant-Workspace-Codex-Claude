@@ -1,7 +1,13 @@
 import { agentIpc, type LaunchRequest, type SessionInfo, type TerminalEvent } from "../../lib/ipc";
 
 /** Output kept per session so a view can be rebuilt after switching pages. */
-const HISTORY_LIMIT = 2_000_000;
+export const HISTORY_LIMIT = 2_000_000;
+/**
+ * The history is cut back to the limit only after it grows this much past
+ * it. Cutting on every piece of output would copy the whole history each
+ * time a busy program prints a line.
+ */
+export const HISTORY_SLACK = 500_000;
 
 /**
  * One running agent session. Output is kept (up to a limit) and replayed to
@@ -9,6 +15,7 @@ const HISTORY_LIMIT = 2_000_000;
  */
 export class LiveSession<Request = LaunchRequest> {
   readonly listeners = new Set<(event: TerminalEvent) => void>();
+  private readonly exitListeners = new Set<() => void>();
   private history = "";
   exitCode: number | null | undefined = undefined;
   constructor(
@@ -20,9 +27,21 @@ export class LiveSession<Request = LaunchRequest> {
     if (event.kind === "exit") this.exitCode = event.code;
     else {
       this.history += event.data;
-      if (this.history.length > HISTORY_LIMIT) this.history = this.history.slice(-HISTORY_LIMIT);
+      if (this.history.length > HISTORY_LIMIT + HISTORY_SLACK) this.history = this.history.slice(-HISTORY_LIMIT);
     }
     for (const listener of this.listeners) listener(event);
+    if (event.kind === "exit") for (const listener of [...this.exitListeners]) listener();
+  }
+
+  /**
+   * Tells when the program ends, without replaying the output. For lists
+   * that only show whether a session is still running.
+   */
+  onExit(listener: () => void) {
+    this.exitListeners.add(listener);
+    return () => {
+      this.exitListeners.delete(listener);
+    };
   }
 
   subscribe(listener: (event: TerminalEvent) => void) {
