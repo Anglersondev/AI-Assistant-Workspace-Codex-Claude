@@ -305,6 +305,7 @@
   "term.openedExternal": "{app}에서 열었습니다. 세션은 앱 밖, 그곳에서 실행됩니다.",
   "term.maximize": "이 세션만 보기",
   "term.profilesError": "터미널 프로파일을 읽지 못했습니다: {detail}",
+  "term.dropFiles": "놓으면 경로가 입력됩니다",
   "shell.hideSidebar": "사이드바 숨기기",
   "shell.showSidebar": "사이드바 보기",
   "shell.sidebar": "사이드바",

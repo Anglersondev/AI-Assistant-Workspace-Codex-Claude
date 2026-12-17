@@ -318,6 +318,7 @@
   "term.openedExternal": "Aberto no {app}. A sessão roda lá, fora do app.",
   "term.maximize": "Mostrar só esta sessão",
   "term.profilesError": "Não foi possível ler os perfis do Terminal: {detail}",
+  "term.dropFiles": "Solte para inserir o caminho",
   "shell.hideSidebar": "Esconder barra lateral",
   "shell.showSidebar": "Mostrar barra lateral",
   "shell.sidebar": "Barra lateral",

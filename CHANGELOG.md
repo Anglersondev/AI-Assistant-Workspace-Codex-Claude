@@ -2,7 +2,11 @@
 
 ## 1.1.0 — 2026-12-17
 
-Stability and performance release. Fixes the causes of start-up hangs, frozen terminals and lost changes found in a full review of 1.0.0, and removes repeated work from the terminal and the session form. No feature was added or removed.
+Stability and performance release. Fixes the causes of start-up hangs, frozen terminals and lost changes found in a full review of 1.0.0, removes repeated work from the terminal and the session form, and lets you drag files into a session.
+
+### Added
+
+- Drag files or folders from Finder, Explorer or a file manager onto a session to type their paths, as Terminal on macOS does: each path is escaped (quoted on Windows), several files are separated by spaces, and the session under the pointer is highlighted while you drag. Claude Code reads a dropped image as an attachment.
 
 ### Fixed
 

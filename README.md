@@ -374,6 +374,7 @@ The backend prepares executable paths and argument lists, validates supported op
 
 1.1.0 is a stability and performance release on top of 1.0.0:
 
+- **Drag files into a session.** Drop a ZIP, an image, a folder or several files on a terminal and their paths are typed in, escaped as Terminal on macOS does. Claude Code reads a dropped image as an attachment.
 - The app no longer waits indefinitely at start-up when a shell start-up file leaves a background process running.
 - A program that stops reading its input can no longer freeze the window or the other terminal sessions.
 - Favorites, own prompts, projects and accounts changed at the same moment are all saved.

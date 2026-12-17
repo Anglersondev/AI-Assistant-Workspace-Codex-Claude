@@ -305,6 +305,7 @@
   "term.openedExternal": "In {app} geöffnet. Die Sitzung läuft dort, außerhalb der App.",
   "term.maximize": "Nur diese Sitzung zeigen",
   "term.profilesError": "Die Profile von Terminal konnten nicht gelesen werden: {detail}",
+  "term.dropFiles": "Loslassen, um den Pfad einzufügen",
   "shell.hideSidebar": "Seitenleiste ausblenden",
   "shell.showSidebar": "Seitenleiste einblenden",
   "shell.sidebar": "Seitenleiste",

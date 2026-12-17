@@ -318,6 +318,7 @@
   "term.openedExternal": "Opened in {app}. The session runs there, outside the app.",
   "term.maximize": "Show only this session",
   "term.profilesError": "Could not read Terminal's profiles: {detail}",
+  "term.dropFiles": "Drop to insert the path",
   "shell.hideSidebar": "Hide sidebar",
   "shell.showSidebar": "Show sidebar",
   "shell.sidebar": "Sidebar",
