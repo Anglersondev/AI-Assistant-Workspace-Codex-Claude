@@ -305,6 +305,7 @@
   "term.openedExternal": "已在 {app} 中打开。会话在那里运行，不在本应用内。",
   "term.maximize": "只显示这个会话",
   "term.profilesError": "无法读取终端的描述文件：{detail}",
+  "term.dropFiles": "松开以插入路径",
   "shell.hideSidebar": "隐藏边栏",
   "shell.showSidebar": "显示边栏",
   "shell.sidebar": "边栏",

@@ -305,6 +305,7 @@
   "term.openedExternal": "{app} で開きました。セッションはアプリの外、そこで動きます。",
   "term.maximize": "このセッションだけ表示",
   "term.profilesError": "ターミナルのプロファイルを読めませんでした: {detail}",
+  "term.dropFiles": "ドロップしてパスを入力",
   "shell.hideSidebar": "サイドバーを隠す",
   "shell.showSidebar": "サイドバーを表示",
   "shell.sidebar": "サイドバー",

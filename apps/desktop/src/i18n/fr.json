@@ -305,6 +305,7 @@
   "term.openedExternal": "Ouvert dans {app}. La session s'exécute là-bas, hors de l'app.",
   "term.maximize": "Afficher seulement cette session",
   "term.profilesError": "Impossible de lire les profils de Terminal : {detail}",
+  "term.dropFiles": "Déposez pour insérer le chemin",
   "shell.hideSidebar": "Masquer la barre latérale",
   "shell.showSidebar": "Afficher la barre latérale",
   "shell.sidebar": "Barre latérale",

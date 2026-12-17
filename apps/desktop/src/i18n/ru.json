@@ -305,6 +305,7 @@
   "term.openedExternal": "Открыто в {app}. Сессия работает там, вне приложения.",
   "term.maximize": "Показать только эту сессию",
   "term.profilesError": "Не удалось прочитать профили Терминала: {detail}",
+  "term.dropFiles": "Отпустите, чтобы вставить путь",
   "shell.hideSidebar": "Скрыть боковую панель",
   "shell.showSidebar": "Показать боковую панель",
   "shell.sidebar": "Боковая панель",

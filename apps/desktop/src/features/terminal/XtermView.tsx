@@ -1,9 +1,11 @@
 import { FitAddon } from "@xterm/addon-fit";
 import { Terminal } from "@xterm/xterm";
 import "@xterm/xterm/css/xterm.css";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { appShortcut } from "../../app/navigation";
+import { useI18n } from "../../i18n";
 import { agentIpc } from "../../lib/ipc";
+import { dropText, isWindows, registerDropTarget } from "./fileDrop";
 import type { LiveSession } from "./sessions";
 import { DEFAULT_PREFS, FONT_STACKS, xtermTheme, type TerminalPrefs } from "./terminalPrefs";
 
@@ -36,7 +38,10 @@ export function XtermView({
   /** Whether the view takes the keyboard when it opens. */
   focus?: boolean;
 }) {
+  const { t } = useI18n();
   const host = useRef<HTMLDivElement>(null);
+  // Files dragged from Finder are over this session.
+  const [dropping, setDropping] = useState(false);
   const terminalRef = useRef<{ terminal: Terminal; fit: () => void } | null>(null);
   const first = useRef(appearance);
   const latest = useRef(appearance);
@@ -93,7 +98,22 @@ export function XtermView({
       terminal.options = optionsFor(latest.current);
     });
     themeWatch.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    // Files dropped on the session are typed in as paths, as Terminal does.
+    // A paste, so an agent that reads pasted paths (images in Claude Code)
+    // sees them as one block.
+    const stopDrop = registerDropTarget({
+      element: host.current,
+      onHover: setDropping,
+      onDrop: (paths) => {
+        if (session.exitCode !== undefined) return;
+        const text = dropText(paths, isWindows());
+        if (!text) return;
+        terminal.paste(text);
+        terminal.focus();
+      },
+    });
     return () => {
+      stopDrop();
       themeWatch.disconnect();
       terminalRef.current = null;
       unsubscribe();
@@ -113,10 +133,13 @@ export function XtermView({
   }, [appearance]);
 
   return (
-    <div
-      ref={host}
-      className="h-full w-full overflow-hidden rounded-lg p-2"
-      style={{ background: optionsFor(appearance).theme.background }}
-    />
+    <div className="relative h-full w-full">
+      <div ref={host} className="h-full w-full overflow-hidden rounded-lg p-2" style={{ background: optionsFor(appearance).theme.background }} />
+      {dropping ? (
+        <div className="pointer-events-none absolute inset-0 grid place-items-center rounded-lg border-2 border-dashed border-accent bg-accent-soft">
+          <span className="rounded-md bg-surface-raised px-2.5 py-1 text-[12px] font-medium text-ink shadow-[0_0_0_1px_var(--line)]">{t("term.dropFiles")}</span>
+        </div>
+      ) : null}
+    </div>
   );
 }
