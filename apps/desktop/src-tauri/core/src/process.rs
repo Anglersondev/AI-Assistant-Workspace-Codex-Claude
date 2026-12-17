@@ -8,6 +8,7 @@ use std::ffi::OsString;
 use std::io::Read;
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
+use std::sync::{Arc, Mutex, mpsc};
 use std::thread;
 use std::time::{Duration, Instant};
 
@@ -149,8 +150,10 @@ pub fn run(invocation: &Invocation) -> Result<Output> {
         thread::sleep(Duration::from_millis(15));
     };
 
-    let (stdout, out_cut) = join_reader(stdout);
-    let (stderr, err_cut) = join_reader(stderr);
+    // Both streams share one limit: the program has already ended.
+    let drained_by = Instant::now() + DRAIN_LIMIT;
+    let (stdout, out_cut) = collect(stdout, drained_by);
+    let (stderr, err_cut) = collect(stderr, drained_by);
     Ok(Output {
         code: status.code(),
         stdout,
@@ -175,32 +178,57 @@ fn spawn(command: &mut Command) -> std::io::Result<std::process::Child> {
     }
 }
 
-type Reader = thread::JoinHandle<(Vec<u8>, bool)>;
+/// How long the output is still read after the program has ended. A program
+/// closes its streams when it exits, so this only matters when it left a
+/// background process holding them open (a shell start-up file that starts a
+/// daemon, for example). Without a limit that process would keep the call,
+/// and the app's start-up, waiting for as long as it lives.
+const DRAIN_LIMIT: Duration = Duration::from_secs(1);
+
+/// One stream being read on its own thread. The bytes are shared so they can
+/// be taken even when the stream never closes.
+struct Reader {
+    kept: Arc<Mutex<(Vec<u8>, bool)>>,
+    closed: mpsc::Receiver<()>,
+}
 
 fn read_limited<R: Read + Send + 'static>(mut stream: R) -> Reader {
+    let kept = Arc::new(Mutex::new((Vec::new(), false)));
+    let (done, closed) = mpsc::channel();
+    let shared = Arc::clone(&kept);
     thread::spawn(move || {
-        let mut kept = Vec::new();
         let mut buffer = [0u8; 8192];
-        let mut cut = false;
         loop {
             match stream.read(&mut buffer) {
                 Ok(0) | Err(_) => break,
                 Ok(read) => {
-                    let room = OUTPUT_LIMIT.saturating_sub(kept.len());
+                    let Ok(mut state) = shared.lock() else { break };
+                    let room = OUTPUT_LIMIT.saturating_sub(state.0.len());
                     if read > room {
-                        cut = true;
+                        state.1 = true;
                     }
-                    kept.extend_from_slice(&buffer[..read.min(room)]);
+                    state.0.extend_from_slice(&buffer[..read.min(room)]);
                 }
             }
         }
-        (kept, cut)
-    })
+        let _ = done.send(());
+    });
+    Reader { kept, closed }
 }
 
-fn join_reader(reader: Option<Reader>) -> (String, bool) {
-    match reader.map(|handle| handle.join()) {
-        Some(Ok((bytes, cut))) => (String::from_utf8_lossy(&bytes).into_owned(), cut),
-        _ => (String::new(), false),
+/// What the stream produced, waiting for it to close until `drained_by`.
+fn collect(reader: Option<Reader>, drained_by: Instant) -> (String, bool) {
+    let Some(reader) = reader else {
+        return (String::new(), false);
+    };
+    let _ = reader
+        .closed
+        .recv_timeout(drained_by.saturating_duration_since(Instant::now()));
+    match reader.kept.lock() {
+        Ok(mut state) => {
+            let bytes = std::mem::take(&mut state.0);
+            (String::from_utf8_lossy(&bytes).into_owned(), state.1)
+        }
+        Err(_) => (String::new(), false),
     }
 }

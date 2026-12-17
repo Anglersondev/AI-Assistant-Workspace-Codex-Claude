@@ -163,6 +163,7 @@ impl Registry {
     /// Adds the folder, or marks it as just opened. The path is stored in
     /// its canonical form so one folder is never listed twice.
     pub fn open(&self, path: &Path) -> Result<Entry> {
+        let _changing = fsx::changing();
         let canonical = canonical_folder(path)?;
         let mut entries = self.read()?;
         let entry = match entries.iter_mut().find(|e| e.path == canonical) {
@@ -187,6 +188,7 @@ impl Registry {
     }
 
     fn update(&self, path: &Path, change: impl FnOnce(&mut Entry) -> Result<()>) -> Result<Entry> {
+        let _changing = fsx::changing();
         let mut entries = self.read()?;
         let entry = entries
             .iter_mut()
@@ -233,6 +235,7 @@ impl Registry {
     /// favourite, or gets the profile when it has none. Folders that no
     /// longer exist are skipped.
     pub fn import(&self, items: &[ImportItem]) -> Result<Imported> {
+        let _changing = fsx::changing();
         let mut entries = self.read()?;
         let mut summary = Imported::default();
         let mut wanted = Vec::new();
@@ -286,6 +289,7 @@ impl Registry {
 
     /// Removes the project from the list. Its folder is not touched.
     pub fn forget(&self, path: &Path) -> Result<()> {
+        let _changing = fsx::changing();
         let mut entries = self.read()?;
         let before = entries.len();
         entries.retain(|e| e.path != path);

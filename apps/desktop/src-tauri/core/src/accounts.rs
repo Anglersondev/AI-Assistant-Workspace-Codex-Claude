@@ -366,6 +366,7 @@ impl Store {
         draft: AccountDraft,
         defaults: &dyn Fn(Agent) -> Option<PathBuf>,
     ) -> std::result::Result<Account, StoreError> {
+        let _changing = fsx::changing();
         let mut accounts = self.list()?;
         let position = match &draft.id {
             Some(id) => Some(
@@ -407,6 +408,7 @@ impl Store {
     /// Forgets an account. Its folders, and the sign-in in them, stay where
     /// they are: signing out is a separate, explicit step.
     pub fn remove(&self, id: &str) -> std::result::Result<(), StoreError> {
+        let _changing = fsx::changing();
         let mut accounts = self.list()?;
         let before = accounts.len();
         accounts.retain(|a| a.id != id);

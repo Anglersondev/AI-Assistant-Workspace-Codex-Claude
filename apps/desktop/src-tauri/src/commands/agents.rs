@@ -1,6 +1,7 @@
 use std::collections::HashMap;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex};
+use std::time::{Duration, Instant, SystemTime};
 
 use aiw_core::accounts::{self, StoreError};
 use aiw_core::agents::auth::AuthStatus;
@@ -58,10 +59,56 @@ fn tool_of(agent: Agent) -> Tool {
     }
 }
 
+/// What identifies the program file a version was read from. An install or
+/// update replaces the file, which changes at least one of these.
+type FileMark = (PathBuf, Option<SystemTime>, u64);
+
+fn file_mark(path: &Path) -> Option<FileMark> {
+    // Follows links: npm installs the agent as a link to its script.
+    let meta = std::fs::metadata(path).ok()?;
+    Some((path.to_path_buf(), meta.modified().ok(), meta.len()))
+}
+
+/// How long a version is trusted without asking again. Version managers
+/// (asdf, Volta) put a fixed launcher on `PATH`, so the file alone does not
+/// always show an update; a short life keeps the answer honest there too.
+const VERSION_LIFE: Duration = Duration::from_secs(30);
+
+/// Versions already read, so the form's command preview does not start the
+/// agent (`--version`) again for every change. Only good answers are kept.
+static VERSIONS: Mutex<Vec<(FileMark, Instant, String)>> = Mutex::new(Vec::new());
+
+fn remembered_version(mark: &FileMark) -> Option<String> {
+    let versions = VERSIONS.lock().ok()?;
+    versions
+        .iter()
+        .find(|(known, read, _)| known == mark && read.elapsed() < VERSION_LIFE)
+        .map(|(_, _, version)| version.clone())
+}
+
+fn remember_version(mark: FileMark, version: &str) {
+    if let Ok(mut versions) = VERSIONS.lock() {
+        versions.retain(|(known, _, _)| known.0 != mark.0);
+        versions.push((mark, Instant::now(), version.to_string()));
+    }
+}
+
 pub fn located(agent: Agent) -> Result<(PathBuf, String), CommandError> {
-    let probe = tools::probe(tool_of(agent));
+    let tool = tool_of(agent);
+    let mark = tools::locate(tool).and_then(|path| file_mark(&path));
+    if let Some(mark) = &mark
+        && let Some(version) = remembered_version(mark)
+    {
+        return Ok((mark.0.clone(), version));
+    }
+    let probe = tools::probe(tool);
     match (probe.path, probe.state) {
-        (Some(path), ProbeState::Found { version }) => Ok((path, version)),
+        (Some(path), ProbeState::Found { version }) => {
+            if let Some(mark) = mark.filter(|mark| mark.0 == path) {
+                remember_version(mark, &version);
+            }
+            Ok((path, version))
+        }
         (Some(_), ProbeState::Unreadable { detail }) => Err(CommandError {
             code: "agent.unreadable".into(),
             detail,
@@ -263,4 +310,29 @@ pub async fn terminal_profiles() -> Result<Vec<String>, CommandError> {
         Ok(external_terminal::mac_profiles()?)
     })
     .await?
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{file_mark, remember_version, remembered_version};
+
+    #[test]
+    fn a_version_is_remembered_until_the_program_file_changes() {
+        let dir = std::env::temp_dir().join(format!("aiw-version-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let program = dir.join("codex");
+        std::fs::write(&program, b"v1").unwrap();
+        let mark = file_mark(&program).unwrap();
+        assert_eq!(remembered_version(&mark), None);
+        remember_version(mark.clone(), "codex-cli 1.0.0");
+        assert_eq!(
+            remembered_version(&file_mark(&program).unwrap()).as_deref(),
+            Some("codex-cli 1.0.0")
+        );
+        // An update replaces the file: the old answer no longer applies.
+        std::fs::write(&program, b"version 2").unwrap();
+        assert_eq!(remembered_version(&file_mark(&program).unwrap()), None);
+        assert!(file_mark(&dir.join("missing")).is_none());
+        let _ = std::fs::remove_dir_all(&dir);
+    }
 }
