@@ -8,18 +8,18 @@
 
 A local-first desktop workspace for **OpenAI Codex CLI** and **Claude Code**, built with **Tauri, Rust, React and TypeScript**, with integrated terminals, account-specific configuration folders, **RTK** controls and **Microsoft TokenEconomizer** integration.
 
-### [Download AI Assistant Workspace 1.0.0](https://github.com/Anglersondev/AI-Assistant-Workspace-Codex-Claude/releases/latest)
+### [Download AI Assistant Workspace 1.1.0](https://github.com/Anglersondev/AI-Assistant-Workspace-Codex-Claude/releases/latest)
 
 **[Installers for macOS, Windows and Linux](https://github.com/Anglersondev/AI-Assistant-Workspace-Codex-Claude/releases/latest)** · [Installation guide](docs/GETTING_STARTED.md) · [Website](https://anglerson.com.br)
 
-![Version 1.0.0](https://img.shields.io/badge/version-1.0.0-0065d0)
+![Version 1.1.0](https://img.shields.io/badge/version-1.1.0-0065d0)
 ![Public preview](https://img.shields.io/badge/status-public%20preview-d99a22)
 ![MIT license](https://img.shields.io/github/license/Anglersondev/AI-Assistant-Workspace-Codex-Claude)
 [![CI](https://github.com/Anglersondev/AI-Assistant-Workspace-Codex-Claude/actions/workflows/ci.yml/badge.svg)](https://github.com/Anglersondev/AI-Assistant-Workspace-Codex-Claude/actions/workflows/ci.yml)
 
 </div>
 
-> **1.0.0** is a public preview with Projects, Git and Worktrees, the prompt library, Diagnostics, Settings, and import from Assistente IA. Choose your platform in the release Assets.
+> **1.1.0** is a public preview with Projects, Git and Worktrees, the prompt library, Diagnostics, Settings, and import from Assistente IA. Choose your platform in the release Assets.
 
 ![AI Assistant Workspace overview in English](docs/images/overview-en.png)
 
@@ -369,6 +369,18 @@ The app collects no telemetry. It goes online only when you ask:
 ![Diagnostics with tool versions and update controls](docs/images/diagnostics-en.png)
 
 The backend prepares executable paths and argument lists, validates supported options and keeps the interface from directly choosing arbitrary integration commands. macOS system-terminal launching has a dedicated quoted-script path, with regression tests for shell argument escaping. For implementation details, see the original [security notes](docs/seguranca.md) and [design decisions](docs/decisoes.md).
+
+## What changed in 1.1.0
+
+1.1.0 is a stability and performance release on top of 1.0.0:
+
+- The app no longer waits indefinitely at start-up when a shell start-up file leaves a background process running.
+- A program that stops reading its input can no longer freeze the window or the other terminal sessions.
+- Favorites, own prompts, projects and accounts changed at the same moment are all saved.
+- Session tabs stay correct when sessions start or end while you work elsewhere in the app.
+- Terminal output is delivered in fewer, larger messages, the command preview no longer starts the agent on every key, and resizing the window redraws each terminal at most once per frame.
+
+See the [changelog](CHANGELOG.md) for details.
 
 ## What changed in 1.0.0
 

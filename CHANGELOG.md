@@ -1,6 +1,8 @@
 # Changelog
 
-## 1.0.0 · Stability and performance review
+## 1.1.0 — 2026-12-17
+
+Stability and performance release. Fixes the causes of start-up hangs, frozen terminals and lost changes found in a full review of 1.0.0, and removes repeated work from the terminal and the session form. No feature was added or removed.
 
 ### Fixed
 
